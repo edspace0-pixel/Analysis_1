@@ -1,5 +1,44 @@
 # Übersicht Analysis 1 [W26/27] — Workflow & Doku
 
+> **Zuerst lesen (für Claude): Abschnitt 0 — Prüfstand & sparsamer Ablauf.** Nichts doppelt prüfen, wenig Quota, kurze Antworten.
+
+## 0. Prüfstand & sparsamer Ablauf (verbindlich)
+
+### Drei Stufen (automatisch, im Code verankert: `VERIF`, `vstatus` in index.html)
+| Zeichen | Stufe | Bedeutung |
+|---|---|---|
+| ✓ | **verifiziert** | geprüft, aber noch nicht generalgeprüft |
+| ✓✓ | **generalgeprüft** | bei einer Generalprüfung geprüft und seitdem unverändert |
+| ? | **ungeprüft** | neu **oder seit der letzten Prüfung geändert** |
+
+- Einheit = eine Aufgabe (`h1a2`) oder ein Werkzeug (`w:bernoulli`). Zu jeder Einheit steht in `VERIF` der Inhalts-Hash
+  der letzten Prüfung und der letzten Generalprüfung. Ändert sich der Inhalt, fällt die Einheit **von selbst** auf „?“.
+- **Vererbung:** Alles, was nur aus geprüften Einheiten zusammengebaut ist (Kuchen, Merkzettel, Werkzeugkasten, Mindmap,
+  Suche, Verlinkungen, künftige Spickzettel-Karten, die nur geprüfte Schritte zitieren), gilt automatisch als geprüft.
+  Layout, CSS, Umbenennen und Verlinken sind **keine** Inhaltsänderung und brauchen keine Inhaltsprüfung.
+- Sichtbar auf der Website nur als kleines ✓ / ✓✓ / ? an der Aufgabe und eine Fußzeile auf der Testat-Seite.
+
+### Ablauf bei jeder Änderung
+1. Ändern. Seite neu laden, in der Konsole `verifReport()` → Liste der Einheiten mit „?“.
+2. **Nur diese** prüfen (gezielt; Aufwand passend zur Änderung: Tippfehler = selbst gegenlesen, neue Lösung = unabhängig prüfen).
+3. `verifStamp("v", [ids])` → neue `VERIF`-Zeile in index.html einsetzen, `VERIF_META.v` auf das Datum setzen.
+4. **Generalprüfung** (nur wenn der Nutzer sie ansagt): alles prüfen, dann `verifStamp("g")`, `VERIF_META.g` setzen.
+
+### Skript (wächst im Semester)
+`py -I website_data/skript_stand.py` zeigt **nur Seitennummern und neue Überschriften**, die seit dem gespeicherten Stand
+(`skript_stand.json`) neu oder geändert sind. Nur diese bearbeiten; danach `--merken`. Stand jetzt: 49 Seiten (28.11.2026),
+verwendet wurde nur das Inhaltsverzeichnis. Beachte den Skript-Hinweis in Abschnitt 5.
+
+### Quota-Regeln
+- Keine Agenten-Läufe für Unverändertes oder schon Geprüftes. Agenten nur für neue/geänderte Einheiten, so wenige wie nötig.
+- Vor dem Arbeiten: diese Datei + `verifReport()` statt alles neu zu lesen. PDFs nur öffnen, wenn ihr Inhalt wirklich gebraucht wird.
+- Technik-Check einmal am Ende (Formelfehler = 0, Konsole leer), nicht nach jedem Schritt.
+- Antworten im Chat kurz: Ergebnis, Offenes, sonst nichts.
+
+### Stand der Prüfung (2026-12-01)
+Alle 12 Aufgaben von Testat 1 und alle 32 Werkzeuge: **✓ verifiziert, nicht generalgeprüft**. Alle Links geprüft (31 Dateien).
+Noch keine Generalprüfung.
+
 Interaktive, **offline** lauffähige Lern-Übersicht als eine Datei: `../index.html`
 (liegt direkt im Ordner `00_Analysis_1`, damit sie die PDFs in `Testate/`, `Uebung_Abgaben/`,
 `Vortragsuebung/` per relativem Pfad verlinken kann). Hilfsdateien liegen hier in `website_data/`.
