@@ -203,6 +203,35 @@ svg.mm{display:block; width:100%; min-width:720px; height:auto;
 .matcard .none{color:var(--muted); font-size:13.5px}
 .matcard .todo{font-size:12px; color:var(--muted); border-top:1px dashed var(--line); padding-top:6px; margin-top:auto}
 .matcard .go{font-size:13px; font-weight:700; text-decoration:none; color:var(--te)}
+/* ---------- Übung: 4 Slots pro Hausübung (1 Aufgabe · 2 Abgabe · 3 Testat-Aufschrieb · 4 Tutor-Feedback) ---------- */
+.slots{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px}
+.slot{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:7px 9px; border-radius:10px;
+  font-size:12.5px; line-height:1.3; text-decoration:none; min-height:62px; --sc:var(--line)}
+.slot .sn{position:absolute; top:5px; right:7px; font-size:10px; font-weight:800; opacity:.65}
+.slot .si{font-size:16px; line-height:1.15}
+.slot .sl{font-weight:750}
+.slot small{font-size:10.5px; line-height:1.25}
+.slot.s-aufgabe{--sc:#0ea5e9} .slot.s-abgabe{--sc:#f59e0b} .slot.s-aufschrieb{--sc:#22c55e} .slot.s-feedback{--sc:#a855f7}
+.slot.on{background:var(--panel); border:1.5px solid var(--sc); color:var(--ink)}
+.slot.on:hover{background:color-mix(in srgb, var(--sc) 12%, var(--panel))}
+.slot.on small{color:var(--muted)}
+.slot.off{background:var(--bg); border:1.5px dashed var(--line); color:var(--muted); opacity:.7; filter:grayscale(1); cursor:not-allowed}
+.slots.mini{display:flex; flex-wrap:wrap; gap:6px}
+.slots.mini .slot{min-height:0; flex-direction:row; align-items:center; gap:5px; padding:3px 10px 3px 8px; font-size:12px}
+.slots.mini .slot .sn{position:static; order:-1}
+.slots.mini .slot .si{font-size:13px}
+.slots.mini .slot small{display:none}
+.nachtrag{display:flex; gap:9px; align-items:flex-start; padding:8px 11px; border-radius:10px; border:2px solid #f97316;
+  background:color-mix(in srgb, #f97316 12%, var(--panel)); text-decoration:none; color:var(--ink); font-size:13px; line-height:1.4}
+.nachtrag:hover{border-color:#c2410c}
+.nachtrag .ntb{flex:none; font-size:10.5px; font-weight:900; letter-spacing:.6px; color:#fff; background:#f97316; border-radius:6px; padding:2px 7px; margin-top:1px}
+.slots.mini + .nachtrag{margin-top:6px}
+.ntag{font-size:10.5px; font-weight:900; letter-spacing:.4px; color:#fff; background:#f97316; border-radius:99px; padding:1px 8px; white-space:nowrap}
+.slotlegend{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; font-size:12.5px; color:var(--muted); margin:-6px 0 14px}
+.slotlegend b{color:var(--ink)}
+.matcard.flash{animation:flashT 1.6s ease-out}
+.matcard{scroll-margin-top:80px}
+@media (max-width:560px){ .slots{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .tafel{font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:4px; align-items:center}
 .tafel a{display:inline-grid; place-items:center; min-width:24px; height:22px; border:1px solid var(--line); border-radius:6px; text-decoration:none; font-weight:700; font-size:11.5px}
 .testgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px}
@@ -263,8 +292,9 @@ svg.mm{display:block; width:100%; min-width:720px; height:auto;
 .blatthead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:30px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--line)}
 .blatthead h2{margin:0; font-size:20px}
 .blatthead .bt{color:var(--muted); font-size:13.5px}
-.blatthead .bl{margin-left:auto; display:flex; gap:12px; font-size:13px; flex-wrap:wrap}
-.blatthead .bl a{text-decoration:none; font-weight:650}
+.blatthead h2 a{color:inherit; text-decoration:none}
+.blatthead h2 a:hover{text-decoration:underline}
+.blattfiles{margin:-4px 0 14px; display:flex; flex-direction:column; gap:6px}
 .task{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
   padding:16px 18px; margin:0 0 16px; scroll-margin-top:80px; max-width:1000px}
 .task.flash{animation:flashT 1.6s ease-out}
@@ -386,7 +416,7 @@ const BEREICHE = [
   { key:"vortrag", title:"Vortragsübung", icon:"🗣️", cls:"vt", badge:"Gerüst",
     tag:"VÜ 1–5 · Blätter, Mitschriebe, Tafelbilder" },
   { key:"uebung",  title:"Übung",         icon:"📝", cls:"ue", badge:"Gerüst",
-    tag:"Hausübungen 1–6 · Blätter & Aufschriebe" },
+    tag:"Hausübungen 1–6 · Aufgabe · Abgabe · Testat-Aufschrieb · Feedback" },
   { key:"testate", title:"Testate",       icon:"✅", cls:"te", badge:"1 / 3 fertig",
     tag:"Testat 1 komplett ausgearbeitet · Testat 2 & 3 folgen" },
   { key:"klausur", title:"Klausur",       icon:"🎓", cls:"kl", badge:"folgt",
@@ -413,26 +443,45 @@ const VT = [
     files:[["Vortragsuebung/VTUE5/Analysis  1 - Vortragsübung 05 am (13.11.2026).pdf","📄 Blatt"]] }
 ];
 
-/* Hausübungen */
+/* Hausübungen — pro Blatt vier feste Slots (Renderer: slotGrid, Slot-Definition: UE_SLOTS):
+     slots.aufgabe    1  offizielles Aufgabenblatt            Uebung_Abgaben/HA_xx/Hausübungxx.pdf
+     slots.abgabe     2  eigene Abgabe                        Uebung_Abgaben/HA_xx/Hausuebung_xx_Abgabe.pdf
+     slots.aufschrieb 3  Aufschrieb fürs Testat (falls da)    Testate/Testat_xx/…
+     slots.feedback   4  Tutor-Feedback = korrigierte Abgabe
+   null = Datei gibt es (noch) nicht → grauer Platzhalter. notes.<slot> = kleiner Hinweis unter dem Slot.
+   nachtrag = Liste { aufgabe, zu, text, file } → wird ausdrücklich als „➕ NACHTRAG“ markiert.
+   datum = Abgabedatum laut Blatt. */
 const UE = [
-  { n:1, abgabe:"21.10.2026", testat:1,
+  { n:1, datum:"21.10.2026", testat:1,
     themen:["Mengen & Venn-Diagramme, De Morgan","Körperaxiome: Eindeutigkeit, −a = (−1)·a","Induktion: ℕ abgeschlossen, gerade/ungerade"],
-    files:[["Uebung_Abgaben/HA_01/Hausübung01.pdf","📄 Blatt"],["Testate/Testat_01/Blatt1.pdf","✍️ Lösung (Testat-Ordner)"]] },
-  { n:2, abgabe:"04.11.2026", testat:1,
+    slots:{ aufgabe:"Uebung_Abgaben/HA_01/Hausübung01.pdf", abgabe:"Uebung_Abgaben/HA_01/Hausuebung_01_Abgabe.pdf",
+            aufschrieb:"Testate/Testat_01/Blatt1.pdf", feedback:null },
+    notes:{ aufschrieb:"= Abgabe (identische Datei)" }, nachtrag:[] },
+  { n:2, datum:"04.11.2026", testat:1,
     themen:["Σ i³ per Induktion","Kleinstes n₀ mit 2ⁿ ≥ 4n","AM-GM-Ungleichung (Bernoulli)","Injektivität von x/(1+x)"],
-    files:[["Uebung_Abgaben/HA_02/Hausübung02.pdf","📄 Blatt"],["Uebung_Abgaben/HA_02/Hausübung02_Aufschrieb.pdf","✍️ Aufschrieb"],["Testate/Testat_01/Blatt2-korrigiert.pdf","✍️ Lösung (Testat-Ordner)"]] },
-  { n:3, abgabe:"11.11.2026", testat:1,
+    slots:{ aufgabe:"Uebung_Abgaben/HA_02/Hausübung02.pdf", abgabe:"Uebung_Abgaben/HA_02/Hausuebung_02_Abgabe.pdf",
+            aufschrieb:"Testate/Testat_01/Blatt2-korrigiert.pdf", feedback:null },
+    notes:{}, nachtrag:[] },
+  { n:3, datum:"11.11.2026", testat:1,
     themen:["Bijektionen, Umkehrfunktion, Urbilder","Abzählbarkeit: A × B und ℚ","Rekursion: xₙ = 2ⁿ","Supremum & Infimum"],
-    files:[["Uebung_Abgaben/HA_03/Hausübung03.pdf","📄 Blatt"],["Testate/Testat_01/Blatt3-korrigiert.pdf","✍️ Lösung (Testat-Ordner)"]] },
-  { n:4, abgabe:"18.11.2026",
+    slots:{ aufgabe:"Uebung_Abgaben/HA_03/Hausübung03.pdf", abgabe:"Uebung_Abgaben/HA_03/Hausuebung_03_Abgabe.pdf",
+            aufschrieb:"Testate/Testat_01/Blatt3-korrigiert.pdf", feedback:null },
+    notes:{}, nachtrag:[] },
+  { n:4, datum:"18.11.2026",
     themen:["Heron-Verfahren / Intervallschachtelung","sup & inf von {1/n − 1/m²}, sup X = −inf(−X)","Monotonie der Potenzen (Lemma 2.78)"],
-    files:[["Uebung_Abgaben/HA_04/Hausübung04.pdf","📄 Blatt"],["Uebung_Abgaben/HA_04/HA_04_Analysis1_Aufschrieb.pdf","✍️ Aufschrieb"],["Uebung_Abgaben/HA_04/HA04_Abgabe.pdf","📤 Abgabe"]] },
-  { n:5, abgabe:"",
+    slots:{ aufgabe:"Uebung_Abgaben/HA_04/Hausübung04.pdf", abgabe:"Uebung_Abgaben/HA_04/Hausuebung_04_Abgabe.pdf",
+            aufschrieb:null, feedback:null },
+    notes:{}, nachtrag:[ { aufgabe:2, zu:"", text:"", file:"Uebung_Abgaben/HA_04/Nachtrag Hausübung 04 Aufgabe 2.pdf" } ] },
+  { n:5, datum:"",
     themen:["Teilmengen von ℂ skizzieren","z⁴ + 6z² = −5 lösen","Assoziativität der Multiplikation in ℂ","Konvergenz per ε-Definition"],
-    files:[["Uebung_Abgaben/HA_05/Blatt5_Aufschrieb.pdf","✍️ Aufschrieb"],["Uebung_Abgaben/HA_05/Ana1_Blatt5_Abgabe.pdf","📤 Abgabe"]] },
-  { n:6, abgabe:"",
+    slots:{ aufgabe:"Uebung_Abgaben/HA_05/Hausübung05.pdf", abgabe:"Uebung_Abgaben/HA_05/Hausuebung_05_Abgabe.pdf",
+            aufschrieb:null, feedback:null },
+    notes:{}, nachtrag:[] },
+  { n:6, datum:"",
     themen:["Folgen & Grenzwerte (z. B. ⁿ√a → 1)"],
-    files:[["Uebung_Abgaben/HA_06/HA_06_Ana1.pdf","📤 Abgabe"]] }
+    slots:{ aufgabe:"Uebung_Abgaben/HA_06/Hausübung06.pdf", abgabe:"Uebung_Abgaben/HA_06/Hausuebung_06_Abgabe.pdf",
+            aufschrieb:null, feedback:null },
+    notes:{}, nachtrag:[] }
 ];
 
 /* =========================================================================
@@ -673,8 +722,7 @@ function supSvg(){
    Aufgabe: { id, hu, nr, t, pts, sec (Skript-Abschnitt), tools:[TOOLS-Keys],
               stmt (Aufgabe), plan (in Worten), sol (Lösung, HTML), falle (Fallen) } */
 const T1_BLAETTER = [
-{ n:1, key:"h1", themen:"Mengen · Körperaxiome · vollständige Induktion", abgabe:"21.10.2026",
-  pdf:"Testate/Testat_01/Blatt1.pdf", blatt:"Uebung_Abgaben/HA_01/Hausübung01.pdf",
+{ n:1, key:"h1", themen:"Mengen · Körperaxiome · vollständige Induktion",
   aufgaben:[
   /* ======================= HÜ 1 · A1 ======================= */
   { id:"h1a1", hu:1, nr:1, t:"Mengen", pts:"2+2+2+2+2 P", sec:"1.2",
@@ -783,8 +831,7 @@ const T1_BLAETTER = [
       Und „genau eine“ heißt: mindestens eine <b>und</b> nicht beide — ohne den zweiten Teil fehlt die halbe Aufgabe.` }
   ]},
 
-{ n:2, key:"h2", themen:"Induktion: Summen & Ungleichungen · AM-GM · Injektivität", abgabe:"04.11.2026",
-  pdf:"Testate/Testat_01/Blatt2-korrigiert.pdf", blatt:"Uebung_Abgaben/HA_02/Hausübung02.pdf",
+{ n:2, key:"h2", themen:"Induktion: Summen & Ungleichungen · AM-GM · Injektivität",
   aufgaben:[
   /* ======================= HÜ 2 · A1 ======================= */
   { id:"h2a1", hu:2, nr:1, t:"Summe der Kubikzahlen", pts:"10 P", sec:"2.2.1",
@@ -863,8 +910,7 @@ const T1_BLAETTER = [
       Beim Multiplizieren kurz begründen, warum der Nenner \(\neq0\) ist.` }
   ]},
 
-{ n:3, key:"h3", themen:"Bijektionen · Abzählbarkeit · Rekursion · Supremum & Infimum", abgabe:"11.11.2026",
-  pdf:"Testate/Testat_01/Blatt3-korrigiert.pdf", blatt:"Uebung_Abgaben/HA_03/Hausübung03.pdf",
+{ n:3, key:"h3", themen:"Bijektionen · Abzählbarkeit · Rekursion · Supremum & Infimum",
   aufgaben:[
   /* ======================= HÜ 3 · A1 ======================= */
   { id:"h3a1", hu:3, nr:1, t:"Bijektive Abbildungen", pts:"2+2+2+2+2 P", sec:"2.4.1",
@@ -1019,6 +1065,28 @@ function crumbs(items){
 function taskLink(id){
   const a = TASK_BY_ID[id];
   return `<a class="tl" href="#/testat/1/a-${a.id}"><span class="tlb">HÜ ${a.hu} · A${a.nr}</span><span>${a.t}</span></a>`;
+}
+
+/* ---------- Hausübungen: 4 feste Slots + explizit markierte Nachträge ----------
+   Datei vorhanden → farbiger Link; fehlt sie (null) → grauer, nicht klickbarer Platzhalter. */
+const UE_SLOTS = [
+  { key:"aufgabe",    nr:1, icon:"📄", label:"Aufgabe",           empty:"fehlt" },
+  { key:"abgabe",     nr:2, icon:"📤", label:"Abgabe",            empty:"fehlt" },
+  { key:"aufschrieb", nr:3, icon:"✍️", label:"Testat-Aufschrieb", empty:"noch keiner" },
+  { key:"feedback",   nr:4, icon:"🧑‍🏫", label:"Tutor-Feedback",    empty:"noch keins" }
+];
+function slotGrid(u, mini){
+  const cells = UE_SLOTS.map(s => {
+    const f = u.slots[s.key], note = (u.notes && u.notes[s.key]) || "";
+    const inner = `<span class="sn">${s.nr}</span><span class="si">${s.icon}</span><span class="sl">${s.label}</span>`;
+    return f
+      ? `<a class="slot on s-${s.key}" href="${fileHref(f)}" target="_blank" rel="noopener" title="${esc(f)}">${inner}${note ? `<small>${note}</small>` : ""}</a>`
+      : `<span class="slot off s-${s.key}" aria-disabled="true" title="${esc(s.label)}: ${esc(s.empty)}">${inner}<small>${s.empty}</small></span>`;
+  }).join("");
+  const nt = (u.nachtrag || []).map(x =>
+    `<a class="nachtrag" href="${fileHref(x.file)}" target="_blank" rel="noopener" title="${esc(x.file)}">
+      <span class="ntb">➕ NACHTRAG</span><span><b>zu Aufgabe ${x.aufgabe}${x.zu ? ` (${x.zu})` : ""}</b>${x.text ? ` — ${x.text}` : ""}</span></a>`).join("");
+  return `<div class="slots${mini ? " mini" : ""}">${cells}</div>${nt}`;
 }
 
 /* ---------- Mindmap: radialer Drill-down (eigener schlanker SVG-Renderer) ---------- */
@@ -1222,11 +1290,15 @@ function renderBereich(key){
           <div class="todo">🚧 Ausarbeitung folgt</div></div>`;
       }).join("") + `</div>`;
   } else if(key==="uebung"){
-    h += `<p class="lead">Die wöchentlichen Hausübungen mit Blatt, eigenem Aufschrieb und Abgabe. Hausübung 1–3 sind als Testat 1 komplett ausgearbeitet.
-      <span class="pill">🚧 Gerüst</span></p><div class="matgrid">` +
-      UE.map(u => `<div class="matcard"><div class="mct">Hausübung ${u.n}${u.abgabe ? `<span class="date">Abgabe ${u.abgabe}</span>` : ""}</div>
+    const nN = UE.reduce((k,u) => k + (u.nachtrag ? u.nachtrag.length : 0), 0);
+    h += `<p class="lead">Die wöchentlichen Hausübungen — pro Blatt immer dieselben vier Plätze. Grau heißt: Datei gibt es (noch) nicht.
+      Hausübung 1–3 sind als Testat 1 komplett ausgearbeitet.</p>
+      <div class="slotlegend">${UE_SLOTS.map(s => `<span><b>${s.nr}</b> ${s.icon} ${s.label}</span>`).join("")}
+        <span><span class="ntag">➕ Nachtrag</span> nachgereicht/ergänzt${nN ? ` (${nN}×)` : ""}</span></div>
+      <div class="matgrid">` +
+      UE.map(u => `<div class="matcard" id="hu-${u.n}"><div class="mct">Hausübung ${u.n}${u.datum ? `<span class="date">Abgabe ${u.datum}</span>` : ""}${(u.nachtrag && u.nachtrag.length) ? `<span class="ntag">➕ Nachtrag</span>` : ""}</div>
         <ul class="topics">${u.themen.map(t => `<li>${t}</li>`).join("")}</ul>
-        <div class="mcl">${u.files.map(([p,l]) => fileLink(p,l)).join("")}</div>
+        ${slotGrid(u)}
         ${u.testat ? `<a class="go" href="#/testat/${u.testat}/b-h${u.n}">✅ Saubere Ausarbeitung in Testat ${u.testat} →</a>` : `<div class="todo">🚧 Ausarbeitung folgt</div>`}</div>`).join("") + `</div>`;
   } else if(key==="testate"){
     h += `<p class="lead">Pro Testat: alle Aufgaben des zugehörigen Materials sauber gelöst — mit den benutzten Werkzeugen, dem Plan in Worten und typischen Fallen.</p>
@@ -1278,7 +1350,7 @@ function renderTestat(n, anchor){
     h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title}</h1></div>
       <p class="lead">Noch kein Material. Sobald die Blätter zu ${t.title} im Ordner <code>Testate/</code> liegen, kommt hier dieselbe Ausarbeitung wie bei Testat 1 hin.</p>
       <div class="note">🚧 folgt — Aufbau wie <a href="#/testat/1">Testat 1</a>: Aufgabe → Werkzeuge → Plan in Worten → Lösung → Fallen.</div>`;
-    app.innerHTML = h; typeset(app); window.scrollTo(0,0); return;
+    app.innerHTML = h; typeset(app); return;
   }
   h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title} <span class="h1sub">— ${t.sub}</span></h1></div>
     <p class="lead">Alle ${ALL_TASKS.length} Aufgaben sauber gelöst. Jede Karte: <b>📋 Aufgabe</b> → <b>🧰 Werkzeuge</b> (was man kennen muss, in einem Satz)
@@ -1289,8 +1361,9 @@ function renderTestat(n, anchor){
       <div class="jump">${t.blaetter.map(b => `<span class="jg"><b>HÜ ${b.n}</b>${b.aufgaben.map(a => `<a href="#/testat/1/a-${a.id}" title="${esc(a.t)}">A${a.nr}</a>`).join("")}</span>`).join("")}</div>
     </div>` + renderWK();
   for(const b of t.blaetter){
-    h += `<section class="blatt" id="b-${b.key}"><div class="blatthead"><h2>Hausübung ${b.n}</h2><span class="bt">${b.themen}</span>
-      <span class="bl">${fileLink(b.blatt,"📄 Aufgabenblatt")}${fileLink(b.pdf,"✍️ eure Lösung (PDF)")}</span></div>` +
+    const u = UE.find(x => x.n===b.n);          /* Dateien kommen aus UE (eine einzige Quelle) */
+    h += `<section class="blatt" id="b-${b.key}"><div class="blatthead"><h2><a href="#/bereich/uebung/hu-${b.n}" title="zur Hausübung ${b.n}">Hausübung ${b.n}</a></h2>
+      <span class="bt">${b.themen}</span></div>${u ? `<div class="blattfiles">${slotGrid(u, true)}</div>` : ""}` +
       b.aufgaben.map(renderTask).join("") + `</section>`;
   }
   app.innerHTML = h;
@@ -1305,14 +1378,13 @@ function renderTestat(n, anchor){
   document.getElementById("openWk").addEventListener("click", () => {
     const wk = document.getElementById("wk"); wk.open = true; wk.scrollIntoView({block:"start"});
   });
-  if(anchor) setTimeout(() => scrollToAnchor(anchor), 30); else window.scrollTo(0,0);
 }
 function scrollToAnchor(anchor){
   const el = document.getElementById(anchor);
   if(!el) return;
   if(anchor.startsWith("w-")){ const wk = document.getElementById("wk"); if(wk) wk.open = true; }
   el.scrollIntoView({block: anchor.startsWith("w-") ? "center" : "start"});   /* sofort springen: zuverlässiger als smooth */
-  if(anchor.startsWith("w-") || anchor.startsWith("a-")){
+  if(anchor.startsWith("w-") || anchor.startsWith("a-") || anchor.startsWith("hu-")){
     el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   }
 }
@@ -1357,15 +1429,16 @@ function route(){
   const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
   const p = hash.split("/");
   let view = hash || "home", anchor = null;
-  if(p[0]==="testat"){ view = "testat/" + (p[1]||""); anchor = p[2] || null; }
+  /* Seiten mit Sprungmarken: #/testat/1/a-h1a2 · #/testat/1/w-<werkzeug> · #/bereich/uebung/hu-4 */
+  if(p[0]==="testat" || p[0]==="bereich"){ view = p[0] + "/" + (p[1]||""); anchor = p[2] || null; }
   if(view===VIEW && anchor){ scrollToAnchor(anchor); return; }
   VIEW = view;
   if(p[0]==="bereich") renderBereich(p[1]);
-  else if(p[0]==="testat") renderTestat(p[1], anchor);
+  else if(p[0]==="testat") renderTestat(p[1]);
   else if(p[0]==="ref") renderRef(p[1]);
   else if(p[0]==="skript") renderSkript(p[1]);
   else renderHome();
-  if(p[0]!=="testat") window.scrollTo(0,0);
+  if(anchor) setTimeout(() => scrollToAnchor(anchor), 30); else window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);
 
@@ -1378,7 +1451,11 @@ ALL_TASKS.forEach(a => SEARCH_IX.push({ label:`HÜ ${a.hu} A${a.nr} · ${a.t}`, 
 Object.entries(TOOLS).forEach(([k,t]) => SEARCH_IX.push({ label:t.n, tag:"Werkzeug · Testat 1", href:`#/testat/1/w-${k}` }));
 HANDSON.forEach(t => SEARCH_IX.push({ label:t.title, tag:"Hands-on · " + t.tag, href:`#/ref/${t.key}` }));
 SK_FLAT.forEach(s => SEARCH_IX.push({ label:`${s.id} ${s.title}`, tag:`Skript · Kap. ${s.ch.id}`, href:`#/skript/${s.id}` }));
-UE.forEach(u => SEARCH_IX.push({ label:`Hausübung ${u.n}`, tag:"Übung · " + u.themen.join(" · "), href:`#/bereich/uebung` }));
+UE.forEach(u => {
+  SEARCH_IX.push({ label:`Hausübung ${u.n}`, tag:"Übung · " + u.themen.join(" · "), href:`#/bereich/uebung/hu-${u.n}` });
+  (u.nachtrag || []).forEach(x => SEARCH_IX.push({ label:`Nachtrag HÜ ${u.n} · Aufgabe ${x.aufgabe}`,
+    tag:"Übung · Nachtrag" + (x.zu ? " · " + x.zu : ""), href:`#/bereich/uebung/hu-${u.n}` }));
+});
 VT.filter(v => !v.missing).forEach(v => SEARCH_IX.push({ label:`Vortragsübung ${v.n}`, tag:"Vortragsübung · " + v.themen.join(" · "), href:`#/bereich/vortrag` }));
 
 const si = document.getElementById("search"), res = document.getElementById("results");
