@@ -29,11 +29,23 @@
 (`skript_stand.json`) neu oder geändert sind. Nur diese bearbeiten; danach `--merken`. Stand jetzt: 49 Seiten (28.11.2026),
 verwendet wurde nur das Inhaltsverzeichnis. Beachte den Skript-Hinweis in Abschnitt 5.
 
-### Quota-Regeln
-- Keine Agenten-Läufe für Unverändertes oder schon Geprüftes. Agenten nur für neue/geänderte Einheiten, so wenige wie nötig.
-- Vor dem Arbeiten: diese Datei + `verifReport()` statt alles neu zu lesen. PDFs nur öffnen, wenn ihr Inhalt wirklich gebraucht wird.
-- Technik-Check einmal am Ende (Formelfehler = 0, Konsole leer), nicht nach jedem Schritt.
-- Antworten im Chat kurz: Ergebnis, Offenes, sonst nichts.
+### Token-Sparregeln (verbindlich, in dieser Reihenfolge anwenden)
+1. **Lesen:** Nur diese Datei (Abschnitt 0) + gezielt per Suche die Stelle, die geändert wird. Nie die ganze index.html lesen,
+   nie selbst Geschriebenes zurücklesen, PDFs/Bilder nur öffnen, wenn ihr Inhalt wirklich gebraucht wird.
+2. **Ändern:** Alles zu einer Aufgabe in **einem** Patch bündeln (ein Skript mit eindeutigen Ankern, das bei Nichttreffer abbricht).
+   Layout bevorzugt über den CSS-Block „DESIGN v2“ am Ende des Stylesheets statt vieler Einzeländerungen.
+3. **Inhalt vs. Layout trennen:** Darstellung im Renderer/CSS lösen, nicht in den Daten — dann bleibt der Prüfstand gültig
+   (Beispiel: `vert()` bricht Formelketten nur in der Anzeige um).
+4. **Prüfen:** Genau **ein** Browser-Aufruf am Ende, der alles zugleich misst (Formelfehler, Konsole, `verifReport()`, Zähler);
+   höchstens 1–2 verkleinerte Screenshots, nur wenn das Aussehen beurteilt werden muss.
+5. **Agenten/Workflows:** nur für neue oder geänderte Inhalts-Einheiten („?“) oder auf ausdrückliche Ansage — nie für Layout,
+   Verlinken, Umformatieren, schon Geprüftes.
+6. **Reden:** Keine Zwischenberichte außer bei echten Überraschungen. Abschluss in wenigen Zeilen: Ergebnis, Offenes.
+
+### Design-Notizen (Layout-Wünsche des Nutzers)
+Einzige Quelle: Konstante `DESIGN_NOTES` in index.html (Seite `#/notizen`, Knopf „📝 Notizen“ in der Kopfzeile).
+Neue Wünsche dort anhängen (`s:"offen"`), **erst auf Ansage umsetzen**, danach `s:"erledigt"` + Datum `e`. `s:"behalten"` = nicht ändern.
+Reine Layout-Änderungen ändern den Prüfstand nicht — Inhalt dabei nicht anfassen.
 
 ### Stand der Prüfung (2026-12-01)
 Alle 12 Aufgaben von Testat 1 und alle 32 Werkzeuge: **✓ verifiziert, nicht generalgeprüft**. Alle Links geprüft (31 Dateien).
@@ -166,6 +178,16 @@ Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.cla
   Themen-Kuchendiagramm mit Filter, Merkzettel, Abfrage-Modus, Werkzeug-Chips mit Popover; alle 12 Aufgaben ins neue
   Schema überführt (Aufgabe im Wortlaut des Blattes, Teilaufgaben als eigene Lösungskarten, nummerierte Schritte mit
   Stichwort, Merksatz, Fallen als Liste). Altes Schema (`stmt/plan/sol/falle`) ist entfallen.
+
+- **2026-12-01 — Phase 4:** Prüfstand (`VERIF`, Hash je Einheit, 3 Stufen), Skript-Stand (`skript_stand.py`), Design-Notizen-Seite,
+  Hinweis-Zeile (KI-erstellt, privat, ohne Gewähr).
+- **2026-12-01 — Phase 5 (Design v2, alle 10 offenen Notizen):** CSS-Block „DESIGN v2“ am Ende des Stylesheets — eckig, Serifenschrift,
+  volle Breite, dezente Feldfarben (linke Kante + Tönung), mehr Luft. Aufgaben sind aufklappbare `<details class="task">` (Blätter offen),
+  Reihenfolge Aufgabe → Lösungskarten → Kernidee → Werkzeuge → Fallen; an jeder Aufgabe Schalter (Abfrage-Modus, Lösungen klappen,
+  nach oben). `vert()` bricht Formelketten nur in der Anzeige um. Merkzettel mit Leitgedanke + Teil-Titeln. Schnellzugriff nach
+  Gruppe farbcodiert (`HGROUPS`). Inhalt unverändert → Prüfstand weiter 44 × ✓.
+  Hinweise: Die KaTeX-Schrift hat keine Umlaute, deshalb Schriftstapel Latin Modern → CMU → Cambria (echtes LaTeX-Schriftbild nur,
+  wenn Latin Modern installiert ist). Große Patches als Dateien anlegen (Befehlszeile verträgt nur wenige tausend Zeichen).
 
 ## 8. Nächste Schritte (Vorschlag)
 1. Testat 2 und 3 ausarbeiten, sobald das Material da ist (gleiches Schema, Kuchen entsteht automatisch).

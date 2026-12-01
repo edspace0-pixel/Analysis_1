@@ -446,6 +446,14 @@ table.axi{border-collapse:collapse; font-size:13.6px}
 .vst-g{color:var(--te); border-color:var(--te)}
 .vst-u{color:#dc2626; border-color:#dc2626}
 .vfoot{font-size:11.5px; color:var(--muted); margin:18px 0 0}
+/* Hinweis-Zeile unter dem Kopf + Design-Notizen */
+.disc{font-size:11.5px; line-height:1.45; color:var(--muted); text-align:center; padding:5px 18px; border-bottom:1px solid var(--line); background:var(--panel)}
+.hbtn{text-decoration:none; white-space:nowrap}
+@media (max-width:760px){ .hbtn span{display:none} }
+.dnote{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--c); padding:10px 14px; margin:0 0 10px; max-width:900px}
+.dnote h3{margin:0 0 3px; font-size:15px}
+.dnote p{margin:0; font-size:14px}
+.dnote .dst{float:right; font-size:11px; font-weight:800; color:var(--muted); border:1px solid var(--line); padding:0 7px; margin-left:10px}
 
 /* Abfrage-Modus: Inhalte verdeckt, Stichwörter bleiben stehen; Klick deckt auf */
 .recall .rv:not(.shown) .rvw{position:relative; cursor:pointer; min-height:28px; overflow:hidden}
@@ -495,6 +503,76 @@ table.vt td.n{color:#dc2626; font-weight:800}
 footer{max-width:1180px; margin:0 auto; padding:16px 18px; color:var(--muted); font-size:12px}
 @media (max-width:760px){ .search input{width:170px} }
 @media (max-width:560px){ .search input{width:140px} .brand small{display:none} .task{padding:13px 12px} .solbody{padding:6px 10px 10px} }
+
+/* ===================== DESIGN v2 (2026-12-01) =====================
+   Wünsche des Nutzers (siehe DESIGN_NOTES): ruhig und penibel aufgeräumt, alles eckig, dezentes Farbschema je Feld,
+   Serifenschrift im LaTeX-Stil, volle Bildschirmbreite am PC, mehr Luft in den Rechnungen. Handy-Ansicht bleibt wie sie war.
+   Dieser Block überschreibt die Regeln darüber — Layout-Änderungen bevorzugt HIER machen. */
+:root{ --serif:"Latin Modern Roman","CMU Serif","Computer Modern Serif",Cambria,Georgia,"Times New Roman",serif;
+  --radius:0px; --shadow:0 1px 2px rgba(15,23,42,.07) }
+[data-theme="dark"]{ --shadow:0 1px 2px rgba(0,0,0,.4) }
+*{border-radius:0 !important}                                  /* eckig; SVG-Formen (Mindmap, Kuchen, Venn) sind davon nicht betroffen */
+body{font:16.5px/1.65 var(--serif)}
+button,input{font-family:var(--serif)}
+main,.hwrap,footer{max-width:none}
+main{padding:20px clamp(16px,2.6vw,44px) 56px}
+.hwrap,footer,.disc{padding-left:clamp(16px,2.6vw,44px); padding-right:clamp(16px,2.6vw,44px)}
+.lead,.sub,.hero p,.viz .vsub,.task,.dnote,.note{max-width:none}
+svg.mm{max-height:640px}
+/* flache Farben statt Verläufe */
+.area.vt,.titlebar.vt .ic{background:#0e7490} .area.ue,.titlebar.ue .ic{background:#b45309}
+.area.te,.titlebar.te .ic{background:#15803d} .area.kl,.titlebar.kl .ic{background:#9f1239}
+.titlebar .ic,.brand .logo{background:var(--g1)}
+.titlebar.sk .ic{background:var(--c)}
+/* Schnellzugriff: farbcodiert nach Gruppe (wie die Bereichsfelder) */
+.hleg{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--muted); margin:-4px 0 10px}
+.hleg i{display:inline-block; width:11px; height:11px; margin-right:6px; background:var(--hc); vertical-align:-1px}
+.htile{color:#fff; border:0; background:var(--hc)}
+.htile small{color:rgba(255,255,255,.92)}
+.htile .hi{background:rgba(255,255,255,.2)}
+.htile .hs,.htile .hs.has{color:#fff; border:1px solid rgba(255,255,255,.65)}
+/* Aufgabe = aufklappbare Karte */
+.blatthead{margin:40px 0 12px}
+.task{padding:0; margin:0 0 12px}
+.task[open]{margin-bottom:30px}
+.task>summary{list-style:none; cursor:pointer; padding:11px 16px; margin:0}
+.task>summary::-webkit-details-marker{display:none}
+.task>summary::before{content:"\25B8"; color:var(--muted); font-size:13px; width:12px}
+.task[open]>summary::before{content:"\25BE"}
+.task[open]>summary{border-bottom:1px solid var(--line)}
+.taskb{padding:14px 22px 18px}
+.tctl{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin:0 0 12px}
+.tend{display:flex; justify-content:flex-end; margin-top:18px}
+.tthema{font-family:var(--serif)}
+/* Felder: gleiche Bauart, dezente Farbe je Feldtyp (linke Kante + Hauch Tönung) */
+.tq,.mbox,.idee,.fazit,.merk,.kern,.fwz,.erg,.falle{border:0; border-left:3px solid var(--fc,#64748b); background:var(--fb,transparent);
+  padding:10px 16px; margin-top:16px}
+.tq{--fb:var(--bg); margin-top:0; font-size:inherit}
+.idee{--fc:var(--s1); --fb:color-mix(in srgb, var(--s1) 7%, var(--panel)); margin:0 0 8px; font-size:inherit}
+.fazit{--fc:var(--te); --fb:color-mix(in srgb, var(--te) 6%, var(--panel)); font-size:inherit}
+.merk{--fc:var(--s7); --fb:color-mix(in srgb, var(--s7) 8%, var(--panel)); font-size:inherit}
+.kern{--fc:var(--s3); --fb:color-mix(in srgb, var(--s3) 8%, var(--panel)); font-size:inherit}
+.erg{--fc:var(--te)}
+.falle{--fc:var(--s4); --fb:color-mix(in srgb, var(--s4) 10%, var(--panel)); font-size:inherit}
+.fwz .twz{margin-top:2px}
+.lbl,.il{font-size:11px; letter-spacing:1px}
+.hint{font-size:.92em}
+/* Teil-Lösungskarten und Schritte: mehr Luft, klare Raster */
+.teil{margin-top:22px}
+.teil>summary{background:transparent; padding:10px 16px}
+.teil h4{font-size:1em}
+.teilb{padding:14px 18px 16px}
+.st{grid-template-columns:minmax(170px,250px) minmax(0,1fr); gap:6px 26px; padding:15px 0}
+.sht{font-size:.93em}
+.sb{font-size:inherit; line-height:1.85}
+.sb .katex-display{margin:.6em 0}
+.sno{background:transparent; color:var(--ink); border:1.5px solid var(--ink); font-family:var(--serif)}
+[data-theme="dark"] .sno{color:var(--ink)}
+.wchip{background:transparent; font-family:var(--serif)}
+.mzlead{font-size:13.5px; color:var(--muted); margin:2px 0 4px}
+.mzpt{font-style:italic}
+.mztt{font-size:14.5px} .mzl{font-size:14px}
+@media (max-width:640px){ .st{grid-template-columns:1fr} .taskb{padding:12px 12px 14px} .teilb{padding:12px 12px 14px} }
 </style>
 <link rel="stylesheet" href="website_data/katex/katex.min.css">
 <script src="website_data/katex/katex.min.js"></script>
@@ -515,9 +593,12 @@ footer{max-width:1180px; margin:0 auto; padding:16px 18px; color:var(--muted); f
       <input id="search" type="text" placeholder="Aufgabe, Werkzeug, Thema …" autocomplete="off">
       <div class="results" id="results"></div>
     </div>
+    <a class="btn hbtn" href="#/notizen" title="Design-Notizen: offene Layout-Wünsche">📝<span> Notizen</span></a>
     <button class="btn" id="theme" title="Hell/Dunkel umschalten">🌙</button>
   </div>
 </header>
+<div class="disc">Hinweis: Diese Seite wurde von einer KI erstellt und dient nur der privaten Nutzung. Sie ist kein eigenes geistiges Eigentum —
+  Aufgaben und Stoff stammen aus der Vorlesung Analysis 1 (Uni Stuttgart). Kein Anspruch auf Richtigkeit oder Vollständigkeit.</div>
 
 <main id="app"><noscript>Bitte JavaScript aktivieren — die Seite wird per Script aufgebaut.</noscript></main>
 
@@ -1649,6 +1730,10 @@ function initMindmap(){
   load();
 }
 
+/* Schnellzugriff: Farbe = Gruppe (wie die Bereichsfelder farbcodiert) */
+const HGROUPS = [["Beweisen","#4f46e5"],["Mengen & Abbildungen","#0d9488"],["Rechnen & Abschätzen","#b45309"],["Reelle Zahlen & Grenzwerte","#be185d"]];
+const HGROUP = { logik:0, induktion:0, mengen:1, abzaehlbar:1, koerper:2, ungleichungen:2, summen:2, komplex:2, supinf:3, folgen:3 };
+
 /* ---------- Startseite ---------- */
 function renderHome(){
   let h = `<section class="hero"><h1>Übersicht Analysis 1 <span class="sem">[W26/27]</span></h1>
@@ -1660,10 +1745,11 @@ function renderHome(){
       <span class="at">${b.title}</span><span class="as">${b.tag}</span></a>`).join("") + `</div>`;
 
   h += `<h2 class="sechead">⚡ Schnellzugriff — Hands-on-Themen</h2>
-    <p class="sub">Spickzettel zum Rechnen & Beweisen — noch Gerüst. Wo schon Aufgaben aus Testat 1 passen, sind sie verlinkt (grüne Zahl).</p>
+    <p class="sub">Spickzettel zum Rechnen & Beweisen — noch Gerüst. Wo schon Aufgaben aus Testat 1 passen, sind sie verlinkt (Zahl rechts).</p>
+    <div class="hleg">${HGROUPS.map(g => `<span><i style="--hc:${g[1]}"></i>${g[0]}</span>`).join("")}</div>
     <div class="htiles">` + HANDSON.map(t => {
       const n = t.seen.length;
-      return `<a class="htile" href="#/ref/${t.key}"><span class="hi">${t.icon}</span>
+      return `<a class="htile" style="--hc:${HGROUPS[HGROUP[t.key] || 0][1]}" href="#/ref/${t.key}"><span class="hi">${t.icon}</span>
         <span class="hb"><span class="ht">${t.title}</span><small>${t.tag}</small></span>
         <span class="hs ${n?"has":""}">${n ? n+" Aufg." : "folgt"}</span></a>`;
     }).join("") + `</div>`;
@@ -1872,18 +1958,20 @@ function wireViz(st){
   });
 }
 
-/* ---------- Merkzettel: jede Aufgabe in ein, zwei Zeilen ---------- */
+/* ---------- Merkzettel: jede Aufgabe in wenigen Zeilen (Leitgedanke + Merksatz je Teil) ---------- */
 function renderMerkzettel(t){
-  const blocks = t.blaetter.map(b => `<div class="mzb"><div class="mzh">Hausübung ${b.n}</div>` + b.aufgaben.map(a =>
-    `<div class="mzt"><a class="mztn" href="#/testat/${t.n}/a-${a.id}">A${a.nr}</a><div class="mzc">
-      <div class="mztt">${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</div>` +
-      a.teile.map(p => `<div class="mzl">${p.k ? `<span class="mzk">${p.k}</span>` : ""}<span class="mzx">${p.merk}</span></div>`).join("") +
-    `</div></div>`).join("") + `</div>`).join("");
-  return `<details class="wk mz" id="mz"><summary>📝 Merkzettel — jede Aufgabe in ein, zwei Zeilen
-    <small>die Beweis-Skelette zum Wiederholen kurz vor dem Testat</small></summary><div class="wkbody mzbody">${blocks}</div></details>`;
+  const blocks = t.blaetter.map(b => `<div class="mzb"><div class="mzh">Hausübung ${b.n}</div>` + b.aufgaben.map(a => {
+    const lead = a.kern || (a.teile.length === 1 ? a.teile[0].idee : "");
+    return `<div class="mzt"><a class="mztn" href="#/testat/${t.n}/a-${a.id}">A${a.nr}</a><div class="mzc">
+      <div class="mztt">${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</div>
+      ${lead ? `<div class="mzlead">${lead}</div>` : ""}` +
+      a.teile.map(p => `<div class="mzl">${p.k ? `<span class="mzk">${p.k}</span>` : ""}<span class="mzx">${a.teile.length > 1 ? `<i class="mzpt">${p.t}:</i> ` : ""}${p.merk}</span></div>`).join("") +
+    `</div></div>`; }).join("") + `</div>`).join("");
+  return `<details class="wk mz" id="mz"><summary>📝 Merkzettel — jede Aufgabe in wenigen Zeilen
+    <small>Leitgedanke und Beweis-Skelett zum Wiederholen kurz vor dem Testat</small></summary><div class="wkbody mzbody">${blocks}</div></details>`;
 }
 
-/* ---------- Aufgaben-Karte: Aufgabe → Kernidee → Teile mit nummerierten Schritten → Merksatz → Fallen ---------- */
+/* ---------- Aufgaben-Karte (aufklappbar): Aufgabe → Lösungskarten je Teil → Kernidee → Werkzeuge → Fallen ---------- */
 const FIGS = {
   venn:   () => vennGrid(),
   cantor: () => `<div class="figbox">${cantorSvg()}<div class="figcap">` +
@@ -1899,19 +1987,73 @@ function wchip(k, small){
 }
 function teilId(a, p){ return `a-${a.id}-` + (p.k ? p.k.replace(/[^a-z]/gi, "").toLowerCase() : "l"); }   /* "-l" = Lösung (nur ein Teil) */
 function tagClass(tag){ return "tg-" + String(tag).toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+
+/* Abgesetzte Formeln „ins Vertikale“ umbrechen — NUR in der Anzeige; die Daten bleiben unverändert, der Prüfstand gültig.
+   Ketten werden an =, ≥, ≤, <, > (ab 3 Relationen, oder 2 bei langer Zeile) bzw. an ⇔/⇒ (ab 2) umgebrochen und ausgerichtet;
+   mit \qquad nebeneinander gesetzte Formeln kommen untereinander. Formeln mit eigenem \begin{…} bleiben wie sie sind. */
+function vertTex(tex){
+  if(tex.includes("\\begin{")) return tex;
+  const ops = [], qq = [];
+  let depth = 0, par = 0;
+  for(let i = 0; i < tex.length; i++){
+    const ch = tex[i];
+    if(ch === "\\"){
+      const m = /^\\([a-zA-Z]+|[^])/.exec(tex.slice(i)), cmd = m[1], top = depth === 0 && par === 0;
+      if(top && cmd === "qquad") qq.push([i, i + m[0].length]);
+      else if(top && cmd === "overset"){                      /* \overset{…}{=} zählt als EIN Operator */
+        let j = i + m[0].length, g = 0, d = 0;
+        for(; j < tex.length && g < 2; j++){ if(tex[j] === "{") d++; else if(tex[j] === "}" && --d === 0) g++; }
+        ops.push({ a:i, b:j, logic:false }); i = j - 1; continue;
+      }
+      else if(top && /^(ge|le|geq|leq)$/.test(cmd)) ops.push({ a:i, b:i + m[0].length, logic:false });
+      else if(top && /^(Leftrightarrow|Longrightarrow|Rightarrow)$/.test(cmd)) ops.push({ a:i, b:i + m[0].length, logic:true });
+      i += m[0].length - 1; continue;
+    }
+    if(ch === "{") depth++; else if(ch === "}") depth--;
+    else if(ch === "(") par++; else if(ch === ")") par = Math.max(0, par - 1);
+    else if(depth === 0 && par === 0 && (ch === "=" || ch === "<" || ch === ">") && tex[i-1] !== ":") ops.push({ a:i, b:i + 1, logic:false });
+  }
+  const cl = s => s.replace(/^(\\ |\s)+/, "").replace(/(\\ |\s)+$/, "");
+  const bounds = []; let s0 = 0;
+  for(const [a,b] of qq){ bounds.push([s0, a]); s0 = b; }
+  bounds.push([s0, tex.length]);
+  const rows = []; let pre = "", changed = bounds.length > 1;
+  for(const [a,b] of bounds){
+    const str = cl(tex.slice(a, b)), so = ops.filter(o => o.a >= a && o.b <= b);
+    if(!str) continue;
+    if(!so.length && /^\\text\{[^{}]*\}$/.test(str)){ pre = str + "\\ "; continue; }      /* „und“ zwischen zwei Formeln */
+    const lg = so.filter(o => o.logic), use = lg.length ? lg : so;
+    const need = lg.length ? lg.length >= 2 : (so.length >= 3 || (so.length === 2 && str.length > 64));
+    if(!need){ rows.push(pre + str); pre = ""; continue; }
+    changed = true;
+    const end = k => (k + 1 < use.length ? use[k+1].a : b);
+    let out;
+    if(lg.length){
+      const first = cl(tex.slice(a, use[0].a));
+      out = (first ? "&" + first + "\\\\[5pt]" : "") + use.map((o, k) => tex.slice(o.a, o.b) + "\\ &" + cl(tex.slice(o.b, end(k)))).join("\\\\[5pt]");
+    } else {
+      out = cl(tex.slice(a, use[0].a)) + " " + use.map((o, k) => "&" + cl(tex.slice(o.a, end(k)))).join("\\\\[5pt]");
+    }
+    rows.push(pre + "\\begin{aligned}" + out + "\\end{aligned}"); pre = "";
+  }
+  if(!changed) return tex;
+  return rows.length === 1 ? rows[0] : "\\begin{aligned}" + rows.map(r => "&" + r).join("\\\\[9pt]") + "\\end{aligned}";
+}
+function vert(html){ return html.replace(/\\\[([^]*?)\\\]/g, (m, t) => "\\[" + vertTex(t) + "\\]"); }
+
 function renderTeil(a, p){
   const steps = p.schritte.map((s,i) => `<li class="st rv">
       <div class="sh"><div class="shl"><span class="sno">${i+1}</span><span class="sht">${s.tag ? `<span class="b ${tagClass(s.tag)}">${s.tag}</span>` : ""}${s.h}</span></div>
         ${(s.w && s.w.length) ? `<div class="swz">${s.w.map(k => wchip(k, true)).join("")}</div>` : ""}</div>
-      <div class="sb rvw"><div class="rvi">${s.b}</div></div></li>`).join("");
+      <div class="sb rvw"><div class="rvi">${vert(s.b)}</div></div></li>`).join("");
   return `<details class="teil" id="${teilId(a,p)}" open>
     <summary><span class="tk">${p.k || "Lösung"}</span><h4>${p.t}</h4><span class="tp">${p.p} P</span></summary>
     <div class="teilb">
-      ${p.idee ? `<div class="idee rv"><div class="il">💡 Idee</div>${RV(p.idee)}</div>` : ""}
+      ${p.idee ? `<div class="idee rv"><div class="il">Idee</div>${RV(p.idee)}</div>` : ""}
       ${(p.fig && FIGS[p.fig]) ? `<div class="rv">${RV(FIGS[p.fig]())}</div>` : ""}
       <ol class="steps">${steps}</ol>
       ${p.fazit ? `<div class="fazit rv">${RV(p.fazit)}</div>` : ""}
-      ${p.merk ? `<div class="merk rv"><div class="il">🧠 Merke</div>${RV(p.merk)}</div>` : ""}
+      ${p.merk ? `<div class="merk rv"><div class="il">Merke</div>${RV(p.merk)}</div>` : ""}
       ${p.extra ? `<div class="aside rv">${RV(p.extra)}</div>` : ""}
     </div></details>`;
 }
@@ -1924,20 +2066,40 @@ function renderTask(a){
         <div class="qt">${p.auf}${hint(p.hinweis)}</div><span class="qp">${p.p} P</span></li>`).join("")}</ol>`
     : `<div class="qt">${a.teile[0].auf}</div>${hint(a.teile[0].hinweis)}`;
   q += hint(a.hinweis);
-  return `<article class="task" id="a-${a.id}" data-thema="${a.thema}">
-    <header class="task-h"><span class="tnum">HÜ ${a.hu} · A${a.nr}</span><h3>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</h3>
+  return `<details class="task" id="a-${a.id}" data-thema="${a.thema}">
+    <summary class="task-h"><span class="tnum">HÜ ${a.hu} · A${a.nr}</span><h3>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</h3>
       <button type="button" class="tthema" data-thema="${a.thema}" title="Nur Aufgaben zu diesem Thema zeigen"><i class="sw" style="background:var(--s${th.slot})"></i>${th.short || th.label}</button>
-      <span class="pts">${a.p} P</span>${vbadge(a.id)}</header>
-    <section class="tq"><div class="lbl">📋 Aufgabe</div>${q}</section>
-    ${a.kern ? `<div class="kern"><div class="lbl">🎯 Kernidee</div>${a.kern}</div>` : ""}
-    ${a.box ? `<div class="mbox">${a.box}</div>` : ""}
-    <div class="twz"><span class="lbl">🧰 Werkzeuge</span>${a.tools.map(k => wchip(k)).join("")}</div>
-    ${(a.fig && FIGS[a.fig]) ? `<div class="rv">${RV(FIGS[a.fig]())}</div>` : ""}
-    ${a.teile.map(p => renderTeil(a, p)).join("")}
-    ${a.ergebnis ? `<div class="erg rv"><div class="lbl">📌 Ergebnis auf einen Blick</div>${RV(a.ergebnis)}</div>` : ""}
-    ${(a.fallen && a.fallen.length) ? `<div class="falle"><div class="lbl">⚠️ Typische Fallen</div><ul>${a.fallen.map(f => `<li>${f}</li>`).join("")}</ul></div>` : ""}
-  </article>`;
+      <span class="pts">${a.p} P</span>${vbadge(a.id)}</summary>
+    <div class="taskb">
+      <div class="tctl"><button type="button" class="btn sm" data-act="recall">Abfrage-Modus</button><button type="button" class="btn sm" data-act="fold">Lösungen einklappen</button></div>
+      <section class="tq"><div class="lbl">Aufgabe</div>${q}</section>
+      ${a.box ? `<div class="mbox">${a.box}</div>` : ""}
+      ${(a.fig && FIGS[a.fig]) ? `<div class="rv">${RV(FIGS[a.fig]())}</div>` : ""}
+      ${a.teile.map(p => renderTeil(a, p)).join("")}
+      ${a.ergebnis ? `<div class="erg rv"><div class="lbl">Ergebnis auf einen Blick</div>${RV(a.ergebnis)}</div>` : ""}
+      ${a.kern ? `<div class="kern"><div class="lbl">Kernidee</div>${a.kern}</div>` : ""}
+      <div class="fwz"><div class="lbl">Werkzeuge</div><div class="twz">${a.tools.map(k => wchip(k)).join("")}</div></div>
+      ${(a.fallen && a.fallen.length) ? `<div class="falle"><div class="lbl">Typische Fallen</div><ul>${a.fallen.map(f => `<li>${f}</li>`).join("")}</ul></div>` : ""}
+      <div class="tend"><button type="button" class="btn sm" data-act="top">↑ nach oben</button></div>
+    </div></details>`;
 }
+/* Schalter an jeder Aufgabe: Abfrage-Modus, Lösungen ein-/ausklappen, nach oben (ein Listener für alle) */
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if(!b) return;
+  const task = b.closest(".task"), act = b.dataset.act;
+  if(act === "top"){ window.scrollTo(0, 0); return; }
+  if(act === "recall"){
+    const on = task.classList.toggle("recall");
+    b.textContent = on ? "Abfrage beenden" : "Abfrage-Modus";
+    if(on) task.querySelectorAll("details.teil").forEach(d => { d.open = true; });
+    task.querySelectorAll(".rv.shown").forEach(x => x.classList.remove("shown"));
+  } else if(act === "fold"){
+    const ds = [...task.querySelectorAll("details.teil")], any = ds.some(d => d.open);
+    ds.forEach(d => { d.open = !any; });
+    b.textContent = any ? "Lösungen ausklappen" : "Lösungen einklappen";
+  }
+});
 
 function renderTestat(n){
   const t = TESTATE.find(x => String(x.n)===String(n));
@@ -1958,7 +2120,7 @@ function renderTestat(n){
     vizHtml(t, st) +
     `<div class="tbar">
       <button class="btn" id="btnRecall" aria-pressed="false" title="Nur Aufgabe und Schritt-Stichwörter zeigen — Inhalte einzeln aufdecken">🧠 Abfrage-Modus</button>
-      <button class="btn" id="btnFold">▾ Lösungen einklappen</button>
+      <button class="btn" id="btnFold">▸ Alle Aufgaben aufklappen</button>
       <button class="btn" id="openMz">📝 Merkzettel</button>
       <button class="btn" id="openWk">🧰 Werkzeugkasten</button>
       <div class="jump">${t.blaetter.map(b => `<span class="jg"><b>HÜ ${b.n}</b>${b.aufgaben.map(a =>
@@ -1987,21 +2149,22 @@ function renderTestat(n){
     rb.setAttribute("aria-pressed", String(on));
     rb.textContent = on ? "👀 Abfrage-Modus beenden" : "🧠 Abfrage-Modus";
     rh.hidden = !on;
-    if(on) document.querySelectorAll("details.teil").forEach(d => { d.open = true; });
+    if(on) document.querySelectorAll("details.task, details.teil").forEach(d => { d.open = true; });
     document.querySelectorAll(".rv.shown").forEach(x => x.classList.remove("shown"));
   });
   const fb = document.getElementById("btnFold");
   fb.addEventListener("click", () => {
-    const ds = [...document.querySelectorAll("details.teil")], anyOpen = ds.some(d => d.open);
+    const ds = [...document.querySelectorAll("details.task")], anyOpen = ds.some(d => d.open);
     ds.forEach(d => { d.open = !anyOpen; });
-    fb.textContent = anyOpen ? "▸ Lösungen ausklappen" : "▾ Lösungen einklappen";
+    fb.textContent = anyOpen ? "▸ Alle Aufgaben aufklappen" : "▾ Alle Aufgaben zuklappen";
   });
   for(const [btn, id] of [["openMz","mz"],["openWk","wk"]]){
     document.getElementById(btn).addEventListener("click", () => {
       const d = document.getElementById(id); d.open = true; d.scrollIntoView({block:"start"});
     });
   }
-  document.querySelectorAll(".tthema").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tthema").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault();                                        /* Chip sitzt im <summary>: Aufklappen verhindern */
     setThemaFilter(b.dataset.thema);
     if(TFILTER) document.getElementById("tfbar").scrollIntoView({block:"start"});
   }));
@@ -2012,6 +2175,7 @@ function scrollToAnchor(anchor){
   if(anchor.startsWith("w-")){ const wk = document.getElementById("wk"); if(wk) wk.open = true; }
   const task = el.closest(".task");
   if(task && task.hidden) setThemaFilter(null);                /* Ziel ist weggefiltert → Filter aufheben */
+  if(task && task.tagName === "DETAILS") task.open = true;     /* Aufgabe aufklappen */
   if(el.tagName === "DETAILS") el.open = true;
   el.scrollIntoView({block: anchor.startsWith("w-") ? "center" : "start"});   /* sofort springen: zuverlässiger als smooth */
   const fl = (anchor.startsWith("w-") || anchor.startsWith("hu-")) ? el : (anchor.startsWith("a-") ? task : null);
@@ -2020,7 +2184,7 @@ function scrollToAnchor(anchor){
 
 /* Abfrage-Modus: verdeckte Felder per Klick auf-/zudecken (ein Listener für die ganze Seite) */
 app.addEventListener("click", e => {
-  if(!app.classList.contains("recall")) return;
+  if(!e.target.closest(".recall")) return;                    /* global (#app) oder nur diese Aufgabe */
   if(e.target.closest("a, button, summary")) return;
   const rv = e.target.closest(".rv");
   if(!rv || String(window.getSelection()).length) return;
@@ -2095,6 +2259,53 @@ function renderSkript(id){
   typeset(app);
 }
 
+/* ---------- Design-Notizen ----------
+   Wünsche des Nutzers zum Layout. EINZIGE Quelle (auch für WORKFLOW.md). Neue Notiz = Eintrag anhängen.
+   s: "offen" (noch umzusetzen) · "erledigt" (umgesetzt, Datum in e) · "behalten" (gefällt, nicht ändern). */
+const DESIGN_NOTES = [
+  { d:"2026-12-01", s:"behalten", t:"Testat-Seite: oberer Teil",
+    x:"Übersicht mit Kuchendiagramm, Merkzettel und Werkzeugkasten sind sehr gut — so lassen." },
+  { d:"2026-12-01", s:"behalten", t:"Inhalt der Aufgaben",
+    x:"Der Content ist genau richtig. Bei allen Layout-Änderungen den Inhalt nicht anfassen." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Merkzettel etwas ausführlicher",
+    x:"Nur ein wenig mehr pro Aufgabe — er ist fast perfekt, nicht aufblähen." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Schalter an jeder Aufgabe",
+    x:"Abfrage-Modus und Lösungen ein-/ausklappen auch direkt an jeder Aufgabe anbieten, dazu ein Feld zum Zurückspringen nach oben." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Aufgaben zum Aufklappen",
+    x:"Auf der Testat-Seite bleiben die Blätter aufgeklappt: Überschrift „Hausübung n“, darunter die Links (Aufgabe, Abgabe, Aufschrieb, Feedback), dann die einzelnen Aufgaben — jede zum Aufklappen." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Leitbild: penibel aufgeräumt",
+    x:"Alles soll extrem aufgeräumt und übersichtlich wirken, als hätte es jemand penibel sortiert. Gilt als Maßstab für alle Layout-Punkte." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Reihenfolge in der Aufgabe",
+    x:"Kernidee und Werkzeuge unter den Teilaufgaben anordnen (nicht davor)." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Wissenschaftlicheres Layout, Schrift im LaTeX-Stil",
+    x:"Notation der Übungen wie in einem mathematischen Text; Schrift allgemein im LaTeX-Mathe-Stil." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Ruhiger: dezentes Farbschema, alles eckig",
+    x:"Die Aufgaben wirken visuell überfordernd. Felder klar, aber dezent farbcodieren. Keine Mischung aus runden und eckigen Formen: Grundlayout durchgehend eckig. Ausnahmen: kleine Felder, Hilfsabbildungen und Mindmaps, wenn die Form etwas codiert." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Mehr Luft in den Rechnungen",
+    x:"Mathematische Ausarbeitungen mehr ins Vertikale schreiben; etwas mehr Abstand zwischen Aufgaben und Teilaufgaben. Nur ein wenig, aufräumen ohne zu übertreiben — der Lesefluss zählt." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Volle Bildschirmbreite am PC",
+    x:"Das Grundlayout soll die ganze Breite nutzen (Ränder links/rechts sind am PC ungenutzt). Die Handy-Ansicht funktioniert sehr gut und bleibt so." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Schnellzugriff farbcodieren",
+    x:"Die Hands-on-Kacheln auf der Startseite farblich codieren wie die vier Bereichsfelder darüber." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Design-Notizen auf der Website",
+    x:"Notizen immer auch auf der Seite festhalten, erreichbar über ein kleines Feld in der Kopfzeile." },
+  { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Hinweis oben auf der Seite",
+    x:"Von KI erstellt, nur zur privaten Nutzung, kein eigenes geistiges Eigentum, kein Anspruch auf Richtigkeit." }
+];
+function renderNotizen(){
+  const grp = [["offen","Offen — noch umzusetzen","var(--s2)"],["behalten","Behalten — gefällt, nicht ändern","var(--te)"],["erledigt","Erledigt","var(--muted)"]];
+  let h = crumbs([["#/","Übersicht"],[null,"Design-Notizen"]]) +
+    `<div class="titlebar"><div class="ic">📝</div><h1>Design-Notizen</h1></div>
+     <p class="lead">Gesammelte Layout-Wünsche. „Offen“ wird erst auf Ansage umgesetzt; danach wandert der Eintrag nach „Erledigt“.</p>`;
+  for(const [key, title, col] of grp){
+    const items = DESIGN_NOTES.filter(n => n.s === key);
+    if(!items.length) continue;
+    h += `<div class="blockh">${title} (${items.length})</div>` + items.map(n =>
+      `<div class="dnote" style="--c:${col}"><span class="dst">${n.s === "erledigt" ? "erledigt " + n.e : "notiert " + n.d}</span><h3>${n.t}</h3><p>${n.x}</p></div>`).join("");
+  }
+  app.innerHTML = h;
+}
+
 /* ---------- Router ---------- */
 let VIEW = null;
 function route(){
@@ -2109,6 +2320,7 @@ function route(){
   else if(p[0]==="testat") renderTestat(p[1]);
   else if(p[0]==="ref") renderRef(p[1]);
   else if(p[0]==="skript") renderSkript(p[1]);
+  else if(p[0]==="notizen") renderNotizen();
   else renderHome();
   if(anchor) setTimeout(() => scrollToAnchor(anchor), 30); else window.scrollTo(0,0);
 }
@@ -2117,6 +2329,7 @@ window.addEventListener("hashchange", route);
 /* ---------- Suche ---------- */
 const SEARCH_IX = [];
 BEREICHE.forEach(b => SEARCH_IX.push({ label:b.title, tag:"Bereich", href:`#/bereich/${b.key}` }));
+SEARCH_IX.push({ label:"Design-Notizen", tag:"offene Layout-Wünsche", href:"#/notizen" });
 TESTATE.forEach(t => SEARCH_IX.push({ label:t.title, tag:"Testate · " + t.sub, href:`#/testat/${t.n}` }));
 ALL_TASKS.forEach(a => {
   const th = THEMEN.find(x => x.key === a.thema);
