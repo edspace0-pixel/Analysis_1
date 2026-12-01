@@ -295,38 +295,163 @@ svg.mm{display:block; width:100%; min-width:720px; height:auto;
 .blatthead h2 a{color:inherit; text-decoration:none}
 .blatthead h2 a:hover{text-decoration:underline}
 .blattfiles{margin:-4px 0 14px; display:flex; flex-direction:column; gap:6px}
+[hidden]{display:none !important}
+
+/* ---------- Testat: Themen-Kuchendiagramm ----------
+   Farbslots --s1 … --s8 = kategoriale Palette, mit dem Palette-Validator geprüft (benachbarte Stücke inkl. Ringschluss
+   letztes→erstes; hell auf #ffffff, dunkel auf #161d27). Drei helle Slots liegen unter 3:1 Kontrast zur Fläche →
+   die Tabelle mit Namen und Zahlen daneben ist Pflicht. Text trägt nie die Stückfarbe. */
+:root{ --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948 }
+[data-theme="dark"]{ --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767 }
+.viz{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 18px; margin:0 0 14px}
+.viz h2{margin:0; font-size:16.5px}
+.viz .vsub{margin:2px 0 10px; color:var(--muted); font-size:13px; max-width:840px}
+.vizb{display:grid; grid-template-columns:minmax(170px,216px) minmax(0,1fr); gap:10px 24px; align-items:center}
+.donut{max-width:216px; width:100%; margin:0 auto}
+.dsvg{display:block; width:100%; height:auto; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.dslice{stroke:var(--panel); stroke-width:2; cursor:pointer; outline:none; transition:opacity .15s, filter .15s}
+.dslice:hover,.dslice:focus-visible,.dslice.hot{filter:brightness(1.14)}
+.dslice.dim{opacity:.22}
+.dlab{font-size:13.5px; font-weight:800; fill:#fff; pointer-events:none}
+.dlab.dark{fill:#0b0b0b}
+[data-theme="dark"] .dlab.dark{fill:#fff}
+.dnum{font-size:38px; font-weight:800; fill:var(--ink)}
+.dsub{font-size:10.5px; font-weight:600; fill:var(--muted)}
+table.vleg{width:100%; border-collapse:collapse; font-size:13.5px}
+.vleg th{font-size:10.5px; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); text-align:left; font-weight:800; padding:2px 8px 4px; border-bottom:1px solid var(--line)}
+.vleg td{padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:middle}
+.vleg tbody tr:last-child td{border-bottom:0}
+.vleg .num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.vrow{cursor:pointer; outline:none}
+.vrow:hover td,.vrow:focus-visible td,.vrow.hot td{background:var(--bg)}
+.vrow.sel td{background:var(--g1-soft)}
+.vrow.dim td{opacity:.45}
+.vname{display:inline-flex; align-items:center; font-weight:650}
+.sw{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:8px; flex:none}
+.vtasks{display:flex; flex-wrap:wrap; gap:4px}
+.vtasks a{font-size:11px; font-weight:700; text-decoration:none; border:1px solid var(--line); border-radius:6px; padding:0 6px; background:var(--panel); white-space:nowrap}
+.vtasks a:hover{border-color:var(--accent)}
+.vtip{position:fixed; z-index:60; pointer-events:none; background:var(--ink); color:var(--panel); border-radius:8px; padding:6px 10px;
+  font-size:12px; line-height:1.4; box-shadow:var(--shadow); max-width:250px}
+.vtip b{display:block; font-size:14px}
+.tfbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 12px; padding:8px 12px; border-radius:10px;
+  background:var(--g1-soft); border:1px solid var(--line); font-size:13.5px; scroll-margin-top:76px}
+.tfbar span{display:inline-flex; align-items:center}
+.recallhint{margin:-4px 0 12px; padding:8px 12px; border-radius:10px; background:var(--g5-soft); border:1px solid var(--line); font-size:13.5px}
+
+/* ---------- Merkzettel ---------- */
+.mzbody{display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:6px 24px; padding-top:10px}
+.mzh{font-size:11.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); padding:6px 0}
+.mzt{display:grid; grid-template-columns:auto minmax(0,1fr); gap:9px; padding:7px 0; border-top:1px solid var(--line)}
+.mztn{align-self:start; font-size:11.5px; font-weight:800; color:#fff; background:var(--te); border-radius:7px; padding:1px 8px;
+  text-decoration:none; white-space:nowrap; margin-top:1px}
+[data-theme="dark"] .mztn{color:#0f141b}
+.mztt{font-weight:750; font-size:13.6px}
+.mzl{display:flex; gap:6px; font-size:13.2px; margin-top:3px; align-items:baseline}
+.mzk{font-weight:800; color:var(--accent); white-space:nowrap}
+.mzx{min-width:0; overflow-x:auto; overflow-y:hidden; padding:1px 0 2px}
+
+/* ---------- Aufgaben-Karte ---------- */
 .task{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
-  padding:16px 18px; margin:0 0 16px; scroll-margin-top:80px; max-width:1000px}
+  padding:16px 18px; margin:0 0 18px; scroll-margin-top:80px; max-width:1000px}
 .task.flash{animation:flashT 1.6s ease-out}
 @keyframes flashT{0%{box-shadow:0 0 0 4px var(--te)}100%{box-shadow:var(--shadow)}}
-.task-h{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.task-h{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px}
 .task-h .tnum{font-size:12px; font-weight:800; color:#fff; background:var(--te); border-radius:8px; padding:2px 9px; white-space:nowrap}
 [data-theme="dark"] .task-h .tnum{color:#0f141b}
-.task-h h3{margin:0; font-size:17.5px}
-.task-h .pts{margin-left:auto; font-size:12px; color:var(--muted); white-space:nowrap}
+.task-h h3{margin:0; font-size:17.5px; line-height:1.3}
+.tu{font-size:13px; font-weight:500; color:var(--muted); margin-left:4px}
+.tthema{font:inherit; display:inline-flex; align-items:center; font-size:12px; font-weight:650; color:var(--muted);
+  border:1px solid var(--line); border-radius:99px; padding:1px 10px 1px 8px; background:var(--panel); cursor:pointer; margin-left:auto; white-space:nowrap}
+.tthema:hover{border-color:var(--accent); color:var(--ink)}
+.tthema .sw{width:10px; height:10px; margin-right:6px}
+.task-h .pts{font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap}
 .lbl{font-size:11.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
-.stmt{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:14px; overflow-x:auto}
-.tools{margin-top:12px}
-.tools ul{margin:0; padding:0; list-style:none; display:grid; gap:5px}
-.tools li{border-left:3px solid var(--c); padding:2px 0 2px 10px; font-size:13.8px}
-.tools .tn{font-weight:750}
-.plan{margin-top:12px; border-left:3px solid var(--g2); background:var(--g2-soft); padding:9px 13px; border-radius:0 10px 10px 0; font-size:14.3px}
-.sol{margin-top:12px; border:1px solid var(--line); border-radius:10px; overflow:hidden}
-.sol>summary{cursor:pointer; padding:9px 13px; font-size:13.5px; font-weight:750; color:var(--accent); list-style:none; user-select:none; background:var(--bg)}
-.sol>summary::-webkit-details-marker{display:none}
-.sol>summary::before{content:"\25B8  "}
-.sol[open]>summary::before{content:"\25BE  "}
-.sol[open]>summary{border-bottom:1px solid var(--line)}
-.solbody{padding:6px 16px 12px; overflow-x:auto}
-.solbody p{margin:7px 0}
-.part{margin:10px 0 14px}
-.part+.part{border-top:1px dashed var(--line); padding-top:10px}
-.part h5{margin:0 0 6px; font-size:14.5px; color:var(--accent)}
-.b{display:inline-block; font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:6px; margin-right:6px; color:#fff; vertical-align:1px; letter-spacing:.3px}
-.b.ia{background:#0284c7} .b.is{background:#7c3aed} .b.f1{background:#16a34a} .b.f2{background:#d97706}
+
+/* Aufgabenstellung */
+.tq{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 14px 12px; font-size:14.3px; overflow-x:auto}
+.tq .geg{margin:0 0 4px}
+.qparts{list-style:none; margin:0; padding:0}
+.qparts li{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 12px; align-items:baseline; padding:7px 0; border-top:1px dashed var(--line)}
+.qparts li:first-child{border-top:0; padding-top:2px}
+.qparts li:last-child{padding-bottom:0}
+.qk{font-weight:800; color:var(--accent); white-space:nowrap; text-decoration:none}
+.qk:hover{text-decoration:underline}
+.qp{font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap}
+.nb{display:inline-block; white-space:nowrap; margin-right:12px}
+.hint{margin:7px 0 0; font-size:13.2px; color:var(--muted); border-left:3px solid var(--line); padding:1px 0 1px 10px}
+.tq .katex-display{margin:.5em 0}
+
+/* Kernidee, Wissenskasten, Werkzeug-Chips */
+.kern{margin-top:12px; border-left:3px solid var(--g2); background:var(--g2-soft); padding:8px 13px 9px; border-radius:0 10px 10px 0; font-size:14.3px}
+.mbox{margin-top:10px; border:1px solid var(--line); border-radius:10px; padding:9px 13px; overflow-x:auto}
+table.axi{border-collapse:collapse; font-size:13.6px}
+.axi th{font-weight:800; color:var(--accent); text-align:left; padding:2px 10px 2px 0; white-space:nowrap}
+.axi td{padding:2px 16px 2px 0; vertical-align:baseline}
+.axi td:nth-child(2){font-weight:650; white-space:nowrap}
+.twz{margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.twz .lbl{margin:0 4px 0 0}
+.wchip{font:inherit; font-size:12px; font-weight:700; line-height:1.5; padding:1px 10px; border-radius:99px; border:1.5px solid var(--c);
+  background:color-mix(in srgb, var(--c) 9%, var(--panel)); color:var(--ink); cursor:pointer}
+.wchip:hover{background:color-mix(in srgb, var(--c) 22%, var(--panel))}
+.wchip.sm{font-size:10.5px; font-weight:650; padding:0 7px; border-width:1px}
+.wpop{position:fixed; z-index:70; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-left:4px solid var(--c);
+  border-radius:12px; box-shadow:var(--shadow); padding:10px 13px 11px; font-size:13.5px; line-height:1.5}
+.wpop .wpt{font-size:10.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--muted)}
+.wpop .wpn{font-weight:800; font-size:14.5px; margin:1px 0 3px}
+.wpop .wpu{margin-top:7px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; font-size:11.5px; color:var(--muted)}
+.wpop .wpu a{font-size:11px; font-weight:700; text-decoration:none; border:1px solid var(--line); border-radius:6px; padding:0 6px}
+
+/* Teilaufgabe = eigene Lösungskarte */
+.teil{margin-top:14px; border:1px solid var(--line); border-radius:12px; overflow:hidden; scroll-margin-top:80px}
+.teil>summary{list-style:none; cursor:pointer; display:flex; align-items:baseline; gap:10px; padding:8px 14px; background:var(--bg); user-select:none}
+.teil>summary::-webkit-details-marker{display:none}
+.teil>summary::before{content:"\25B8"; color:var(--muted); font-size:12px}
+.teil[open]>summary::before{content:"\25BE"}
+.teil[open]>summary{border-bottom:1px solid var(--line)}
+.teil .tk{font-weight:800; color:var(--accent); white-space:nowrap}
+.teil h4{margin:0; font-size:15px; font-weight:750; line-height:1.35}
+.teil .tp{margin-left:auto; font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap}
+.teilb{padding:11px 14px 12px}
+.il{font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+.idee{background:var(--g1-soft); border-radius:10px; padding:7px 12px 8px; font-size:14.2px; margin:0 0 4px}
+
+/* Schritte: links Nummer + Stichwort (das Beweis-Skelett), rechts die Rechnung */
+.steps{list-style:none; margin:0; padding:0}
+.st{display:grid; grid-template-columns:minmax(150px,218px) minmax(0,1fr); gap:4px 18px; padding:10px 0; border-top:1px solid var(--line)}
+.steps .st:first-child{border-top:0}
+.shl{display:flex; gap:8px; align-items:flex-start}
+.sno{flex:none; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12px; font-weight:800; display:grid; place-items:center}
+[data-theme="dark"] .sno{color:#0f141b}
+.sht{font-weight:750; font-size:13.7px; line-height:1.45; padding-top:1px}
+.swz{display:flex; flex-wrap:wrap; gap:4px; margin:5px 0 0 30px}
+.sb{min-width:0; overflow-x:auto; overflow-y:hidden; font-size:14.5px; padding:2px 0 3px}   /* overflow-y:hidden: sonst Mini-Scrollbalken durch KaTeX-Zeilenhöhen */
+.sb .katex-display{margin:.4em 0; text-align:left}
+.sb .katex-display>.katex{text-align:left}
+.b{display:inline-block; font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:6px; margin-right:6px; color:#fff;
+  vertical-align:1px; letter-spacing:.3px; background:#64748b; white-space:nowrap}
+.b.tg-ia{background:#0284c7} .b.tg-iv{background:#64748b} .b.tg-is{background:#7c3aed}
+.b.tg-existenz{background:#0d9488} .b.tg-eindeutigkeit{background:#b45309}
+.fazit{margin-top:4px; padding:7px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--line); font-size:14.2px}
+.merk{margin-top:8px; padding:7px 12px 8px; border-radius:10px; background:var(--g5-soft); font-size:14.2px}
+.merk .rvi{overflow-x:auto; overflow-y:hidden; padding:1px 0 2px}
+.erg{margin-top:14px; border:1px solid var(--line); border-radius:12px; padding:9px 14px 4px}
 .aside{display:block; margin-top:9px; font-size:13.2px; color:var(--muted); border-left:3px solid var(--line); padding:1px 0 1px 10px}
 .tip{background:var(--g1-soft); border:1px solid var(--line); border-radius:10px; padding:7px 12px; font-size:13.3px}
-.falle{margin-top:12px; background:var(--g4-soft); border:1px solid var(--line); border-radius:10px; padding:9px 13px; font-size:13.5px}
+.falle{margin-top:14px; background:var(--g4-soft); border:1px solid var(--line); border-radius:10px; padding:9px 13px; font-size:13.6px}
+.falle ul{margin:2px 0 0; padding-left:19px}
+.falle li{margin:3px 0}
+
+/* Abfrage-Modus: Inhalte verdeckt, Stichwörter bleiben stehen; Klick deckt auf */
+.recall .rv:not(.shown) .rvw{position:relative; cursor:pointer; min-height:28px; overflow:hidden}
+.recall .rv:not(.shown) .rvi{visibility:hidden}
+.recall .rv:not(.shown) .rvw::after{content:"antippen zum Aufdecken"; position:absolute; inset:0; display:flex; align-items:center; padding:0 12px;
+  border-radius:8px; font-size:12px; font-weight:600; color:var(--muted); border:1px dashed var(--line);
+  background:repeating-linear-gradient(-45deg, var(--bg) 0 9px, var(--panel) 9px 18px)}
+.recall .rv:not(.shown) .rvw:hover::after{border-color:var(--accent); color:var(--ink)}
+.recall .rv.shown .rvw{cursor:pointer}
+@media (max-width:720px){ .vizb{grid-template-columns:1fr} .vleg th:nth-child(4),.vleg td:nth-child(4){display:none} }
+@media (max-width:640px){ .st{grid-template-columns:1fr} }
 .venngrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:12px; margin:6px 0 10px}
 .venn{margin:0; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px 8px 6px}
 .vsvg{display:block; width:100%; height:auto}
@@ -427,11 +552,11 @@ const BEREICHE = [
 const VT = [
   { n:1, datum:"16.10.2026",
     themen:["Formale Logik: Wahrheitstafeln, Quantoren negieren","Rechnen in Körpern: Rechenregeln aus Körper- und Ordnungsaxiomen"],
-    /* Achtung: Dateiname auf der Platte mit zerlegtem ü (u + U+0308) — daher ̈ im Pfad */
-    files:[["Vortragsuebung/VTUE1/Vortragsübung 1.pdf","📄 Blatt + Mitschrieb"]] },
+    /* Achtung: Auf der Platte heisst die Datei mit zerlegtem Umlaut (u + kombinierendes Trema U+0308). Deshalb steht im Pfad das JS-Escape \u0308 - nicht durch ein normales ue-Zeichen ersetzen! */
+    files:[["Vortragsuebung/VTUE1/Vortragsu\u0308bung 1.pdf","📄 Blatt + Mitschrieb"]] },
   { n:2, datum:"23.10.2026",
     themen:["Induktion ab n₀ (Satz 2.20)","Summe der Quadrate","Rechnen mit Summen","Geometrische Summe (Lemma 2.29)"],
-    files:[["Vortragsuebung/VTUE2/Vortragsübung 2.pdf","📄 Blatt + Mitschrieb"]] },
+    files:[["Vortragsuebung/VTUE2/Vortragsu\u0308bung 2.pdf","📄 Blatt + Mitschrieb"]] },
   { n:3, datum:"30.10.2026",
     themen:["Binomialkoeffizienten & Pascal-Dreieck","Binomischer Lehrsatz: Σ (n über k) = 2ⁿ","Verkettung injektiver/surjektiver/bijektiver Abbildungen"],
     files:[["Vortragsuebung/VTUE3/Vortragsuebung03.pdf","📄 Blatt"],["Vortragsuebung/VTUE3/VTUE3_Mitschrieb.pdf","✍️ Mitschrieb"]],
@@ -670,10 +795,10 @@ function vennSvg(k){
 }
 function vennGrid(){
   const cap = [
-    String.raw`<b>(1)</b> \((X\setminus A)\cup B\): alles außer \(A\setminus B\).`,
-    String.raw`<b>(2)</b> \((A\cup B)\setminus(A\cap B)\): in genau einem der beiden Kreise.`,
-    String.raw`<b>(3)</b> \(A\cup B\cup C\): alle drei Kreise.`,
-    String.raw`<b>(4)</b> \(A\cup\big(X\setminus(B\cap C)\big)\): alles außer \((B\cap C)\setminus A\).`
+    String.raw`<b>(1)</b> \((X\setminus A)\cup B\)`,
+    String.raw`<b>(2)</b> \((A\cup B)\setminus(A\cap B)\)`,
+    String.raw`<b>(3)</b> \(A\cup B\cup C\)`,
+    String.raw`<b>(4)</b> \(A\cup\big(X\setminus(B\cap C)\big)\)`
   ];
   return `<div class="venngrid">${[1,2,3,4].map(k=>`<figure class="venn">${vennSvg(k)}<figcaption>${cap[k-1]}</figcaption></figure>`).join("")}</div>`;
 }
@@ -718,305 +843,567 @@ function supSvg(){
   return s;
 }
 
+/* ---------- THEMEN fürs Kuchendiagramm ----------
+   Jedes Thema hat einen FESTEN Farbslot (CSS-Variablen --s1 … --s8): Die Farbe folgt dem Thema, nie dem Rang.
+   Neue Themen (Testat 2/3) bekommen die nächsten freien Slots 7 und 8 — danach in „Sonstiges“ falten. */
+const THEMEN = [
+  { key:"induktion",   slot:1, label:"Vollständige Induktion" },
+  { key:"abbildungen", slot:2, label:"Abbildungen: injektiv · surjektiv · bijektiv", short:"Abbildungen" },
+  { key:"mengen",      slot:3, label:"Mengen & Logik" },
+  { key:"koerper",     slot:4, label:"Körperaxiome" },
+  { key:"abzaehlbar",  slot:5, label:"Abzählbarkeit" },
+  { key:"supinf",      slot:6, label:"Supremum & Infimum" }
+];
+
 /* ---------- TESTAT 1: alle Aufgaben aus Hausübung 1–3 ----------
-   Aufgabe: { id, hu, nr, t, pts, sec (Skript-Abschnitt), tools:[TOOLS-Keys],
-              stmt (Aufgabe), plan (in Worten), sol (Lösung, HTML), falle (Fallen) } */
+   Im Testat wird genau das abgefragt, was in diesen Hausübungen dran war — deshalb ist jede Aufgabe
+   zum Einprägen aufbereitet: Aufgabe (Wortlaut des Blattes) → Kernidee → nummerierte Schritte → Merksatz.
+
+   Aufgabe: { id, hu, nr, t (Titel laut Blatt), u (Untertitel, reiner Text ohne LaTeX), p (Punkte), thema (THEMEN-Key),
+              sec (Skript-Abschnitt), tools:[TOOLS-Keys], geg? (Einleitung), hinweis?, kern? (Kernidee der ganzen Aufgabe),
+              box? (Wissenskasten, immer sichtbar), fig? ("venn"|"cantor"|"sup"), ergebnis? (Ergebnis-Übersicht),
+              teile:[ Teil, … ], fallen:[ … ] }
+   Teil:    { k ("(a)", "(a)(i)" oder "" bei nur einem Teil), t (Kurztitel), p (Punkte), auf (Aufgabenstellung, Wortlaut des Blattes),
+              hinweis?, idee (ein, zwei Sätze), fig?, schritte:[ Schritt, … ], fazit?, merk (Merksatz, eine Zeile), extra? }
+   Schritt: { h (Stichwort, 2–5 Wörter), tag? ("IA"|"IV"|"IS"|"Existenz"|"Eindeutigkeit"), w?:[TOOLS-Keys], b (Inhalt) } */
 const T1_BLAETTER = [
 { n:1, key:"h1", themen:"Mengen · Körperaxiome · vollständige Induktion",
   aufgaben:[
   /* ======================= HÜ 1 · A1 ======================= */
-  { id:"h1a1", hu:1, nr:1, t:"Mengen", pts:"2+2+2+2+2 P", sec:"1.2",
-    tools:["mengenops","mengengleich","demorgan"],
-    stmt:String.raw`(a) Sei \(X\) eine Menge und \(A,B,C\subseteq X\). Schraffiere im Venn-Diagramm:
-      (1) \((X\setminus A)\cup B\), (2) \((A\cup B)\setminus(A\cap B)\), (3) \(A\cup B\cup C\), (4) \(A\cup\big(X\setminus(B\cap C)\big)\).<br>
-      (b) Zeige durch logisches Schließen: \(X\setminus(M\cup N)=(X\setminus M)\cap(X\setminus N)\).`,
-    plan:String.raw`<b>(a)</b> Jede Mengenoperation ist eine Ja/Nein-Frage an einen Punkt \(x\): „Liegt \(x\) in \(A\)? In \(B\)?“ — Region für Region entscheiden.
-      Oft schneller: überlegen, was <i>nicht</i> dazugehört. <b>(b)</b> Zwei Mengen sind gleich, wenn für jedes \(x\) gilt: „links drin \(\Leftrightarrow\) rechts drin“.
-      Also beide Seiten in Aussagenlogik übersetzen und mit einer Äquivalenzkette verbinden. Der einzige echte Schritt ist De Morgan:
-      „nicht (in \(M\) oder in \(N\))“ heißt „weder in \(M\) noch in \(N\)“.`,
-    sol:String.raw`<div class="part"><h5>(a) Venn-Diagramme</h5>` + vennGrid() + String.raw`
-      <p class="tip">Trick: Bei (1) und (4) ist das <b>Komplement</b> leichter — nur eine kleine Region bleibt frei.</p></div>
-      <div class="part"><h5>(b) \(X\setminus(M\cup N)=(X\setminus M)\cap(X\setminus N)\)</h5>
-      <p>Sei \(x\) beliebig. Dann gilt</p>
-      \[\begin{aligned}
-      x\in X\setminus(M\cup N)&\Leftrightarrow x\in X\land\lnot\big(x\in M\lor x\in N\big)\\
-      &\Leftrightarrow x\in X\land x\notin M\land x\notin N &&\text{(De Morgan)}\\
-      &\Leftrightarrow \big(x\in X\land x\notin M\big)\land\big(x\in X\land x\notin N\big) &&(p\Leftrightarrow p\land p)\\
-      &\Leftrightarrow x\in X\setminus M\ \land\ x\in X\setminus N\\
-      &\Leftrightarrow x\in (X\setminus M)\cap(X\setminus N).
-      \end{aligned}\]
-      <p>Beide Seiten enthalten also genau dieselben Elemente — die Mengen sind gleich. \(\square\)</p></div>`,
-    falle:String.raw`Bei (b) ist ein Venn-Bild <b>kein Beweis</b>, nur eine Illustration — verlangt ist die Äquivalenzkette.
-      Im dritten Schritt das „\(x\in X\)“ verdoppeln, sonst entsteht rechts nicht \(X\setminus N\).` },
+  { id:"h1a1", hu:1, nr:1, t:"Mengen", u:"Venn-Diagramme · De Morgan", p:10, thema:"mengen", sec:"1.2",
+    tools:["mengenops","demorgan","mengengleich"],
+    kern:String.raw`Jede Mengenoperation ist eine Ja/Nein-Frage an einen Punkt \(x\): „Liegt \(x\) in \(A\)? In \(B\)?“
+      Bilder malt man Region für Region — Gleichungen beweist man, indem man beide Seiten in Logik übersetzt.`,
+    teile:[
+    { k:"(a)", t:"Venn-Diagramme schraffieren", p:8,
+      auf:String.raw`Sei \(X\) eine Menge und seien \(A,B,C\subseteq X\) Teilmengen von \(X\). Schraffieren Sie die folgenden Mengen
+        in den vorgegebenen Venn-Diagrammen:
+        <span class="nb">(1) \((X\setminus A)\cup B\)</span> <span class="nb">(2) \((A\cup B)\setminus(A\cap B)\)</span>
+        <span class="nb">(3) \(A\cup B\cup C\)</span> <span class="nb">(4) \(A\cup\big(X\setminus(B\cap C)\big)\)</span>`,
+      idee:String.raw`Von innen nach außen lesen. Steckt ein Komplement in einer Vereinigung, sucht man besser die
+        <b>freie Restfläche</b> als die schraffierte.`,
+      fig:"venn",
+      schritte:[
+        { h:String.raw`(1) \((X\setminus A)\cup B\)`, w:["mengenops"],
+          b:String.raw`„Nicht in \(A\) <b>oder</b> in \(B\)“: alles außerhalb von \(A\), dazu ganz \(B\). Frei bleibt nur \(A\setminus B\).` },
+        { h:String.raw`(2) \((A\cup B)\setminus(A\cap B)\)`,
+          b:String.raw`„In \(A\) oder \(B\), aber nicht in beiden“: beide Kreise ohne die Linse \(A\cap B\).` },
+        { h:String.raw`(3) \(A\cup B\cup C\)`,
+          b:String.raw`„In mindestens einem der drei“: alle drei Kreise komplett.` },
+        { h:String.raw`(4) \(A\cup\big(X\setminus(B\cap C)\big)\)`,
+          b:String.raw`Erst alles außer der Linse \(B\cap C\); durch \(\cup A\) kommt deren Teil in \(A\) zurück. Frei bleibt nur \((B\cap C)\setminus A\).` }
+      ],
+      merk:String.raw`\(\setminus\) = „ohne“, \(\cup\) = „oder“, \(\cap\) = „und“. Frei bleibt bei (1) nur \(A\setminus B\), bei (4) nur \((B\cap C)\setminus A\).` },
+    { k:"(b)", t:"De-Morgan-Regel für Mengen", p:2,
+      auf:String.raw`Seien \(X\), \(M\) und \(N\) drei Mengen. Zeigen Sie durch logisches Schließen, dass
+        \(X\setminus(M\cup N)=(X\setminus M)\cap(X\setminus N)\) gilt.`,
+      idee:String.raw`Zwei Mengen sind gleich, wenn für jedes \(x\) gilt: „links drin \(\Leftrightarrow\) rechts drin“. Also beide Seiten in Logik
+        übersetzen. Der einzige echte Schritt ist De Morgan: „nicht (\(M\) oder \(N\))“ heißt „weder \(M\) noch \(N\)“.`,
+      schritte:[
+        { h:"In Logik übersetzen", w:["mengenops"],
+          b:String.raw`Sei \(x\) beliebig. \[x\in X\setminus(M\cup N)\ \Leftrightarrow\ x\in X\land\lnot\big(x\in M\lor x\in N\big)\]` },
+        { h:"De Morgan anwenden", w:["demorgan"],
+          b:String.raw`\[\Leftrightarrow\ x\in X\land x\notin M\land x\notin N\]` },
+        { h:String.raw`\(x\in X\) verdoppeln`,
+          b:String.raw`\[\Leftrightarrow\ \big(x\in X\land x\notin M\big)\land\big(x\in X\land x\notin N\big)\] Erlaubt, weil \(p\Leftrightarrow p\land p\).` },
+        { h:"Zurückübersetzen", w:["mengenops","mengengleich"],
+          b:String.raw`\[\Leftrightarrow\ x\in X\setminus M\ \land\ x\in X\setminus N\ \Leftrightarrow\ x\in(X\setminus M)\cap(X\setminus N)\]` }
+      ],
+      fazit:String.raw`Beide Seiten enthalten genau dieselben Elemente — die Mengen sind gleich. \(\square\)`,
+      merk:String.raw`Übersetzen → De Morgan → \(x\in X\) verdoppeln → zurückübersetzen.` }
+    ],
+    fallen:[
+      String.raw`Bei (b) ist ein Venn-Bild <b>kein Beweis</b>, nur eine Illustration — verlangt ist die Äquivalenzkette.`,
+      String.raw`Im dritten Schritt das „\(x\in X\)“ verdoppeln, sonst entsteht rechts nicht \(X\setminus N\).`
+    ] },
 
   /* ======================= HÜ 1 · A2 ======================= */
-  { id:"h1a2", hu:1, nr:2, t:"Körperaxiome und Grundrechenarten", pts:"3+4+3 P", sec:"2.1",
+  { id:"h1a2", hu:1, nr:2, t:"Körperaxiome und Grundrechenarten", u:"Eindeutigkeit · −a = (−1)·a", p:10, thema:"koerper", sec:"2.1",
     tools:["koerper","eindeutig","bem23"],
-    stmt:String.raw`Beweise (vgl. Bem. 2.3 (ii), (iii), (vi)):
-      (a) Die Lösung \(x\) von \(a\cdot x=1\) (für \(a\neq0\)) ist eindeutig bestimmt.
-      (b) Für alle \(a,b\in\mathbb K\) gibt es eine eindeutige Lösung \(x\in\mathbb K\) der Gleichung \(a+x=b\).
-      (c) Für alle \(a\in\mathbb K\) gilt \(-a=(-1)\cdot a\).`,
-    plan:String.raw`In einem Körper kennt man anfangs nur die fünf Axiome — vertraute Regeln wie Kürzen oder \(-a=(-1)a\) muss man daraus herleiten,
-      und jeder Schritt bekommt seine Axiom-Nummer. Muster: <b>Eindeutigkeit</b> = zwei Lösungen annehmen und so lange Axiome anwenden, bis \(x=y\)
-      dasteht (Trick: geschickt eine \(1\) bzw. \(0\) einschieben). <b>Existenz</b> = Kandidaten angeben und einsetzen.
-      Für (c) braucht es keine neue Rechnung: Es genügt zu zeigen, dass \((-1)\cdot a\) die Gleichung \(a+x=0\) löst — deren Lösung ist eindeutig
-      und heißt \(-a\), also müssen beide gleich sein.`,
-    sol:String.raw`<div class="part"><h5>(a) Eindeutigkeit von \(\tfrac1a\)</h5>
-      <p>Seien \(x,y\) zwei Lösungen: \(a\cdot x=1\) und \(a\cdot y=1\). Ersetze in \(x=1\cdot x\) die \(1\) durch \(a\cdot y\) und klammere um:</p>
-      \[x\overset{(iii)}{=}1\cdot x=(a\cdot y)\cdot x\overset{(i)}{=}(y\cdot a)\cdot x\overset{(ii)}{=}y\cdot(a\cdot x)=y\cdot 1\overset{(i)}{=}1\cdot y\overset{(iii)}{=}y.\]
-      <p>Es gibt also höchstens eine Lösung; dass es eine gibt, sagt Axiom (iv). Sie heißt \(\frac1a=a^{-1}\). \(\square\)</p></div>
-      <div class="part"><h5>(b) \(a+x=b\) ist eindeutig lösbar</h5>
-      <p><b>Existenz:</b> Nach (iv) gibt es \(-a\) mit \(a+(-a)=0\). Kandidat \(x:=(-a)+b\):</p>
-      \[a+x=a+\big((-a)+b\big)\overset{(ii)}{=}\big(a+(-a)\big)+b\overset{(iv)}{=}0+b\overset{(iii)}{=}b.\]
-      <p><b>Eindeutigkeit:</b> Gelte \(a+x=b=a+y\). Wir „addieren \(-a\) von links“:</p>
-      \[x\overset{(iii)}{=}0+x\overset{(i),(iv)}{=}\big((-a)+a\big)+x\overset{(ii)}{=}(-a)+(a+x)=(-a)+(a+y)\overset{(ii)}{=}\big((-a)+a\big)+y=0+y\overset{(iii)}{=}y.\]
-      <p>Die Lösung ist also \(x=b-a\) (Kurzform für \(b+(-a)\)). \(\square\)</p></div>
-      <div class="part"><h5>(c) \(-a=(-1)\cdot a\)</h5>
-      <p>Zeige, dass \((-1)\cdot a\) die Gleichung \(a+x=0\) löst:</p>
-      \[a+(-1)\cdot a\overset{(iii)}{=}1\cdot a+(-1)\cdot a\overset{(i)}{=}a\cdot 1+a\cdot(-1)\overset{(v)}{=}a\cdot\big(1+(-1)\big)\overset{(iv)}{=}a\cdot0\overset{\text{2.3 (v)}}{=}0.\]
-      <p>Die Lösung von \(a+x=0\) ist eindeutig und heißt \(-a\) (Bem. 2.3 (i)). Also \((-1)\cdot a=-a\). \(\square\)</p></div>`,
-    falle:String.raw`(a) Nicht einfach „durch \(a\) teilen“ — \(\frac1a\) wird ja gerade erst durch diese Eindeutigkeit definiert. Wer mit einem Inversen
-      multipliziert, muss sagen, woher es kommt (Axiom (iv)). (c) \(a\cdot 0=0\) ist kein Axiom, sondern Bem. 2.3 (v) — zitieren.
-      Das Distributivgesetz steht in Def. 2.1 nur als \(a(b+c)=ab+ac\); für \((b+c)a\) erst die Kommutativität anwenden.` },
+    geg:String.raw`Beweisen Sie folgende Aussagen (vgl. Bemerkung 2.3 (ii), (iii), (vi)).`,
+    kern:String.raw`In einem Körper kennt man anfangs nur die fünf Axiome. Jede vertraute Regel muss daraus hergeleitet werden —
+      und jeder Rechenschritt bekommt seine Axiom-Nummer.`,
+    box:String.raw`<div class="lbl">📖 Die fünf Körperaxiome (Def. 2.1) — nur diese sind erlaubt</div>
+      <table class="axi">
+        <tr><th>(i)</th><td>kommutativ</td><td>\(a+b=b+a\) &nbsp;und&nbsp; \(a\cdot b=b\cdot a\)</td></tr>
+        <tr><th>(ii)</th><td>assoziativ</td><td>\((a+b)+c=a+(b+c)\) &nbsp;und&nbsp; \((a\cdot b)\cdot c=a\cdot(b\cdot c)\)</td></tr>
+        <tr><th>(iii)</th><td>neutrale Elemente</td><td>\(0+a=a\) &nbsp;und&nbsp; \(1\cdot a=a\)</td></tr>
+        <tr><th>(iv)</th><td>inverse Elemente</td><td>\(a+x=0\) ist lösbar; \(a\cdot x=1\) ist lösbar für \(a\neq0\)</td></tr>
+        <tr><th>(v)</th><td>distributiv</td><td>\(a\cdot(b+c)=a\cdot b+a\cdot c\)</td></tr>
+      </table>`,
+    teile:[
+    { k:"(a)", t:String.raw`Eindeutigkeit von \(\frac1a\)`, p:3,
+      auf:String.raw`Die Lösung \(x\) von \(a\cdot x=1\) (für \(a\neq0\)) ist eindeutig bestimmt.`,
+      idee:String.raw`Zwei Lösungen \(x,y\) annehmen. In \(x=1\cdot x\) die \(1\) durch \(a\cdot y\) ersetzen und dann so umklammern,
+        dass \(a\cdot x=1\) entsteht.`,
+      schritte:[
+        { h:"Zwei Lösungen annehmen", w:["eindeutig"],
+          b:String.raw`Seien \(x,y\in\mathbb K\) mit \(a\cdot x=1\) und \(a\cdot y=1\).` },
+        { h:String.raw`Die \(1\) einschieben`, w:["koerper"],
+          b:String.raw`\[x\overset{(iii)}{=}1\cdot x=(a\cdot y)\cdot x\]` },
+        { h:"Umklammern",
+          b:String.raw`\[(a\cdot y)\cdot x\overset{(i)}{=}(y\cdot a)\cdot x\overset{(ii)}{=}y\cdot(a\cdot x)\]` },
+        { h:"Auflösen",
+          b:String.raw`\[y\cdot(a\cdot x)=y\cdot1\overset{(i)}{=}1\cdot y\overset{(iii)}{=}y\]` }
+      ],
+      fazit:String.raw`Also \(x=y\): Es gibt höchstens eine Lösung. Dass es eine gibt, sagt Axiom (iv) — sie heißt \(\frac1a=a^{-1}\). \(\square\)`,
+      merk:String.raw`\(x=1\cdot x=(a\,y)\,x=y\,(a\,x)=y\cdot1=y\)` },
+    { k:"(b)", t:String.raw`\(a+x=b\) ist eindeutig lösbar`, p:4,
+      auf:String.raw`Für alle \(a,b\in\mathbb K\) gibt es eine eindeutige Lösung \(x\in\mathbb K\) der Gleichung \(a+x=b\).`,
+      idee:String.raw`„Eindeutige Lösung“ sind zwei Aufgaben: <b>Existenz</b> (den Kandidaten \(x=(-a)+b\) einsetzen) und
+        <b>Eindeutigkeit</b> (zwei Lösungen annehmen, von links \(-a\) addieren).`,
+      schritte:[
+        { h:"Kandidaten angeben", tag:"Existenz", w:["eindeutig"],
+          b:String.raw`Nach (iv) gibt es \(-a\) mit \(a+(-a)=0\). Setze \(x:=(-a)+b\).` },
+        { h:"Einsetzen", tag:"Existenz", w:["koerper"],
+          b:String.raw`\[a+\big((-a)+b\big)\overset{(ii)}{=}\big(a+(-a)\big)+b\overset{(iv)}{=}0+b\overset{(iii)}{=}b\]` },
+        { h:"Zwei Lösungen annehmen", tag:"Eindeutigkeit",
+          b:String.raw`Gelte \(a+x=b\) und \(a+y=b\), also \(a+x=a+y\).` },
+        { h:String.raw`\(-a\) von links addieren`, tag:"Eindeutigkeit",
+          b:String.raw`\[\begin{aligned}x&\overset{(iii)}{=}0+x\overset{(i),(iv)}{=}\big((-a)+a\big)+x\overset{(ii)}{=}(-a)+(a+x)\\
+            &=(-a)+(a+y)\overset{(ii)}{=}\big((-a)+a\big)+y=0+y\overset{(iii)}{=}y\end{aligned}\]` }
+      ],
+      fazit:String.raw`Es gibt genau eine Lösung, nämlich \(x=b-a\) (Kurzform für \(b+(-a)\)). \(\square\)`,
+      merk:String.raw`Existenz: \(x=(-a)+b\) einsetzen. Eindeutigkeit: \(x=0+x=\big((-a)+a\big)+x=(-a)+(a+x)\), dann \(a+x\) durch \(a+y\) ersetzen.` },
+    { k:"(c)", t:String.raw`\(-a=(-1)\cdot a\)`, p:3,
+      auf:String.raw`Für alle \(a\in\mathbb K\) gilt \(-a=(-1)\cdot a\).`,
+      idee:String.raw`Nicht „von \(-a\) aus“ rechnen. Stattdessen zeigen: \((-1)\cdot a\) löst die Gleichung \(a+x=0\).
+        Die hat genau eine Lösung, und die heißt \(-a\) — also sind beide gleich.`,
+      schritte:[
+        { h:"Ziel umformulieren", w:["bem23"],
+          b:String.raw`Es genügt zu zeigen: \(a+(-1)\cdot a=0\).` },
+        { h:String.raw`\(a\) als \(1\cdot a\) schreiben`, w:["koerper"],
+          b:String.raw`\[a+(-1)\cdot a\overset{(iii)}{=}1\cdot a+(-1)\cdot a\overset{(i)}{=}a\cdot1+a\cdot(-1)\]` },
+        { h:String.raw`\(a\) ausklammern`,
+          b:String.raw`\[a\cdot1+a\cdot(-1)\overset{(v)}{=}a\cdot\big(1+(-1)\big)\overset{(iv)}{=}a\cdot0\overset{\text{2.3 (v)}}{=}0\]` },
+        { h:"Eindeutigkeit nutzen", w:["bem23"],
+          b:String.raw`\(a+x=0\) hat genau eine Lösung, genannt \(-a\) (Bem. 2.3 (i)). Auch \((-1)\cdot a\) löst sie — also \((-1)\cdot a=-a\). \(\square\)` }
+      ],
+      merk:String.raw`\(a+(-1)\,a=a\,\big(1+(-1)\big)=a\cdot0=0\) — also ist \((-1)\,a\) „das“ \(-a\).` }
+    ],
+    fallen:[
+      String.raw`(a) Nicht einfach „durch \(a\) teilen“ — \(\frac1a\) wird ja gerade erst durch diese Eindeutigkeit definiert.`,
+      String.raw`(c) \(a\cdot0=0\) ist kein Axiom, sondern Bem. 2.3 (v) — zitieren.`,
+      String.raw`Das Distributivgesetz steht in Def. 2.1 nur als \(a(b+c)=ab+ac\). Für \((b+c)\,a\) erst die Kommutativität anwenden.`
+    ] },
 
   /* ======================= HÜ 1 · A3 ======================= */
-  { id:"h1a3", hu:1, nr:3, t:"Vollständige Induktion: ℕ ist abgeschlossen", pts:"5+5 P", sec:"2.2.1",
-    tools:["induktion","ninduktiv","bem23"],
-    stmt:String.raw`Beweise mittels vollständiger Induktion (vgl. Lemma 2.18 (ii), (iii)):
-      (a) Für \(n,m\in\mathbb N\) gilt \(n\cdot m\in\mathbb N\).
-      (b) Für \(n\in\mathbb N\) gilt entweder \(n=0\) oder \(n-1\in\mathbb N\).`,
-    plan:String.raw`ℕ ist die kleinste Menge, die \(0\) enthält und mit jedem \(n\) auch \(n+1\). Induktion heißt also: Zeige, dass die Menge der „guten“
-      \(n\) diese beiden Eigenschaften hat. <b>(a)</b> \(m\) festhalten, über \(n\) induzieren. Das Distributivgesetz macht aus dem Schritt
-      \((n+1)m=nm+m\) — Multiplikation wird auf Addition zurückgeführt. <b>(b)</b> Hier braucht der Schritt die IV gar nicht:
-      \((n+1)-1=n\) liegt sowieso in ℕ.`,
-    sol:String.raw`<div class="part"><h5>Vorbereitung: Summen bleiben in ℕ</h5>
-      <p>Für festes \(m\in\mathbb N\) gilt \(n+m\in\mathbb N\) für alle \(n\):
-      <span class="b ia">IA</span>\(0+m=m\in\mathbb N\).
-      <span class="b is">IS</span>Aus \(n+m\in\mathbb N\) folgt \((n+1)+m=(n+m)+1\in\mathbb N\), da ℕ induktiv ist. (Falls schon aus der VL bekannt: zitieren.)</p></div>
-      <div class="part"><h5>(a) \(n\cdot m\in\mathbb N\)</h5>
-      <p>Sei \(m\in\mathbb N\) fest und \(A(n):\ n\cdot m\in\mathbb N\).</p>
-      <p><span class="b ia">IA</span>\(n=0\): \(0\cdot m=m\cdot0=0\in\mathbb N\) (Bem. 2.3 (v)).</p>
-      <p><span class="b is">IS</span>Es gelte \(n\cdot m\in\mathbb N\) (IV). Dann</p>
-      \[(n+1)\cdot m\overset{\text{(i),(v)}}{=}n\cdot m+1\cdot m=\underbrace{n\cdot m}_{\in\mathbb N\ \text{(IV)}}+\underbrace{m}_{\in\mathbb N}\ \in\mathbb N\]
-      <p>nach der Vorbereitung. Also gilt \(A(n)\) für alle \(n\in\mathbb N\). \(\square\)</p></div>
-      <div class="part"><h5>(b) \(n=0\) oder \(n-1\in\mathbb N\)</h5>
-      <p>\(A(n)\): \(n=0\) oder \(n-1\in\mathbb N\).</p>
-      <p><span class="b ia">IA</span>\(A(0)\) gilt, denn \(n=0\).</p>
-      <p><span class="b is">IS</span>Für jedes \(n\in\mathbb N\) ist \((n+1)-1=n\in\mathbb N\) — also gilt \(A(n+1)\), sogar ohne IV.
-      Damit ist \(\{n\in\mathbb N: A(n)\}\) induktiv, also ganz ℕ.</p>
-      <p><b>Nicht beides:</b> Für \(n=0\) wäre \(n-1=-1 < 0\); alle natürlichen Zahlen sind aber \(\ge0\). Also \(-1\notin\mathbb N\). \(\square\)</p></div>`,
-    falle:String.raw`Nur über <b>eine</b> Variable induzieren und die andere ausdrücklich festhalten („Sei \(m\in\mathbb N\) fest“).
-      Teil (b) sieht trivial aus und wird deshalb gern vergessen — ein sauberer Dreizeiler genügt.` },
+  { id:"h1a3", hu:1, nr:3, t:"Vollständige Induktion", u:"n·m ∈ ℕ · n = 0 oder n − 1 ∈ ℕ", p:10, thema:"induktion", sec:"2.2.1",
+    tools:["induktion","ninduktiv","bem23","koerper"],
+    geg:String.raw`Beweisen Sie folgende Aussagen mittels vollständiger Induktion (vgl. Lemma 2.18 (ii), (iii)).`,
+    kern:String.raw`ℕ ist die kleinste Menge, die \(0\) enthält und mit jedem \(n\) auch \(n+1\). Induktion heißt also:
+      Zeige, dass die Menge der „guten“ \(n\) genau diese beiden Eigenschaften hat.`,
+    teile:[
+    { k:"(a)", t:"Produkte bleiben in ℕ", p:5,
+      auf:String.raw`Für \(n,m\in\mathbb N\) gelten \(n\cdot m\in\mathbb N\).`,
+      idee:String.raw`\(m\) festhalten und über \(n\) induzieren. Das Distributivgesetz macht aus dem Schritt \((n+1)\,m=n\,m+m\) —
+        Multiplikation wird auf Addition zurückgeführt.`,
+      schritte:[
+        { h:"Vorarbeit: Summen bleiben in ℕ", w:["ninduktiv"],
+          b:String.raw`Für festes \(m\): \(0+m=m\in\mathbb N\); und aus \(n+m\in\mathbb N\) folgt \((n+1)+m=(n+m)+1\in\mathbb N\), weil ℕ induktiv ist.
+            Also \(n+m\in\mathbb N\) für alle \(n\). (Falls aus der Vorlesung bekannt: einfach zitieren.)` },
+        { h:"Aussage festlegen", w:["induktion"],
+          b:String.raw`Sei \(m\in\mathbb N\) fest und \(A(n):\ n\cdot m\in\mathbb N\).` },
+        { h:String.raw`\(n=0\)`, tag:"IA", w:["bem23"],
+          b:String.raw`\(0\cdot m=m\cdot0=0\in\mathbb N\) ✓` },
+        { h:"Annahme", tag:"IV",
+          b:String.raw`Für ein \(n\in\mathbb N\) gelte \(n\cdot m\in\mathbb N\).` },
+        { h:String.raw`\(n\to n+1\)`, tag:"IS", w:["koerper"],
+          b:String.raw`\[(n+1)\cdot m\overset{\text{(i),(v)}}{=}n\cdot m+1\cdot m=\underbrace{n\cdot m}_{\in\mathbb N\ \text{(IV)}}+\underbrace{m}_{\in\mathbb N}\ \in\mathbb N\]
+            Summe zweier natürlicher Zahlen — siehe Vorarbeit.` }
+      ],
+      fazit:String.raw`Also gilt \(A(n)\) für alle \(n\in\mathbb N\), d. h. \(n\cdot m\in\mathbb N\) für alle \(n,m\in\mathbb N\). \(\square\)`,
+      merk:String.raw`\(m\) fest · IA: \(0\cdot m=0\) · IS: \((n+1)\,m=n\,m+m\) = „ℕ + ℕ“.` },
+    { k:"(b)", t:String.raw`\(n=0\) oder \(n-1\in\mathbb N\)`, p:5,
+      auf:String.raw`Für \(n\in\mathbb N\) gilt entweder \(n=0\) oder \(n-1\in\mathbb N\).`,
+      idee:String.raw`Der Witz: Der Induktionsschritt braucht die Induktionsvoraussetzung gar nicht — \((n+1)-1=n\) liegt sowieso in ℕ.`,
+      schritte:[
+        { h:"Aussage festlegen", w:["induktion"],
+          b:String.raw`\(A(n)\): \(n=0\) oder \(n-1\in\mathbb N\).` },
+        { h:String.raw`\(n=0\)`, tag:"IA",
+          b:String.raw`\(A(0)\) gilt, denn \(n=0\). ✓` },
+        { h:String.raw`\(n\to n+1\)`, tag:"IS", w:["ninduktiv"],
+          b:String.raw`Für jedes \(n\in\mathbb N\) ist \((n+1)-1=n\in\mathbb N\). Also gilt \(A(n+1)\) — ganz ohne IV.` },
+        { h:"Nicht beides zugleich",
+          b:String.raw`Für \(n=0\) wäre \(n-1=-1 < 0\). Alle natürlichen Zahlen sind aber \(\ge0\), also \(-1\notin\mathbb N\).` }
+      ],
+      fazit:String.raw`Die Menge \(\{n\in\mathbb N: A(n)\}\) enthält \(0\) und mit \(n\) auch \(n+1\) — sie ist also ganz ℕ. \(\square\)`,
+      merk:String.raw`IA: \(n=0\) ✓ · IS: \((n+1)-1=n\in\mathbb N\) (IV unnötig) · nicht beides: \(-1\notin\mathbb N\).` }
+    ],
+    fallen:[
+      String.raw`Nur über <b>eine</b> Variable induzieren und die andere ausdrücklich festhalten („Sei \(m\in\mathbb N\) fest“).`,
+      String.raw`Teil (b) sieht trivial aus und wird deshalb gern vergessen — vier kurze Zeilen genügen.`
+    ] },
 
   /* ======================= HÜ 1 · A4 ======================= */
-  { id:"h1a4", hu:1, nr:4, t:"Jede natürliche Zahl ist gerade oder ungerade", pts:"10 P", sec:"2.2.1",
+  { id:"h1a4", hu:1, nr:4, t:"Vollständige Induktion", u:"jede Zahl ist gerade oder ungerade", p:10, thema:"induktion", sec:"2.2.1",
     tools:["induktion","entwederoder","fallunterscheidung","nminus1","ninduktiv"],
-    stmt:String.raw`Zeige per Induktion: Für jedes \(n\in\mathbb N\) gilt <b>genau eine</b> der Bedingungen
-      (a) \(\frac n2\in\mathbb N\) („\(n\) gerade“), (b) \(\frac{n-1}2\in\mathbb N\) („\(n\) ungerade“).
-      Hinweis: <i>eine</i> Induktion über \(A(n)\): „entweder \(\frac n2\in\mathbb N\) oder \(\frac{n-1}2\in\mathbb N\)“ — nicht zwei getrennte.`,
-    plan:String.raw`Kernidee: <b>gerade und ungerade wechseln sich ab.</b> Ist \(n\) gerade, ist \(n+1\) ungerade — und umgekehrt. Genau das zeigt der
-      Induktionsschritt, getrennt nach den zwei Fällen, die die IV liefert. Die Identitäten \(\frac{(n+1)-1}2=\frac n2\) und
-      \(\frac{n+1}2=\frac{n-1}2+1\) erledigen „mindestens eine“. Für „nicht beide“ hilft Aufgabe 3 (b): aus \(k\in\mathbb N\), \(k\neq0\) folgt \(k-1\in\mathbb N\).`,
-    sol:String.raw`<p>\(A(n)\): Genau eine der Aussagen \(\frac n2\in\mathbb N\), \(\frac{n-1}2\in\mathbb N\) ist wahr.</p>
-      <p><span class="b ia">IA</span>\(n=0\): \(\frac02=0\in\mathbb N\), aber \(\frac{0-1}2=-\frac12 < 0\), also \(\notin\mathbb N\). ✓</p>
-      <p><span class="b is">IS</span>Es gelte \(A(n)\). Nützlich: \(\frac{(n+1)-1}2=\frac n2\) und \(\frac{n+1}2=\frac{n-1}2+1\).</p>
-      <p><span class="b f1">Fall 1</span>\(n\) gerade: \(\frac n2\in\mathbb N\), \(\frac{n-1}2\notin\mathbb N\).
-      Dann ist \(\frac{(n+1)-1}2=\frac n2\in\mathbb N\), also \(n+1\) ungerade. Wäre zusätzlich \(\frac{n+1}2\in\mathbb N\), so wegen
-      \(\frac{n+1}2\ge\frac12>0\) nach A3 (b) auch \(\frac{n+1}2-1=\frac{n-1}2\in\mathbb N\) — Widerspruch zur Fallannahme. Es gilt also genau eine.</p>
-      <p><span class="b f2">Fall 2</span>\(n\) ungerade: \(\frac{n-1}2\in\mathbb N\), \(\frac n2\notin\mathbb N\).
-      Dann ist \(\frac{n+1}2=\frac{n-1}2+1\in\mathbb N\) (ℕ induktiv), also \(n+1\) gerade. Und \(\frac{(n+1)-1}2=\frac n2\notin\mathbb N\) nach Fallannahme.
-      Es gilt also genau eine.</p>
-      <p>In beiden Fällen gilt \(A(n+1)\), also gilt \(A(n)\) für alle \(n\in\mathbb N\). \(\square\)</p>`,
-    falle:String.raw`Klassiker: <b>Fälle vertauscht.</b> Ist \(n\) gerade, braucht man \(\frac{(n+1)-1}2=\frac n2\) (→ \(n+1\) ungerade), nicht \(\frac{n-1}2\).
-      Und „genau eine“ heißt: mindestens eine <b>und</b> nicht beide — ohne den zweiten Teil fehlt die halbe Aufgabe.` }
+    teile:[
+    { k:"", t:"Gerade oder ungerade — genau eins", p:10,
+      auf:String.raw`Beweisen Sie mittels vollständiger Induktion (vgl. Lemma 2.21): Für jedes \(n\in\mathbb N\) gilt <b>genau eine</b>
+        der beiden folgenden Bedingungen: <span class="nb">(a) \(\frac n2\in\mathbb N\),</span> <span class="nb">(b) \(\frac{n-1}2\in\mathbb N\).</span>
+        Im ersten Fall nennen wir \(n\) <b>gerade</b>, im zweiten <b>ungerade</b>.`,
+      hinweis:String.raw`Definieren Sie für gegebenes \(n\in\mathbb N\) die Aussage \(A(n)\): „Es gilt entweder \(\frac n2\in\mathbb N\) oder
+        \(\frac{n-1}2\in\mathbb N\).“ Machen Sie <b>nicht</b> für (a) und (b) je eine eigene Induktion — damit zeigten Sie nur, dass jede
+        gerade Zahl gerade und jede ungerade Zahl ungerade ist.`,
+      idee:String.raw`Gerade und ungerade <b>wechseln sich ab</b>: Ist \(n\) gerade, ist \(n+1\) ungerade — und umgekehrt.
+        Genau das zeigt der Induktionsschritt, getrennt nach den zwei Fällen, die die IV liefert.`,
+      schritte:[
+        { h:"Aussage festlegen", w:["entwederoder"],
+          b:String.raw`\(A(n)\): <b>Genau eine</b> der Aussagen \(\frac n2\in\mathbb N\), \(\frac{n-1}2\in\mathbb N\) ist wahr.` },
+        { h:String.raw`\(n=0\)`, tag:"IA", w:["induktion"],
+          b:String.raw`\(\frac02=0\in\mathbb N\) ✓, aber \(\frac{0-1}2=-\frac12 < 0\), also \(\notin\mathbb N\). Genau eine gilt.` },
+        { h:"Annahme", tag:"IV",
+          b:String.raw`Für ein \(n\in\mathbb N\) gelte \(A(n)\).` },
+        { h:"Zwei Identitäten bereitlegen", tag:"IS",
+          b:String.raw`\[\frac{(n+1)-1}2=\frac n2\qquad\text{und}\qquad\frac{n+1}2=\frac{n-1}2+1\]` },
+        { h:String.raw`Fall 1: \(n\) gerade`, tag:"IS", w:["fallunterscheidung","nminus1"],
+          b:String.raw`Also \(\frac n2\in\mathbb N\) und \(\frac{n-1}2\notin\mathbb N\). Dann ist \(\frac{(n+1)-1}2=\frac n2\in\mathbb N\): <b>\(n+1\) ist ungerade.</b>
+            Wäre zusätzlich \(\frac{n+1}2\in\mathbb N\), so wäre (wegen \(\frac{n+1}2>0\)) nach Aufgabe 3 (b) auch
+            \(\frac{n+1}2-1=\frac{n-1}2\in\mathbb N\) — Widerspruch.` },
+        { h:String.raw`Fall 2: \(n\) ungerade`, tag:"IS", w:["ninduktiv"],
+          b:String.raw`Also \(\frac{n-1}2\in\mathbb N\) und \(\frac n2\notin\mathbb N\). Dann ist \(\frac{n+1}2=\frac{n-1}2+1\in\mathbb N\): <b>\(n+1\) ist gerade.</b>
+            Und \(\frac{(n+1)-1}2=\frac n2\notin\mathbb N\).` }
+      ],
+      fazit:String.raw`In beiden Fällen gilt für \(n+1\) genau eine Bedingung. Also gilt \(A(n)\) für alle \(n\in\mathbb N\). \(\square\)`,
+      merk:String.raw`gerade → ungerade → gerade …: \(\frac{(n+1)-1}2=\frac n2\) und \(\frac{n+1}2=\frac{n-1}2+1\). „Nicht beide“ über Aufgabe 3 (b).` }
+    ],
+    fallen:[
+      String.raw`<b>Fälle vertauscht:</b> Ist \(n\) gerade, braucht man \(\frac{(n+1)-1}2=\frac n2\) (→ \(n+1\) ungerade), nicht \(\frac{n-1}2\).`,
+      String.raw`„Genau eine“ heißt: mindestens eine <b>und</b> nicht beide — der zweite Teil wird oft vergessen.`,
+      String.raw`Nicht zwei getrennte Induktionen für (a) und (b) führen (siehe Hinweis).`
+    ] }
   ]},
 
 { n:2, key:"h2", themen:"Induktion: Summen & Ungleichungen · AM-GM · Injektivität",
   aufgaben:[
   /* ======================= HÜ 2 · A1 ======================= */
-  { id:"h2a1", hu:2, nr:1, t:"Summe der Kubikzahlen", pts:"10 P", sec:"2.2.1",
+  { id:"h2a1", hu:2, nr:1, t:"Summe der Kubikzahlen", u:"Σ i³ = n²(n+1)²/4", p:10, thema:"induktion", sec:"2.2.1",
     tools:["induktion","abspalten","ausklammern"],
-    stmt:String.raw`Zeige für alle \(n\in\mathbb N\) mit \(n\ge1\): \(\displaystyle\sum_{i=1}^n i^3=\frac{n^2(n+1)^2}{4}\).`,
-    plan:String.raw`Standard-Summeninduktion: Die Summe bis \(n+1\) zerfällt in „Summe bis \(n\)“ (dafür gibt es die IV) plus den neuen Summanden
-      \((n+1)^3\). Danach zielgerichtet rechnen: Wir wissen, wo wir hinwollen — \(\frac{(n+1)^2(n+2)^2}4\) —, also \((n+1)^2\) ausklammern statt alles
-      auszumultiplizieren.`,
-    sol:String.raw`<p>\(A(n)\): \(\sum_{i=1}^n i^3=\frac{n^2(n+1)^2}4\).</p>
-      <p><span class="b ia">IA</span>\(n=1\): \(\sum_{i=1}^1 i^3=1=\frac{1^2\cdot 2^2}{4}\). ✓</p>
-      <p><span class="b is">IS</span>Gelte \(A(n)\) für ein \(n\ge1\). Dann</p>
-      \[\sum_{i=1}^{n+1}i^3=\sum_{i=1}^{n}i^3+(n+1)^3\overset{\text{IV}}{=}\frac{n^2(n+1)^2}{4}+\frac{4(n+1)^3}{4}
-        =\frac{(n+1)^2\big(n^2+4n+4\big)}{4}=\frac{(n+1)^2(n+2)^2}{4}.\]
-      <p>Das ist \(A(n+1)\). \(\square\)</p>
-      <span class="aside">Schön zu wissen: \(\sum_{i=1}^n i^3=\big(\sum_{i=1}^n i\big)^2\), denn \(\sum_{i=1}^n i=\frac{n(n+1)}2\).</span>`,
-    falle:String.raw`Im IS zuerst hinschreiben, was <b>zu zeigen</b> ist (\(n+1\) in die Formel einsetzen) — dann sieht man sofort, welcher Faktor
-      ausgeklammert werden muss.` },
+    teile:[
+    { k:"", t:"Summenformel per Induktion", p:10,
+      auf:String.raw`Es sei \(n\in\mathbb N\) mit \(n\ge1\). Beweisen Sie durch vollständige Induktion:
+        \[\sum_{i=1}^n i^3=\frac{n^2(n+1)^2}{4}.\]`,
+      idee:String.raw`Summe bis \(n+1\) = Summe bis \(n\) (dafür gibt es die IV) + neuer Summand \((n+1)^3\). Danach \((n+1)^2\) ausklammern —
+        das Ziel \(\frac{(n+1)^2(n+2)^2}{4}\) immer vor Augen.`,
+      schritte:[
+        { h:String.raw`\(n=1\)`, tag:"IA", w:["induktion"],
+          b:String.raw`\(\sum_{i=1}^1 i^3=1=\frac{1^2\cdot2^2}{4}\) ✓` },
+        { h:"Annahme", tag:"IV",
+          b:String.raw`Für ein \(n\ge1\) gelte \(\sum_{i=1}^n i^3=\frac{n^2(n+1)^2}{4}\).` },
+        { h:"Abspalten, IV einsetzen", tag:"IS", w:["abspalten"],
+          b:String.raw`\[\sum_{i=1}^{n+1}i^3=\sum_{i=1}^{n}i^3+(n+1)^3\overset{\text{IV}}{=}\frac{n^2(n+1)^2}{4}+\frac{4(n+1)^3}{4}\]` },
+        { h:String.raw`\((n+1)^2\) ausklammern`, tag:"IS", w:["ausklammern"],
+          b:String.raw`\[=\frac{(n+1)^2\big(n^2+4n+4\big)}{4}=\frac{(n+1)^2(n+2)^2}{4}\]` }
+      ],
+      fazit:String.raw`Das ist genau die Formel für \(n+1\). \(\square\)`,
+      merk:String.raw`Abspalten → IV → \((n+1)^2\) ausklammern → \(n^2+4n+4=(n+2)^2\).`,
+      extra:String.raw`Schön zu wissen: \(\sum_{i=1}^n i^3=\big(\sum_{i=1}^n i\big)^2\), denn \(\sum_{i=1}^n i=\frac{n(n+1)}2\).` }
+    ],
+    fallen:[
+      String.raw`Im IS zuerst hinschreiben, was <b>zu zeigen</b> ist (\(n+1\) in die Formel einsetzen) — dann sieht man sofort, welcher Faktor ausgeklammert werden muss.`
+    ] },
 
   /* ======================= HÜ 2 · A2 ======================= */
-  { id:"h2a2", hu:2, nr:2, t:"Kleinstes n₀ mit 2ⁿ ≥ 4n", pts:"10 P", sec:"2.2.1",
+  { id:"h2a2", hu:2, nr:2, t:"Vollständige Induktion für eine Ungleichung", u:"kleinstes n₀ mit 2ⁿ ≥ 4n", p:10, thema:"induktion", sec:"2.2.1",
     tools:["testen","induktionN0","ukette"],
-    stmt:String.raw`Finde das kleinstmögliche \(n_0\in\mathbb N\), sodass \(2^n\ge 4n\) für alle \(n\in\mathbb N\) mit \(n\ge n_0\) gilt.`,
-    plan:String.raw`„Kleinstmöglich“ sind zwei Behauptungen: (1) ab \(n_0\) gilt die Ungleichung immer, (2) jeder kleinere Startwert scheitert.
-      (2) erledigt ein Gegenbeispiel aus einer kleinen Tabelle, (1) eine Induktion ab \(n_0\). Im Schritt verdoppelt sich die linke Seite,
-      die rechte wächst nur um \(4\) — und weil \(4n\ge4\) ist, reicht das Verdoppeln locker.`,
-    sol:String.raw`<table class="vt">
-        <tr><th>\(n\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
-        <tr><th>\(2^n\)</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td></tr>
-        <tr><th>\(4n\)</th><td>0</td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td></tr>
-        <tr><th>gilt?</th><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td></tr>
-      </table>
-      <p><b>Kleiner geht nicht:</b> Für jedes \(n_0\le3\) ist \(n=3\ge n_0\), aber \(2^3=8 < 12=4\cdot3\). Also muss \(n_0\ge4\) sein.
-      (Dass \(n=0\) zufällig klappt, hilft nicht — gefordert ist <i>alle</i> \(n\ge n_0\).)</p>
-      <p><b>\(n_0=4\) funktioniert</b> — Induktion ab 4:</p>
-      <p><span class="b ia">IA</span>\(2^4=16\ge16=4\cdot4\). ✓</p>
-      <p><span class="b is">IS</span>Sei \(n\ge4\) mit \(2^n\ge4n\). Dann</p>
-      \[2^{n+1}=2\cdot2^n\overset{\text{IV}}{\ge}8n=4n+4n\overset{n\ge1}{\ge}4n+4=4(n+1).\]
-      <p>Also ist \(n_0=4\) das kleinstmögliche. \(\square\)</p>`,
-    falle:String.raw`Die Minimalität begründen! „Vermutung \(n_0=4\)“ plus Induktion zeigt nur, dass \(4\) funktioniert — nicht, dass \(3\) zu klein ist.` },
+    teile:[
+    { k:"", t:String.raw`Kleinstes \(n_0\) mit \(2^n\ge4n\)`, p:10,
+      auf:String.raw`Finden Sie das kleinstmögliche \(n_0\in\mathbb N\), so dass für alle \(n\in\mathbb N\) mit \(n\ge n_0\) folgende Aussage gilt:
+        \[2^n\ge4n.\]`,
+      idee:String.raw`„Kleinstmöglich“ sind <b>zwei</b> Behauptungen: Ab \(n_0\) gilt die Ungleichung immer (Induktion) —
+        und jeder kleinere Start scheitert (ein Gegenbeispiel aus der Tabelle).`,
+      schritte:[
+        { h:"Kleine Werte testen", w:["testen"],
+          b:String.raw`<table class="vt">
+            <tr><th>\(n\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><th>\(2^n\)</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td></tr>
+            <tr><th>\(4n\)</th><td>0</td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td></tr>
+            <tr><th>gilt?</th><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td></tr>
+          </table>` },
+        { h:"Kleiner geht nicht",
+          b:String.raw`Für jedes \(n_0\le3\) ist \(n=3\ge n_0\), aber \(2^3=8 < 12=4\cdot3\). Also muss \(n_0\ge4\) sein.
+            (Dass \(n=0\) zufällig klappt, hilft nicht: gefordert ist <i>alle</i> \(n\ge n_0\).)` },
+        { h:String.raw`\(n=4\)`, tag:"IA", w:["induktionN0"],
+          b:String.raw`\(2^4=16\ge16=4\cdot4\) ✓` },
+        { h:"Annahme", tag:"IV",
+          b:String.raw`Für ein \(n\ge4\) gelte \(2^n\ge4n\).` },
+        { h:"Verdoppeln und abschätzen", tag:"IS", w:["ukette"],
+          b:String.raw`\[2^{n+1}=2\cdot2^n\overset{\text{IV}}{\ge}8n=4n+4n\overset{n\ge1}{\ge}4n+4=4(n+1)\]` }
+      ],
+      fazit:String.raw`Die Ungleichung gilt für alle \(n\ge4\), aber für kein kleineres \(n_0\). Also \(n_0=4\). \(\square\)`,
+      merk:String.raw`Tabelle → \(n=3\) scheitert → Induktion ab 4: \(2^{n+1}=2\cdot2^n\ge8n=4n+4n\ge4n+4\).` }
+    ],
+    fallen:[
+      String.raw`Die Minimalität begründen! „Vermutung \(n_0=4\)“ plus Induktion zeigt nur, dass \(4\) funktioniert — nicht, dass \(3\) zu klein ist.`
+    ] },
 
   /* ======================= HÜ 2 · A3 ======================= */
-  { id:"h2a3", hu:2, nr:3, t:"Arithmetisches vs. geometrisches Mittel (AM-GM)", pts:"10 P", sec:"2.2.2",
+  { id:"h2a3", hu:2, nr:3, t:"Ungleichung zu arithmetischem und geometrischem Mittel", u:"AM-GM mit Bernoulli", p:10, thema:"induktion", sec:"2.2.2",
     tools:["induktion","mittel","bernoulli","fallunterscheidung","ukette"],
-    stmt:String.raw`Zeige per Induktion: Für alle \(n\ge1\) und alle \(a_1,\dots,a_n\ge0\) gilt
-      \(\displaystyle\prod_{i=1}^n a_i\le\Big(\frac1n\sum_{i=1}^n a_i\Big)^n\).
-      Hinweis: Bernoulli \((1+a)^n\ge1+na\) im IS mit \(a=\frac{a_{n+1}-b_n}{(n+1)\,b_n}\), wobei \(b_n=\frac1n\sum_{i=1}^n a_i\).`,
-    plan:String.raw`Wir gehen von \(n\) auf \(n+1\) Zahlen. Das neue Mittel ist „altes Mittel mal Korrekturfaktor“: \(b_{n+1}=b_n(1+a)\).
-      Bernoulli schätzt \((1+a)^{n+1}\) nach unten ab — und der Hinweis-Wert von \(a\) ist genau so gebaut, dass dabei \(\frac{a_{n+1}}{b_n}\) herauskommt.
-      Übrig bleibt \(b_n^{\,n}\cdot a_{n+1}\), und \(b_n^{\,n}\) schätzt die IV gegen das Produkt der ersten \(n\) Zahlen ab.
-      Vorher den Sonderfall \(b_n=0\) abfangen — sonst teilt man durch \(0\).`,
-    sol:String.raw`<p>Sei \(b_n:=\frac1n\sum_{i=1}^n a_i\). \(A(n)\): Für <i>alle</i> \(a_1,\dots,a_n\ge0\) gilt \(\prod_{i=1}^n a_i\le b_n^{\,n}\).</p>
-      <p><span class="b ia">IA</span>\(n=1\): \(a_1\le a_1\). ✓</p>
-      <p><span class="b is">IS</span>Gelte \(A(n)\); seien \(a_1,\dots,a_{n+1}\ge0\). Es ist \(b_{n+1}=\frac{n\,b_n+a_{n+1}}{n+1}\).</p>
-      <p><span class="b f1">Fall 1</span>\(b_n=0\): Nichtnegative Zahlen mit Summe \(0\) sind alle \(0\). Also \(\prod_{i=1}^{n+1}a_i=0\le b_{n+1}^{\,n+1}\), da \(b_{n+1}\ge0\). ✓</p>
-      <p><span class="b f2">Fall 2</span>\(b_n>0\): Mit \(a:=\frac{a_{n+1}-b_n}{(n+1)b_n}\) gilt \(b_{n+1}=b_n+\frac{a_{n+1}-b_n}{n+1}=b_n(1+a)\).
-      Wegen \(a_{n+1}\ge0\) ist \(a\ge-\frac1{n+1}>-1\), Bernoulli ist also anwendbar:</p>
-      \[(1+a)^{n+1}\ge 1+(n+1)a=1+\frac{a_{n+1}-b_n}{b_n}=\frac{a_{n+1}}{b_n}.\]
-      <p>Mit \(b_n^{\,n+1}>0\) multipliziert:</p>
-      \[b_{n+1}^{\,n+1}=b_n^{\,n+1}(1+a)^{n+1}\ge b_n^{\,n+1}\cdot\frac{a_{n+1}}{b_n}=b_n^{\,n}\,a_{n+1}\overset{\text{IV}}{\ge}\Big(\prod_{i=1}^n a_i\Big)a_{n+1}=\prod_{i=1}^{n+1}a_i.\]
-      <p>(Im letzten Schritt die IV mit \(a_{n+1}\ge0\) multipliziert.) Das ist \(A(n+1)\). \(\square\)</p>
-      <span class="aside">Anschaulich für \(n=2\): \(ab\le\big(\frac{a+b}2\big)^2\Leftrightarrow 0\le\big(\frac{a-b}2\big)^2\) — von allen Rechtecken mit gleichem Umfang hat das Quadrat die größte Fläche.</span>`,
-    falle:String.raw`Ohne Fall \(b_n=0\) teilt man durch \(0\). Bernoulli gilt nur für \(a\ge-1\) — kurz prüfen. Klammern beachten: Rechts steht
-      \(\big(\frac1{n+1}\sum a_i\big)^{n+1}\), nicht \(\frac1{n+1}\big(\sum a_i\big)^{n+1}\).` },
+    teile:[
+    { k:"", t:"AM-GM per Induktion", p:10,
+      auf:String.raw`Zeigen Sie per vollständiger Induktion: Für alle \(n\in\mathbb N\) mit \(n\ge1\) und alle \(a_i\in\mathbb R\) mit \(a_i\ge0\)
+        gilt die Ungleichung \[\prod_{i=1}^n a_i\le\Big(\frac1n\sum_{i=1}^n a_i\Big)^n.\]`,
+      hinweis:String.raw`Verwenden Sie im Induktionsschritt die Bernoullische Ungleichung \((1+a)^n\ge1+na\) für
+        \(a=\dfrac{a_{n+1}-b_n}{(n+1)\cdot b_n}\) mit \(b_n=\dfrac1n\sum_{i=1}^n a_i\).
+        (\(b_n\) heißt arithmetisches Mittel, \(\sqrt[n]{\prod_{i=1}^n a_i}\) geometrisches Mittel.)`,
+      idee:String.raw`Neues Mittel = altes Mittel mal Korrekturfaktor: \(b_{n+1}=b_n(1+a)\). Bernoulli macht aus \((1+a)^{n+1}\) genau
+        \(\frac{a_{n+1}}{b_n}\) — übrig bleibt \(b_n^{\,n}\cdot a_{n+1}\), und \(b_n^{\,n}\) erledigt die IV.`,
+      schritte:[
+        { h:"Aussage festlegen", w:["induktion"],
+          b:String.raw`Sei \(b_n:=\frac1n\sum_{i=1}^n a_i\). \(A(n)\): Für <i>alle</i> \(a_1,\dots,a_n\ge0\) gilt \(\prod_{i=1}^n a_i\le b_n^{\,n}\).` },
+        { h:String.raw`\(n=1\)`, tag:"IA",
+          b:String.raw`\(a_1\le a_1\) ✓` },
+        { h:"Annahme", tag:"IV",
+          b:String.raw`\(A(n)\) gelte. Seien nun \(a_1,\dots,a_{n+1}\ge0\) beliebig.` },
+        { h:"Neues Mittel aus altem", tag:"IS", w:["mittel"],
+          b:String.raw`\[b_{n+1}=\frac{n\,b_n+a_{n+1}}{n+1}=b_n+\frac{a_{n+1}-b_n}{n+1}\]` },
+        { h:String.raw`Sonderfall \(b_n=0\)`, tag:"IS", w:["fallunterscheidung"],
+          b:String.raw`Dann sind \(a_1=\dots=a_n=0\), also \(\prod_{i=1}^{n+1}a_i=0\le b_{n+1}^{\,n+1}\) ✓` },
+        { h:String.raw`Fall \(b_n>0\): Faktor \((1+a)\)`, tag:"IS",
+          b:String.raw`Mit \(a:=\frac{a_{n+1}-b_n}{(n+1)\,b_n}\) ist \(b_{n+1}=b_n(1+a)\). Wegen \(a_{n+1}\ge0\) gilt \(a\ge-\frac1{n+1}>-1\) — Bernoulli ist erlaubt.` },
+        { h:"Bernoulli anwenden", tag:"IS", w:["bernoulli"],
+          b:String.raw`\[(1+a)^{n+1}\ge1+(n+1)\,a=1+\frac{a_{n+1}-b_n}{b_n}=\frac{a_{n+1}}{b_n}\]` },
+        { h:"Zusammensetzen, dann IV", tag:"IS", w:["ukette"],
+          b:String.raw`\[b_{n+1}^{\,n+1}=b_n^{\,n+1}(1+a)^{n+1}\ge b_n^{\,n+1}\cdot\frac{a_{n+1}}{b_n}=b_n^{\,n}\,a_{n+1}\overset{\text{IV}}{\ge}\Big(\prod_{i=1}^n a_i\Big)a_{n+1}=\prod_{i=1}^{n+1}a_i\]` }
+      ],
+      fazit:String.raw`Das ist \(A(n+1)\). \(\square\)`,
+      merk:String.raw`\(b_{n+1}=b_n(1+a)\) → Bernoulli: \((1+a)^{n+1}\ge\frac{a_{n+1}}{b_n}\) → \(b_{n+1}^{\,n+1}\ge b_n^{\,n}\,a_{n+1}\) → IV.`,
+      extra:String.raw`Anschaulich für \(n=2\): \(ab\le\big(\frac{a+b}2\big)^2\Leftrightarrow0\le\big(\frac{a-b}2\big)^2\) — von allen Rechtecken mit gleichem Umfang hat das Quadrat die größte Fläche.` }
+    ],
+    fallen:[
+      String.raw`Ohne den Sonderfall \(b_n=0\) teilt man durch \(0\).`,
+      String.raw`Bernoulli gilt nur für \(a\ge-1\) — kurz prüfen.`,
+      String.raw`Klammern beachten: Rechts steht \(\big(\frac1{n+1}\sum a_i\big)^{n+1}\), nicht \(\frac1{n+1}\big(\sum a_i\big)^{n+1}\).`
+    ] },
 
   /* ======================= HÜ 2 · A4 ======================= */
-  { id:"h2a4", hu:2, nr:4, t:"Injektivität von x/(1+x)", pts:"10 P", sec:"1.3",
+  { id:"h2a4", hu:2, nr:4, t:"Injektivität", u:"f(x) = x/(1+x)", p:10, thema:"abbildungen", sec:"1.3",
     tools:["abbildung","umformen"],
-    stmt:String.raw`Zeige: \(f:\mathbb R^+\to\mathbb R^+\), \(f(x)=\frac{x}{1+x}\) ist injektiv.`,
-    plan:String.raw`Direkt nach Definition: gleiche Funktionswerte annehmen und zurückrechnen, bis die Argumente gleich sind. Beide Nenner sind positiv,
-      also darf man über Kreuz multiplizieren — der gemischte Term \(x_1x_2\) fällt dann von selbst heraus.`,
-    sol:String.raw`<p>Seien \(x_1,x_2\in\mathbb R^+\) mit \(f(x_1)=f(x_2)\). Da \(1+x_1>0\) und \(1+x_2>0\), dürfen wir mit \((1+x_1)(1+x_2)\) multiplizieren:</p>
-      \[\frac{x_1}{1+x_1}=\frac{x_2}{1+x_2}\ \Longrightarrow\ x_1(1+x_2)=x_2(1+x_1)\ \Longrightarrow\ x_1+x_1x_2=x_2+x_1x_2\ \Longrightarrow\ x_1=x_2.\]
-      <p>Also ist \(f\) injektiv. \(\square\)</p>
-      <span class="aside">Alternative: \(f(x)=1-\frac1{1+x}\) ist streng monoton wachsend — und streng monotone Funktionen sind injektiv.</span>`,
-    falle:String.raw`Richtung beachten: Zu zeigen ist \(f(x_1)=f(x_2)\Rightarrow x_1=x_2\) — nicht umgekehrt (das gilt für jede Funktion).
-      Beim Multiplizieren kurz begründen, warum der Nenner \(\neq0\) ist.` }
+    teile:[
+    { k:"", t:String.raw`\(f(x)=\frac{x}{1+x}\) ist injektiv`, p:10,
+      auf:String.raw`Gegeben sei die Funktion \[f:\mathbb R^+\longrightarrow\mathbb R^+,\qquad f(x)=\frac{x}{1+x}.\]
+        Weisen Sie nach, dass \(f\) injektiv ist.`,
+      idee:String.raw`Direkt nach Definition: gleiche Funktionswerte annehmen und zurückrechnen, bis die Argumente gleich sind.
+        Über Kreuz multiplizieren — dann fällt \(x_1x_2\) von selbst heraus.`,
+      schritte:[
+        { h:"Gleiche Werte annehmen", w:["abbildung"],
+          b:String.raw`Seien \(x_1,x_2\in\mathbb R^+\) mit \(f(x_1)=f(x_2)\), also \(\frac{x_1}{1+x_1}=\frac{x_2}{1+x_2}\).` },
+        { h:"Über Kreuz multiplizieren", w:["umformen"],
+          b:String.raw`Erlaubt, weil \(1+x_1>0\) und \(1+x_2>0\): \[x_1(1+x_2)=x_2(1+x_1)\]` },
+        { h:"Ausmultiplizieren, kürzen",
+          b:String.raw`\[x_1+x_1x_2=x_2+x_1x_2\ \Longrightarrow\ x_1=x_2\]` }
+      ],
+      fazit:String.raw`Aus \(f(x_1)=f(x_2)\) folgt \(x_1=x_2\) — also ist \(f\) injektiv. \(\square\)`,
+      merk:String.raw`\(f(x_1)=f(x_2)\) → über Kreuz → \(x_1x_2\) kürzt sich → \(x_1=x_2\).`,
+      extra:String.raw`Alternative: \(f(x)=1-\frac1{1+x}\) ist streng monoton wachsend — und streng monotone Funktionen sind injektiv.` }
+    ],
+    fallen:[
+      String.raw`Richtung beachten: Zu zeigen ist \(f(x_1)=f(x_2)\Rightarrow x_1=x_2\) — nicht umgekehrt (das gilt für jede Funktion).`,
+      String.raw`Beim Multiplizieren kurz begründen, warum der Nenner \(\neq0\) ist.`
+    ] }
   ]},
 
 { n:3, key:"h3", themen:"Bijektionen · Abzählbarkeit · Rekursion · Supremum & Infimum",
   aufgaben:[
   /* ======================= HÜ 3 · A1 ======================= */
-  { id:"h3a1", hu:3, nr:1, t:"Bijektive Abbildungen", pts:"2+2+2+2+2 P", sec:"2.4.1",
-    tools:["umkehr","abbildung","gegenbeispiel","quaderg","bildurbild","ringschluss","mengengleich"],
-    stmt:String.raw`(a) \(f:\mathbb R^+\to(0,1)\), \(f(x)=\frac{x}{1+x}\) und \(g:\mathbb R\to\mathbb R\), \(g(x)=\frac{x-1}{1+x^2}\).
-      (i) Zeige, dass \(f\) bijektiv ist, indem du \(f^{-1}:(0,1)\to\mathbb R^+\) explizit angibst. (ii) Zeige, dass \(g\) weder injektiv noch surjektiv ist.<br>
-      (b) Sei \(f:X\to Y\) und \(X\neq\emptyset\). Zeige: Äquivalent sind (i) \(f\) injektiv; (ii) \(f^{-1}(f(A))=A\) für alle \(A\subseteq X\);
-      (iii) es gibt \(h:Y\to X\) mit \((h\circ f)(x)=x\) für alle \(x\in X\). Hinweis: (ii)\(\Rightarrow\)(i)\(\Rightarrow\)(iii)\(\Rightarrow\)(ii) genügt.`,
-    plan:String.raw`<b>(a)(i)</b> Umkehrfunktion finden = \(y=f(x)\) nach \(x\) auflösen. Das liefert aber nur einen Kandidaten — danach prüfen: Landet alles in
-      den richtigen Mengen, und ergeben <i>beide</i> Verkettungen die Identität? <b>(a)(ii)</b> Ein Ansatz für beides: \(g(x)=c\) ist die quadratische
-      Gleichung \(c\,x^2-x+(c+1)=0\). Zwei Lösungen \(\Rightarrow\) nicht injektiv, keine Lösung \(\Rightarrow\) nicht surjektiv; man sucht sich passende \(c\).
-      <b>(b)</b> Ringschluss. (ii)\(\Rightarrow\)(i): mit einelementigen Mengen \(A=\{x_1\}\) testen. (i)\(\Rightarrow\)(iii): \(h\) schickt jeden getroffenen Wert zu
-      seinem (eindeutigen) Urbild zurück, den Rest irgendwohin — dafür braucht man \(X\neq\emptyset\). (iii)\(\Rightarrow\)(ii): „\(\supseteq\)“ gilt immer,
-      „\(\subseteq\)“ mit \(h\) zurückrechnen.`,
-    sol:String.raw`<div class="part"><h5>(a)(i) \(f\) ist bijektiv</h5>
-      <p><b>Bild passt:</b> Für \(x>0\) ist \(0 < x < 1+x\), also \(0 < \frac{x}{1+x} < 1\).</p>
-      <p><b>Auflösen:</b> Für \(y\in(0,1)\): \(\ y=\frac{x}{1+x}\Leftrightarrow y+yx=x\Leftrightarrow y=x(1-y)\Leftrightarrow x=\frac{y}{1-y}\) (erlaubt, da \(1-y>0\)).</p>
-      <p><b>Kandidat:</b> \(u(y):=\frac{y}{1-y}\). Für \(y\in(0,1)\) sind Zähler und Nenner positiv, also \(u(y)\in\mathbb R^+\).</p>
-      <p><b>Probe:</b></p>
-      \[u(f(x))=\frac{\frac{x}{1+x}}{1-\frac{x}{1+x}}=\frac{\frac{x}{1+x}}{\frac{1}{1+x}}=x,\qquad f(u(y))=\frac{\frac{y}{1-y}}{1+\frac{y}{1-y}}=\frac{\frac{y}{1-y}}{\frac{1}{1-y}}=y.\]
-      <p>Also \(u\circ f=\mathrm{id}_{\mathbb R^+}\) und \(f\circ u=\mathrm{id}_{(0,1)}\): \(f\) ist bijektiv mit \(f^{-1}(y)=\frac{y}{1-y}\). \(\square\)</p></div>
-      <div class="part"><h5>(a)(ii) \(g\) ist weder injektiv noch surjektiv</h5>
-      <p><b>Nicht injektiv:</b> \(g(0)=\frac{-1}{1}=-1\) und \(g(-1)=\frac{-2}{2}=-1\), aber \(0\neq-1\).</p>
-      <p><b>Nicht surjektiv:</b> Der Wert \(1\) wird nie angenommen: \(\frac{x-1}{1+x^2}=1\Leftrightarrow x^2-x+2=0\), aber</p>
-      \[x^2-x+2=\Big(x-\frac12\Big)^2+\frac74\ \ge\ \frac74>0\qquad\text{für alle }x\in\mathbb R.\]
-      <span class="aside">So findet man die Werte: \(g(x)=c\Leftrightarrow c\,x^2-x+(c+1)=0\). Für \(c=-1\): \(-x^2-x=0\Leftrightarrow x(x+1)=0\) — zwei Lösungen.
-      Für \(c=1\): \(x^2-x+2=0\) — Diskriminante \(1-8 < 0\), keine Lösung.</span></div>
-      <div class="part"><h5>(b) Ringschluss (ii) \(\Rightarrow\) (i) \(\Rightarrow\) (iii) \(\Rightarrow\) (ii)</h5>
-      <p><b>(ii) \(\Rightarrow\) (i):</b> Seien \(x_1,x_2\in X\) mit \(f(x_1)=f(x_2)\). Für \(A=\{x_1\}\) ist \(f(A)=\{f(x_1)\}\). Wegen \(f(x_2)=f(x_1)\in f(A)\) ist
-      \(x_2\in f^{-1}(f(A))\overset{\text{(ii)}}{=}\{x_1\}\), also \(x_2=x_1\).</p>
-      <p><b>(i) \(\Rightarrow\) (iii):</b> Wähle ein \(x_0\in X\) (geht, da \(X\neq\emptyset\)) und setze</p>
-      \[h(y):=\begin{cases}\text{das } x\in X \text{ mit } f(x)=y, & y\in f(X),\\ x_0, & y\notin f(X).\end{cases}\]
-      <p>Wohldefiniert: Zu \(y\in f(X)\) gibt es ein Urbild, und wegen Injektivität nur eines. Für \(x\in X\) hat \(f(x)\) das Urbild \(x\), also \(h(f(x))=x\).</p>
-      <p><b>(iii) \(\Rightarrow\) (ii):</b> Sei \(A\subseteq X\).
-      „\(\supseteq\)“: \(a\in A\Rightarrow f(a)\in f(A)\Rightarrow a\in f^{-1}(f(A))\).
-      „\(\subseteq\)“: \(x\in f^{-1}(f(A))\Rightarrow f(x)\in f(A)\Rightarrow f(x)=f(a)\) für ein \(a\in A\) \(\Rightarrow x=h(f(x))=h(f(a))=a\in A\). \(\square\)</p></div>`,
-    falle:String.raw`(a)(i): Auflösen allein beweist nichts — ohne Probe (beide Verkettungen) und ohne Check der Zielmengen ist die Bijektivität nicht gezeigt.
-      (b): \(f^{-1}(\cdot)\) ist hier das <b>Urbild</b>, keine Umkehrfunktion. Bei (i)\(\Rightarrow\)(iii) unbedingt sagen, was \(h\) außerhalb von \(f(X)\) tut.` },
+  { id:"h3a1", hu:3, nr:1, t:"Bijektive Abbildungen", u:"Umkehrfunktion · Gegenbeispiele · Ringschluss", p:10, thema:"abbildungen", sec:"2.4.1",
+    tools:["umkehr","abbildung","umformen","gegenbeispiel","quaderg","bildurbild","ringschluss","mengengleich"],
+    teile:[
+    { k:"(a)(i)", t:String.raw`\(f\) ist bijektiv — Umkehrfunktion angeben`, p:2,
+      auf:String.raw`Gegeben sei \(f:\mathbb R^+\to(0,1)\), \(f(x)=\dfrac{x}{1+x}\). In Aufgabe 4 der Hausübung 2 haben Sie bewiesen, dass \(f\)
+        injektiv ist. Zeigen Sie, dass \(f:\mathbb R^+\to(0,1)\) tatsächlich bijektiv ist, indem Sie explizit eine Umkehrfunktion
+        \(f^{-1}:(0,1)\to\mathbb R^+\) finden.`,
+      idee:String.raw`Umkehrfunktion finden heißt: \(y=f(x)\) nach \(x\) auflösen. Das liefert aber nur einen <b>Kandidaten</b> —
+        danach die Zielmengen und <b>beide</b> Verkettungen prüfen.`,
+      schritte:[
+        { h:String.raw`Bild liegt in \((0,1)\)`,
+          b:String.raw`Für \(x>0\) ist \(0 < x < 1+x\), also \(0 < \frac{x}{1+x} < 1\).` },
+        { h:String.raw`Nach \(x\) auflösen`, w:["umformen"],
+          b:String.raw`Für \(y\in(0,1)\): \[y=\frac{x}{1+x}\ \Leftrightarrow\ y+yx=x\ \Leftrightarrow\ y=x(1-y)\ \Leftrightarrow\ x=\frac{y}{1-y}\]
+            Erlaubt, weil \(1-y>0\).` },
+        { h:"Kandidaten prüfen",
+          b:String.raw`\(u(y):=\frac{y}{1-y}\). Für \(y\in(0,1)\) sind Zähler und Nenner positiv, also \(u(y)\in\mathbb R^+\).` },
+        { h:"Probe: beide Verkettungen", w:["umkehr"],
+          b:String.raw`\[u(f(x))=\frac{\frac{x}{1+x}}{1-\frac{x}{1+x}}=\frac{\frac{x}{1+x}}{\frac{1}{1+x}}=x,\qquad
+            f(u(y))=\frac{\frac{y}{1-y}}{1+\frac{y}{1-y}}=\frac{\frac{y}{1-y}}{\frac{1}{1-y}}=y\]` }
+      ],
+      fazit:String.raw`\(u\circ f=\mathrm{id}_{\mathbb R^+}\) und \(f\circ u=\mathrm{id}_{(0,1)}\). Also ist \(f\) bijektiv mit \(f^{-1}(y)=\frac{y}{1-y}\). \(\square\)`,
+      merk:String.raw`Bild prüfen → auflösen: \(x=\frac{y}{1-y}\) → liegt in \(\mathbb R^+\)? → beide Proben.` },
+    { k:"(a)(ii)", t:String.raw`\(g\) ist weder injektiv noch surjektiv`, p:2,
+      auf:String.raw`Gegeben sei \(g:\mathbb R\to\mathbb R\), \(g(x)=\dfrac{x-1}{1+x^2}\). Zeigen Sie, dass \(g\) weder injektiv noch surjektiv ist.`,
+      idee:String.raw`Je <b>ein</b> Gegenbeispiel genügt: zwei verschiedene Stellen mit gleichem Wert — und ein Wert, der nie angenommen wird.`,
+      schritte:[
+        { h:"Nicht injektiv", w:["gegenbeispiel","abbildung"],
+          b:String.raw`\(g(0)=\frac{-1}{1}=-1\) und \(g(-1)=\frac{-2}{2}=-1\), aber \(0\neq-1\).` },
+        { h:String.raw`Nicht surjektiv: Wird \(1\) getroffen?`, w:["gegenbeispiel"],
+          b:String.raw`\[\frac{x-1}{1+x^2}=1\ \Leftrightarrow\ x-1=1+x^2\ \Leftrightarrow\ x^2-x+2=0\]` },
+        { h:"Quadratisch ergänzen", w:["quaderg"],
+          b:String.raw`\[x^2-x+2=\Big(x-\frac12\Big)^2+\frac74\ \ge\ \frac74>0\] für alle \(x\in\mathbb R\). Die Gleichung hat keine Lösung — der Wert \(1\) wird nie angenommen. \(\square\)` }
+      ],
+      merk:String.raw`\(g(0)=g(-1)=-1\) · \(g(x)=1\) hieße \(x^2-x+2=0\), aber \(\big(x-\frac12\big)^2+\frac74>0\).`,
+      extra:String.raw`So findet man die Werte: \(g(x)=c\Leftrightarrow c\,x^2-x+(c+1)=0\). Für \(c=-1\): \(x(x+1)=0\) — zwei Lösungen.
+        Für \(c=1\): Diskriminante \(1-8 < 0\) — keine Lösung.` },
+    { k:"(b)", t:"Drei äquivalente Aussagen — Ringschluss", p:6,
+      auf:String.raw`Es sei \(f:X\to Y\) eine Abbildung und \(X\neq\emptyset\) nicht leer. Dann sind die folgenden Aussagen äquivalent:
+        <span class="nb">(i) \(f\) ist injektiv.</span> <span class="nb">(ii) Für alle Teilmengen \(A\subseteq X\) gilt \(f^{-1}(f(A))=A\).</span>
+        <span class="nb">(iii) Es existiert eine Funktion \(h:Y\to X\) mit \((h\circ f)(x)=x\) für alle \(x\in X\).</span>`,
+      hinweis:String.raw`Sie müssen nicht alle sechs Richtungen zeigen. Es genügt zum Beispiel, nur (ii) \(\Rightarrow\) (i) \(\Rightarrow\) (iii) \(\Rightarrow\) (ii) zu beweisen.`,
+      idee:String.raw`Ringschluss: drei Implikationen im Kreis, jede mit eigenem Trick — einelementige Menge, „Rückfahrkarte“ \(h\), zwei Inklusionen.`,
+      schritte:[
+        { h:String.raw`(ii) \(\Rightarrow\) (i): einelementige Menge`, w:["ringschluss","bildurbild"],
+          b:String.raw`Seien \(x_1,x_2\in X\) mit \(f(x_1)=f(x_2)\). Für \(A=\{x_1\}\) ist \(f(A)=\{f(x_1)\}\). Wegen \(f(x_2)=f(x_1)\in f(A)\) ist
+            \(x_2\in f^{-1}(f(A))\overset{\text{(ii)}}{=}\{x_1\}\), also \(x_2=x_1\).` },
+        { h:String.raw`(i) \(\Rightarrow\) (iii): \(h\) definieren`,
+          b:String.raw`Wähle ein \(x_0\in X\) (geht, weil \(X\neq\emptyset\)) und setze
+            \[h(y):=\begin{cases}\text{das }x\in X\text{ mit }f(x)=y,& y\in f(X),\\ x_0,& y\notin f(X).\end{cases}\]` },
+        { h:String.raw`(i) \(\Rightarrow\) (iii): wohldefiniert, Probe`, w:["abbildung"],
+          b:String.raw`Zu \(y\in f(X)\) gibt es ein Urbild — und wegen der Injektivität nur eines. Für \(x\in X\) hat \(f(x)\) das Urbild \(x\), also \(h(f(x))=x\).` },
+        { h:String.raw`(iii) \(\Rightarrow\) (ii): „\(\supseteq\)“`, w:["mengengleich"],
+          b:String.raw`\(a\in A\Rightarrow f(a)\in f(A)\Rightarrow a\in f^{-1}(f(A))\). Das gilt immer, auch ohne (iii).` },
+        { h:String.raw`(iii) \(\Rightarrow\) (ii): „\(\subseteq\)“`,
+          b:String.raw`\(x\in f^{-1}(f(A))\Rightarrow f(x)\in f(A)\Rightarrow f(x)=f(a)\) für ein \(a\in A\). Jetzt \(h\) anwenden:
+            \(x=h(f(x))=h(f(a))=a\in A\).` }
+      ],
+      fazit:String.raw`Der Ring ist geschlossen: (i), (ii) und (iii) sind äquivalent. \(\square\)`,
+      merk:String.raw`(ii)⇒(i): \(A=\{x_1\}\) · (i)⇒(iii): \(h\) = „zurück zum Urbild“, Rest \(\mapsto x_0\) · (iii)⇒(ii): \(x=h(f(x))=h(f(a))=a\).` }
+    ],
+    fallen:[
+      String.raw`(a)(i): Auflösen allein beweist nichts — ohne Probe (beide Verkettungen) und ohne Check der Zielmengen ist die Bijektivität nicht gezeigt.`,
+      String.raw`(b): \(f^{-1}(\cdot)\) ist hier das <b>Urbild</b>, keine Umkehrfunktion.`,
+      String.raw`(b), (i)⇒(iii): unbedingt sagen, was \(h\) außerhalb von \(f(X)\) tut — genau dafür braucht man \(X\neq\emptyset\).`
+    ] },
 
   /* ======================= HÜ 3 · A2 ======================= */
-  { id:"h3a2", hu:3, nr:2, t:"Abzählbarkeit: A × B und ℚ", pts:"5+5 P", sec:"2.4.3",
+  { id:"h3a2", hu:3, nr:2, t:"Abzählbarkeit", u:"A × B und ℚ sind abzählbar", p:10, thema:"abzaehlbar", sec:"2.4.3",
     tools:["abzaehlbar","cantor","verkettung","surjbild"],
-    stmt:String.raw`Zeige Satz 2.59 (ii), (iii): (a) Sind \(A\) und \(B\) abzählbar, so auch \(A\times B\) (Hinweis: Lemma 2.57).
-      (b) \(\mathbb Q\) ist abzählbar (Hinweis: Lemma 2.58).`,
-    plan:String.raw`Abzählen heißt: eine Liste angeben, in der jedes Element vorkommt. <b>(a)</b> Ein Paar \((a,b)\) ist durch zwei Listenplätze \((n,m)\) festgelegt —
-      es reicht also, alle Nummernpaare \(\mathbb N\times\mathbb N\) in <i>eine</i> Liste zu bringen. Das leistet Cantors Diagonal-Abzählung.
-      <b>(b)</b> Jeder Bruch ist ein Paar „Zähler, Nenner“ aus \(\mathbb Z\times\mathbb N^*\). Diese Paare lassen sich nach (a) auflisten; dass
-      \(\frac12=\frac24\) dabei mehrfach vorkommt, stört nicht — doppelte Einträge streicht man.`,
-    sol:`<div class="figbox">` + cantorSvg() + String.raw`<div class="figcap">Cantor: Diagonale für Diagonale — Nummer am Punkt = Listenplatz. So bekommt jedes Paar \((n,m)\) genau eine Nummer.</div></div>
-      <div class="part"><h5>(a) \(A\times B\) ist abzählbar</h5>
-      <p>Seien \(f:\mathbb N\to A\) und \(g:\mathbb N\to B\) surjektiv (Aufzählungen). Definiere</p>
-      \[\Phi:\mathbb N\times\mathbb N\to A\times B,\qquad (n,m)\mapsto\big(f(n),g(m)\big).\]
-      <p>\(\Phi\) ist surjektiv: Zu \((a,b)\in A\times B\) gibt es \(n\) mit \(f(n)=a\) und \(m\) mit \(g(m)=b\); dann ist \(\Phi(n,m)=(a,b)\).
-      Nach Cantor gibt es eine Bijektion \(c:\mathbb N\to\mathbb N\times\mathbb N\) (Bild oben). Also ist \(\Phi\circ c:\mathbb N\to A\times B\)
-      surjektiv (Verkettung) — \(A\times B\) ist abzählbar. \(\square\)</p>
-      <span class="aside">Sind \(f,g\) sogar bijektiv, so auch \(\Phi\) (Umkehrung \((a,b)\mapsto(f^{-1}(a),g^{-1}(b))\)) — dann ist \(\Phi\circ c\) direkt eine Bijektion \(\mathbb N\to A\times B\).</span></div>
-      <div class="part"><h5>(b) \(\mathbb Q\) ist abzählbar</h5>
-      <p><b>1.</b> \(\mathbb Z\) ist abzählbar: Liste \(0,-1,1,-2,2,\dots\), d. h. \(z(n)=\frac n2\) für gerade und \(z(n)=-\frac{n+1}2\) für ungerade \(n\)
-      (wohldefiniert dank HÜ 1, A4). \(\mathbb N^*\) ist abzählbar via \(n\mapsto n+1\).</p>
-      <p><b>2.</b> Nach (a) ist \(\mathbb Z\times\mathbb N^*\) abzählbar.</p>
-      <p><b>3.</b> \(h:\mathbb Z\times\mathbb N^*\to\mathbb Q\), \((p,q)\mapsto\frac pq\) ist surjektiv — jede rationale Zahl ist ein Bruch mit positivem Nenner.</p>
-      <p>Also ist \(\mathbb Q\) surjektives Bild einer abzählbaren Menge und (da unendlich, \(\mathbb N\subseteq\mathbb Q\)) abzählbar;
-      Mehrfachnennungen wie \(\frac12=\frac24\) werden gestrichen. \(\square\)</p></div>`,
-    falle:String.raw`Bei (a) braucht man am Ende eine Abbildung zwischen \(\mathbb N\) und \(A\times B\) — eine Bijektion \(A\times B\to\mathbb N\times\mathbb N\) allein reicht nicht;
-      erst „\(\mathbb N\times\mathbb N\) ist abzählbar“ schließt die Lücke. Bei (b) ist \((p,q)\mapsto\frac pq\) nicht injektiv — das ist okay.
-      Umgekehrt ist z. B. „\(\frac ab\mapsto a-b\)“ <b>nicht wohldefiniert</b> (\(\frac12\mapsto-1\), aber \(\frac24\mapsto-2\)): Brüche haben keine eindeutige Darstellung.` },
+    geg:String.raw`Zeigen Sie die Aussagen von Satz 2.59 (ii) und (iii):`,
+    kern:String.raw`Abzählen heißt: eine Liste angeben, in der jedes Element vorkommt. Wiederholungen in der Liste stören nicht — man streicht sie einfach.`,
+    teile:[
+    { k:"(a)", t:String.raw`\(A\times B\) ist abzählbar`, p:5,
+      auf:String.raw`Sind \(A\) und \(B\) abzählbare Mengen, so ist auch \(A\times B\) abzählbar.`,
+      hinweis:String.raw`Verwenden Sie Lemma 2.57.`,
+      idee:String.raw`Ein Paar \((a,b)\) ist durch zwei Listenplätze \((n,m)\) festgelegt. Es genügt also, alle Nummernpaare
+        \(\mathbb N\times\mathbb N\) in <i>eine</i> Liste zu bringen — das leisten Cantors Diagonalen.`,
+      fig:"cantor",
+      schritte:[
+        { h:"Aufzählungen wählen", w:["abzaehlbar"],
+          b:String.raw`Seien \(f:\mathbb N\to A\) und \(g:\mathbb N\to B\) surjektiv.` },
+        { h:"Paare abbilden",
+          b:String.raw`\[\Phi:\mathbb N\times\mathbb N\to A\times B,\qquad(n,m)\mapsto\big(f(n),g(m)\big)\]` },
+        { h:String.raw`\(\Phi\) ist surjektiv`,
+          b:String.raw`Zu \((a,b)\in A\times B\) gibt es \(n\) mit \(f(n)=a\) und \(m\) mit \(g(m)=b\). Dann ist \(\Phi(n,m)=(a,b)\).` },
+        { h:"Cantor vorschalten", w:["cantor","verkettung"],
+          b:String.raw`Es gibt eine Bijektion \(c:\mathbb N\to\mathbb N\times\mathbb N\) (Diagonal-Abzählung). Dann ist
+            \(\Phi\circ c:\mathbb N\to A\times B\) surjektiv.` }
+      ],
+      fazit:String.raw`Also ist \(A\times B\) abzählbar. \(\square\)`,
+      merk:String.raw`\(\mathbb N\xrightarrow{\ c\ }\mathbb N\times\mathbb N\xrightarrow{\ \Phi=(f,g)\ }A\times B\) — beide surjektiv, also auch die Verkettung.`,
+      extra:String.raw`Sind \(f,g\) sogar bijektiv, so auch \(\Phi\) (Umkehrung \((a,b)\mapsto(f^{-1}(a),g^{-1}(b))\)) — dann ist \(\Phi\circ c\) direkt eine Bijektion.` },
+    { k:"(b)", t:String.raw`\(\mathbb Q\) ist abzählbar`, p:5,
+      auf:String.raw`\(\mathbb Q\) ist abzählbar.`,
+      hinweis:String.raw`Verwenden Sie Lemma 2.58.`,
+      idee:String.raw`Jeder Bruch ist ein Paar „Zähler, Nenner“ aus \(\mathbb Z\times\mathbb N^*\). Die Paare zählt man nach (a) ab;
+        doppelte Brüche wie \(\frac12=\frac24\) streicht man.`,
+      schritte:[
+        { h:String.raw`\(\mathbb Z\) und \(\mathbb N^*\) abzählen`, w:["abzaehlbar"],
+          b:String.raw`\(\mathbb Z\) als Liste \(0,-1,1,-2,2,\dots\): \(z(n)=\frac n2\) für gerade \(n\), \(z(n)=-\frac{n+1}2\) für ungerade \(n\).
+            \(\mathbb N^*\) über \(n\mapsto n+1\).` },
+        { h:"Teil (a) anwenden",
+          b:String.raw`Damit ist \(\mathbb Z\times\mathbb N^*\) abzählbar.` },
+        { h:"Brüche bilden", w:["surjbild"],
+          b:String.raw`\(h:\mathbb Z\times\mathbb N^*\to\mathbb Q\), \((p,q)\mapsto\frac pq\) ist surjektiv — jede rationale Zahl ist ein Bruch mit positivem Nenner.` }
+      ],
+      fazit:String.raw`\(\mathbb Q\) ist surjektives Bild einer abzählbaren Menge und unendlich (\(\mathbb N\subseteq\mathbb Q\)) — also abzählbar. \(\square\)`,
+      merk:String.raw`\(\mathbb N\to\mathbb Z\times\mathbb N^*\xrightarrow{\ (p,q)\mapsto p/q\ }\mathbb Q\) surjektiv; Doppelte streichen.` }
+    ],
+    fallen:[
+      String.raw`(a): Am Ende braucht man eine Abbildung zwischen \(\mathbb N\) und \(A\times B\). Eine Bijektion \(A\times B\to\mathbb N\times\mathbb N\) allein reicht nicht — erst „\(\mathbb N\times\mathbb N\) ist abzählbar“ schließt die Lücke.`,
+      String.raw`(b): \((p,q)\mapsto\frac pq\) ist nicht injektiv — das ist in Ordnung.`,
+      String.raw`„\(\frac ab\mapsto a-b\)“ ist <b>nicht wohldefiniert</b> (\(\frac12\mapsto-1\), aber \(\frac24\mapsto-2\)): Brüche haben keine eindeutige Darstellung.`
+    ] },
 
   /* ======================= HÜ 3 · A3 ======================= */
-  { id:"h3a3", hu:3, nr:3, t:"Rekursion: xₙ = 2ⁿ", pts:"10 P", sec:"2.2.2",
+  { id:"h3a3", hu:3, nr:3, t:"Vollständige Induktion III", u:"Rekursion: xₙ = 2ⁿ", p:10, thema:"induktion", sec:"2.2.2",
     tools:["induktion2","ausklammern"],
-    stmt:String.raw`Rekursiv: \(x_0=1\), \(x_1=2\) und \(x_{n+1}=5x_n-6x_{n-1}\) für \(n\ge1\). Zeige \(x_n=2^n\) für alle \(n\in\mathbb N\).`,
-    plan:String.raw`Jeder neue Wert entsteht aus <b>zwei</b> alten — also braucht der Induktionsschritt zwei Vorgänger und der Induktionsanfang zwei Startwerte.
-      Trick: gleich beweisen, dass „zwei aufeinanderfolgende Glieder stimmen“. Dann ist es eine ganz normale Induktion, und im Schritt muss man nur \(2^n\) ausklammern.`,
-    sol:String.raw`<p>\(B(n)\): \(x_n=2^n\) <b>und</b> \(x_{n+1}=2^{n+1}\).</p>
-      <p><span class="b ia">IA</span>\(n=0\): \(x_0=1=2^0\) und \(x_1=2=2^1\). ✓</p>
-      <p><span class="b is">IS</span>Gelte \(B(n)\). Die erste Hälfte von \(B(n+1)\), nämlich \(x_{n+1}=2^{n+1}\), steht schon in \(B(n)\). Für die zweite (Rekursion mit \(n+1\ge1\)):</p>
-      \[x_{n+2}=5x_{n+1}-6x_n\overset{B(n)}{=}5\cdot2^{n+1}-6\cdot2^n=2^n(10-6)=2^{n+2}.\]
-      <p>Also gilt \(B(n+1)\); nach Induktion gilt \(B(n)\) und damit \(x_n=2^n\) für alle \(n\in\mathbb N\). \(\square\)</p>
-      <span class="aside">Woher kommt \(2^n\)? Ansatz \(x_n=\lambda^n\): \(\lambda^2=5\lambda-6\Rightarrow\lambda\in\{2,3\}\). Allgemein ist \(x_n=\alpha 2^n+\beta 3^n\);
-      die Startwerte \(1,2\) erzwingen \(\alpha=1,\ \beta=0\).</span>`,
-    falle:String.raw`Nur \(x_0\) im IA reicht nicht: Der Schritt für \(n=0\) bräuchte \(x_{-1}\) — die Rekursion gilt erst ab \(n\ge1\).
-      Gleichwertig zur Paar-Aussage: starke Induktion (IV: \(A(0),\dots,A(n)\) gelten), Fall \(n=0\) separat.` },
+    teile:[
+    { k:"", t:String.raw`Rekursion: \(x_n=2^n\)`, p:10,
+      auf:String.raw`Wir definieren rekursiv \(x_0=1\), \(x_1=2\) und \[x_{n+1}=5x_n-6x_{n-1}\qquad\text{für alle }n\in\mathbb N\text{ mit }n\ge1.\]
+        Beweisen Sie, dass \(x_n=2^n\) für alle \(n\in\mathbb N\) gilt.`,
+      idee:String.raw`Jeder neue Wert entsteht aus <b>zwei</b> alten. Also zwei Startwerte prüfen und gleich die Aussage beweisen:
+        „Zwei aufeinanderfolgende Glieder stimmen.“`,
+      schritte:[
+        { h:"Paar-Aussage festlegen", w:["induktion2"],
+          b:String.raw`\(B(n)\): \(x_n=2^n\) <b>und</b> \(x_{n+1}=2^{n+1}\).` },
+        { h:String.raw`\(n=0\)`, tag:"IA",
+          b:String.raw`\(x_0=1=2^0\) und \(x_1=2=2^1\) ✓` },
+        { h:"Annahme", tag:"IV",
+          b:String.raw`Für ein \(n\in\mathbb N\) gelte \(B(n)\).` },
+        { h:"Erste Hälfte ist geschenkt", tag:"IS",
+          b:String.raw`\(x_{n+1}=2^{n+1}\) steht schon in \(B(n)\).` },
+        { h:String.raw`Rekursion, dann \(2^n\) ausklammern`, tag:"IS", w:["ausklammern"],
+          b:String.raw`\[x_{n+2}=5x_{n+1}-6x_n\overset{B(n)}{=}5\cdot2^{n+1}-6\cdot2^n=2^n(10-6)=2^{n+2}\]` }
+      ],
+      fazit:String.raw`Also gilt \(B(n+1)\), und damit \(x_n=2^n\) für alle \(n\in\mathbb N\). \(\square\)`,
+      merk:String.raw`Zwei Startwerte · Paar-Aussage · \(5\cdot2^{n+1}-6\cdot2^n=2^n(10-6)=2^{n+2}\).`,
+      extra:String.raw`Woher kommt \(2^n\)? Ansatz \(x_n=\lambda^n\): \(\lambda^2=5\lambda-6\Rightarrow\lambda\in\{2,3\}\). Allgemein ist \(x_n=\alpha2^n+\beta3^n\);
+        die Startwerte \(1,2\) erzwingen \(\alpha=1,\ \beta=0\).` }
+    ],
+    fallen:[
+      String.raw`Nur \(x_0\) im Induktionsanfang reicht nicht: Der Schritt für \(n=0\) bräuchte \(x_{-1}\) — die Rekursion gilt erst ab \(n\ge1\).`,
+      String.raw`Gleichwertig zur Paar-Aussage: starke Induktion (IV: \(A(0),\dots,A(n)\) gelten), dann den Fall \(n=0\) getrennt behandeln.`
+    ] },
 
   /* ======================= HÜ 3 · A4 ======================= */
-  { id:"h3a4", hu:3, nr:4, t:"Supremum & Infimum", pts:"5+5 P", sec:"2.5",
+  { id:"h3a4", hu:3, nr:4, t:"Supremum & Infimum", u:"M₁ = {1 − 1/n} und seine oberen Schranken", p:10, thema:"supinf", sec:"2.5",
     tools:["supinf","archimedes","testen"],
-    stmt:String.raw`Untersuche, ob Supremum, Infimum, Maximum, Minimum existieren, und bestimme sie mit Begründung:
-      (a) \(M_1=\big\{1-\frac1n:\ n\in\mathbb N^*\big\}\), (b) \(M_2=\{M\in\mathbb R:\ M\text{ ist obere Schranke von }M_1\}\).`,
-    plan:String.raw`Erst raten: \(M_1=\{0,\frac12,\frac23,\frac34,\dots\}\) wächst Richtung \(1\). Infimum: Kandidat \(0\) liegt selbst in der Menge \(\Rightarrow\)
-      automatisch Minimum. Supremum: \(1\) ist Schranke; „kleinste“ zeigt man, indem man jedes \(s < 1\) durch ein Element übertrifft — das passende
-      \(n\) liefert Archimedes (ohne Grenzwerte, die kommen erst in Kap. 3). (b) ist dann fast geschenkt: Das Supremum ist per Definition das
-      Minimum der oberen Schranken.`,
-    sol:`<div class="figbox">` + supSvg() + String.raw`<div class="figcap">Die Punkte \(1-\frac1n\) drängen sich bei \(1\), erreichen es aber nie. Alles ab \(1\) ist obere Schranke.</div></div>
-      <div class="part"><h5>(a) \(M_1=\{1-\frac1n:\ n\in\mathbb N^*\}\)</h5>
-      <p><b>Minimum/Infimum:</b> Für \(n\ge1\) ist \(\frac1n\le1\), also \(1-\frac1n\ge0\): \(0\) ist untere Schranke. Und \(0=1-\frac11\in M_1\).
-      Eine untere Schranke, die in der Menge liegt, ist das Minimum: \(\min M_1=\inf M_1=0\).</p>
-      <p><b>Supremum:</b> \(\frac1n>0\Rightarrow 1-\frac1n < 1\): \(1\) ist obere Schranke. Sei \(s < 1\). Nach Archimedes gibt es \(n\in\mathbb N^*\) mit
-      \(n>\frac1{1-s}\) (beachte \(1-s>0\)), also \(\frac1n < 1-s\), d. h. \(1-\frac1n>s\). Kein \(s < 1\) ist obere Schranke \(\Rightarrow\sup M_1=1\).</p>
-      <p><b>Kein Maximum:</b> \(1-\frac1n=1\) hieße \(\frac1n=0\) — unmöglich. Also \(1\notin M_1\).</p></div>
-      <div class="part"><h5>(b) \(M_2\) = Menge der oberen Schranken</h5>
-      <p>Jedes \(M\ge1\) ist obere Schranke (\(1-\frac1n < 1\le M\)), jedes \(M < 1\) nicht (eben gezeigt). Also \(M_2=[1,\infty)\) und
-      \(\min M_2=\inf M_2=1\ (=\sup M_1\) — genau die Definition des Supremums).</p>
-      <p>\(\sup M_2\) und \(\max M_2\) existieren nicht: \(M_2\) ist nach oben unbeschränkt (zu jedem \(c\in\mathbb R\) liegt \(\max\{c,1\}+1\in M_2\) über \(c\));
-      erweitert schreibt man \(\sup M_2=+\infty\). \(\square\)</p></div>`,
-    falle:String.raw`\(\sup M_1=1\) <b>nicht</b> mit „\(\lim(1-\frac1n)=1\)“ begründen — Grenzwerte gibt es an dieser Stelle noch nicht. Das Werkzeug ist Archimedes.
-      Und: Ein Supremum muss nicht in der Menge liegen — dann gibt es eben kein Maximum.` }
+    geg:String.raw`Untersuchen Sie, ob folgende Mengen ein Supremum, Infimum, Maximum oder Minimum besitzen und bestimmen Sie es gegebenenfalls.
+      Begründen Sie Ihre Ergebnisse.`,
+    kern:String.raw`Erst raten, dann beweisen: \(M_1=\{0,\frac12,\frac23,\frac34,\dots\}\) wächst gegen \(1\), erreicht die \(1\) aber nie.
+      Grenzwerte gibt es an dieser Stelle noch nicht — das Werkzeug heißt Archimedes.`,
+    fig:"sup",
+    teile:[
+    { k:"(a)", t:String.raw`\(M_1=\{1-\frac1n\}\)`, p:5,
+      auf:String.raw`\(M_1=\Big\{1-\dfrac1n;\ n\in\mathbb N^*\Big\}\)`,
+      idee:String.raw`Unten: \(0\) liegt selbst in der Menge, ist also Minimum. Oben: \(1\) ist Schranke; „kleinste“ zeigt man,
+        indem man jedes \(s < 1\) durch ein Element übertrifft.`,
+      schritte:[
+        { h:"Minimum = Infimum = 0", w:["supinf"],
+          b:String.raw`\(\frac1n\le1\Rightarrow1-\frac1n\ge0\): \(0\) ist untere Schranke. Und \(0=1-\frac11\in M_1\).
+            Eine untere Schranke, die in der Menge liegt, ist das Minimum: \(\min M_1=\inf M_1=0\).` },
+        { h:String.raw`\(1\) ist obere Schranke`,
+          b:String.raw`\(\frac1n>0\Rightarrow1-\frac1n < 1\) für alle \(n\in\mathbb N^*\).` },
+        { h:"… und zwar die kleinste", w:["archimedes"],
+          b:String.raw`Sei \(s < 1\). Nach Archimedes gibt es \(n\in\mathbb N^*\) mit \(n>\frac1{1-s}\) (beachte \(1-s>0\)).
+            Dann ist \(\frac1n < 1-s\), also \(1-\frac1n>s\): \(s\) ist keine obere Schranke. Somit \(\sup M_1=1\).` },
+        { h:"Kein Maximum",
+          b:String.raw`\(1-\frac1n=1\) hieße \(\frac1n=0\) — unmöglich. Also \(1\notin M_1\), und \(M_1\) hat kein Maximum.` }
+      ],
+      merk:String.raw`\(\min=\inf=0\) (bei \(n=1\)) · \(\sup=1\): Schranke + Archimedes mit \(n>\frac1{1-s}\) · kein \(\max\), weil \(1\notin M_1\).` },
+    { k:"(b)", t:String.raw`\(M_2\) = obere Schranken von \(M_1\)`, p:5,
+      auf:String.raw`\(M_2=\{M\in\mathbb R;\ M\text{ ist obere Schranke für }M_1\}\)`,
+      idee:String.raw`\(M_2\) ist einfach \([1,\infty)\) — denn das Supremum ist per Definition die <b>kleinste</b> obere Schranke.`,
+      schritte:[
+        { h:String.raw`\(M_2\) bestimmen`, w:["supinf"],
+          b:String.raw`Jedes \(M\ge1\) ist obere Schranke (\(1-\frac1n < 1\le M\)); jedes \(M < 1\) nicht (Teil (a)). Also \(M_2=[1,\infty)\).` },
+        { h:"Minimum = Infimum = 1",
+          b:String.raw`\(1\in M_2\) und \(1\le M\) für alle \(M\in M_2\): \(\min M_2=\inf M_2=1=\sup M_1\).` },
+        { h:"Kein Supremum, kein Maximum",
+          b:String.raw`\(M_2\) ist nach oben unbeschränkt: Zu jedem \(c\in\mathbb R\) liegt \(\max\{c,1\}+1\in M_2\) über \(c\).
+            (Erweitert schreibt man \(\sup M_2=+\infty\).) \(\square\)` }
+      ],
+      merk:String.raw`\(M_2=[1,\infty)\): \(\min=\inf=1=\sup M_1\); nach oben offen, also kein \(\sup\), kein \(\max\).` }
+    ],
+    ergebnis:String.raw`<table class="vt">
+        <tr><th></th><th>inf</th><th>min</th><th>sup</th><th>max</th></tr>
+        <tr><th>\(M_1\)</th><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td><td>—</td></tr>
+        <tr><th>\(M_2=[1,\infty)\)</th><td>\(1\)</td><td>\(1\)</td><td>—</td><td>—</td></tr>
+      </table>`,
+    fallen:[
+      String.raw`\(\sup M_1=1\) <b>nicht</b> mit „\(\lim(1-\frac1n)=1\)“ begründen — Grenzwerte gibt es an dieser Stelle noch nicht.`,
+      String.raw`Ein Supremum muss nicht in der Menge liegen — dann gibt es eben kein Maximum.`
+    ] }
   ]}
 ];
 
@@ -1029,9 +1416,16 @@ const TESTATE = [
 /* =========================================================================
    ABGELEITETE STRUKTUREN
    ========================================================================= */
-const ALL_TASKS = T1_BLAETTER.flatMap(b => b.aufgaben);
+const ALL_TASKS = TESTATE.flatMap(t => (t.blaetter || []).flatMap(b => b.aufgaben.map(a => { a.testat = t.n; return a; })));
 const TASK_BY_ID = Object.fromEntries(ALL_TASKS.map(a => [a.id, a]));
-ALL_TASKS.forEach(a => { a.short = `HÜ${a.hu} A${a.nr}`; });
+ALL_TASKS.forEach(a => {
+  a.short = `HÜ${a.hu} A${a.nr}`;
+  /* Werkzeuge, die nur an einem Schritt stehen, auch auf Aufgaben-Ebene führen (Werkzeugkasten, Mindmap, Suche) */
+  a.teile.forEach(p => p.schritte.forEach(s => (s.w || []).forEach(k => { if(!a.tools.includes(k)) a.tools.push(k); })));
+  a.tools = a.tools.filter(k => TOOLS[k] || (console.warn("Unbekanntes Werkzeug in", a.id, k), false));
+  if(!THEMEN.some(th => th.key === a.thema)) console.warn("Unbekanntes Thema in", a.id, a.thema);
+});
+const toolTestat = k => { const u = TOOL_USES[k]; return (u && u.length) ? TASK_BY_ID[u[0]].testat : 1; };
 const TOOL_USES = {};
 ALL_TASKS.forEach(a => a.tools.forEach(k => { (TOOL_USES[k] = TOOL_USES[k] || []).push(a.id); }));
 
@@ -1064,7 +1458,7 @@ function crumbs(items){
 }
 function taskLink(id){
   const a = TASK_BY_ID[id];
-  return `<a class="tl" href="#/testat/1/a-${a.id}"><span class="tlb">HÜ ${a.hu} · A${a.nr}</span><span>${a.t}</span></a>`;
+  return `<a class="tl" href="#/testat/${a.testat}/a-${a.id}"><span class="tlb">HÜ ${a.hu} · A${a.nr}</span><span>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</span></a>`;
 }
 
 /* ---------- Hausübungen: 4 feste Slots + explizit markierte Nachträge ----------
@@ -1189,7 +1583,7 @@ function typTree(){
       return { label:ty.label, sub:`${items.length} Werkzeuge`, color:ty.col,
         children: items.map(([k,t]) => {
           const u = TOOL_USES[k] || [];
-          return { label:t.n, color:ty.col, href:`#/testat/1/w-${k}`,
+          return { label:t.n, color:ty.col, href:`#/testat/${toolTestat(k)}/w-${k}`,
             sub: u.length<=2 ? u.map(id => TASK_BY_ID[id].short).join(" · ") : `${u.length} Aufgaben` };
         }) };
     })
@@ -1320,46 +1714,223 @@ function renderBereich(key){
 }
 
 /* ---------- Testat-Seite ---------- */
-function renderWK(){
+function testatTasks(t){ return (t.blaetter || []).flatMap(b => b.aufgaben); }
+
+/* Werkzeugkasten: nur die Werkzeuge, die in diesem Testat vorkommen */
+function renderWK(t){
+  const ids = new Set(testatTasks(t).map(a => a.id));
+  const used = k => (TOOL_USES[k] || []).filter(id => ids.has(id));
+  let total = 0;
   const groups = TYPEN.map(ty => {
-    const items = Object.entries(TOOLS).filter(([,t]) => t.typ===ty.key);
+    const items = Object.entries(TOOLS).filter(([k,x]) => x.typ===ty.key && used(k).length);
+    total += items.length;
+    if(!items.length) return "";
     return `<div class="wkh" style="--c:${ty.col}">${ty.icon} ${ty.label} <span>${items.length}</span></div><div class="wkgrid">` +
-      items.map(([k,t]) => `<div class="wkcard" id="w-${k}" style="--c:${ty.col}"><div class="wn">${t.n}</div><div class="wd">${t.d}</div>
-        <div class="wu">${(TOOL_USES[k]||[]).map(id => `<a href="#/testat/1/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div></div>`).join("") + `</div>`;
+      items.map(([k,x]) => `<div class="wkcard" id="w-${k}" style="--c:${ty.col}"><div class="wn">${x.n}</div><div class="wd">${x.d}</div>
+        <div class="wu">${used(k).map(id => `<a href="#/testat/${t.n}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div></div>`).join("") + `</div>`;
   }).join("");
-  return `<details class="wk" id="wk"><summary>🧰 Werkzeugkasten Testat 1 — alle ${Object.keys(TOOLS).length} Werkzeuge auf einen Blick
+  return `<details class="wk" id="wk"><summary>🧰 Werkzeugkasten ${t.title} — alle ${total} Werkzeuge auf einen Blick
     <small>nach Typ sortiert · mit Sprung zu den Aufgaben</small></summary><div class="wkbody">${groups}</div></details>`;
 }
+
+/* ---------- Themen-Kuchendiagramm (Anteile nach Punkten) ---------- */
+function pct(x){
+  const v = x * 100;
+  return (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1).replace(".", ",")) + " %";
+}
+function themenStats(t){
+  const tasks = testatTasks(t), total = tasks.reduce((s,a) => s + a.p, 0);
+  const rows = THEMEN.map((th,i) => {
+    const ts = tasks.filter(a => a.thema===th.key), p = ts.reduce((s,a) => s + a.p, 0);
+    return Object.assign({}, th, { i, tasks:ts, p, share: total ? p/total : 0 });
+  }).filter(r => r.p > 0).sort((a,b) => (b.p - a.p) || (a.i - b.i));     /* größtes Stück zuerst, sonst Blatt-Reihenfolge */
+  return { rows, total, n:tasks.length };
+}
+function donutSvg(st){
+  const cx = 110, cy = 110, R = 104, r = 62;
+  const P = (rad, a) => (cx + rad*Math.sin(a)).toFixed(2) + "," + (cy - rad*Math.cos(a)).toFixed(2);   /* 0 = 12 Uhr, im Uhrzeigersinn */
+  let a0 = 0, slices = "", labels = "";
+  for(const row of st.rows){
+    const a1 = a0 + row.share * 2 * Math.PI, large = (a1 - a0) > Math.PI ? 1 : 0;
+    const d = row.share > 0.9995
+      ? `M${cx},${cy-R} A${R},${R} 0 1 1 ${cx-0.01},${cy-R} L${cx-0.01},${cy-r} A${r},${r} 0 1 0 ${cx},${cy-r} Z`
+      : `M${P(R,a0)} A${R},${R} 0 ${large} 1 ${P(R,a1)} L${P(r,a1)} A${r},${r} 0 ${large} 0 ${P(r,a0)} Z`;
+    slices += `<path class="dslice" data-thema="${row.key}" d="${d}" style="fill:var(--s${row.slot})" tabindex="0" role="button"
+      aria-label="${esc(row.label)}: ${row.p} Punkte, ${pct(row.share)}"/>`;
+    if(row.share >= 0.12){                       /* Beschriftung nur, wo sie bequem ins Stück passt — der Rest steht in der Tabelle */
+      const [lx, ly] = P((R + r) / 2, (a0 + a1) / 2).split(",");
+      labels += `<text class="dlab${row.slot===4 ? " dark" : ""}" x="${lx}" y="${ly}" dy=".35em" text-anchor="middle">${pct(row.share)}</text>`;
+    }
+    a0 = a1;
+  }
+  return `<svg class="dsvg" viewBox="0 0 220 220" role="img" aria-label="Kuchendiagramm: Anteil der Themen nach Punkten">${slices}${labels}
+    <text class="dnum" x="${cx}" y="${cy+5}" text-anchor="middle">${st.total}</text>
+    <text class="dsub" x="${cx}" y="${cy+23}" text-anchor="middle">Punkte · ${st.n} Aufgaben</text></svg>`;
+}
+function vizHtml(t, st){
+  const rows = st.rows.map(r => `<tr class="vrow" data-thema="${r.key}" tabindex="0" role="button" aria-pressed="false">
+      <td><span class="vname"><i class="sw" style="background:var(--s${r.slot})"></i>${r.label}</span></td>
+      <td class="num"><b>${pct(r.share)}</b></td><td class="num">${r.p}</td>
+      <td><span class="vtasks">${r.tasks.map(a => `<a href="#/testat/${t.n}/a-${a.id}" title="${esc(a.t + (a.u ? " — " + a.u : ""))}">${a.short}</a>`).join("")}</span></td></tr>`).join("");
+  return `<section class="viz" id="tviz">
+    <h2>Was kommt dran? Themen nach Punkten</h2>
+    <p class="vsub">Im Testat wird genau das abgefragt, was in den ${t.sub} dran war (${st.total} Punkte, ${st.n} Aufgaben).
+      Ein Thema anklicken, um nur dessen Aufgaben zu sehen.</p>
+    <div class="vizb"><div class="donut">${donutSvg(st)}</div>
+      <table class="vleg"><thead><tr><th>Thema</th><th class="num">Anteil</th><th class="num">Punkte</th><th>Aufgaben</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+    <div class="vtip" id="vtip" hidden></div></section>`;
+}
+let TFILTER = null;
+function setThemaFilter(key){
+  TFILTER = (key && TFILTER !== key) ? key : null;            /* gleiches Thema nochmal = Filter aus */
+  const tasks = [...document.querySelectorAll(".task")];
+  tasks.forEach(el => { el.hidden = !!TFILTER && el.dataset.thema !== TFILTER; });
+  document.querySelectorAll(".blatt").forEach(sec => { sec.hidden = !sec.querySelector(".task:not([hidden])"); });
+  document.querySelectorAll("#tviz [data-thema]").forEach(el => {
+    el.classList.toggle("dim", !!TFILTER && el.dataset.thema !== TFILTER);
+    el.classList.toggle("sel", el.dataset.thema === TFILTER);
+    if(el.hasAttribute("aria-pressed")) el.setAttribute("aria-pressed", String(el.dataset.thema === TFILTER));
+  });
+  const bar = document.getElementById("tfbar");
+  if(!bar) return;
+  if(TFILTER){
+    const th = THEMEN.find(x => x.key === TFILTER), nvis = tasks.filter(el => !el.hidden).length;
+    bar.innerHTML = `<span><i class="sw" style="background:var(--s${th.slot})"></i>Gefiltert:&nbsp;<b>${th.label}</b>&nbsp;— ${nvis} Aufgabe${nvis===1 ? "" : "n"}</span>
+      <button type="button" class="btn sm" id="tfclear">✕ alle Themen zeigen</button>`;
+    bar.hidden = false;
+    document.getElementById("tfclear").addEventListener("click", () => setThemaFilter(null));
+  } else { bar.hidden = true; bar.innerHTML = ""; }
+}
+function wireViz(st){
+  const viz = document.getElementById("tviz"), tip = document.getElementById("vtip");
+  if(!viz) return;
+  const byKey = Object.fromEntries(st.rows.map(r => [r.key, r]));
+  const hot = (key, on) => viz.querySelectorAll(`[data-thema="${key}"]`).forEach(el => el.classList.toggle("hot", on));
+  viz.addEventListener("pointerover", e => { const el = e.target.closest("[data-thema]"); if(el) hot(el.dataset.thema, true); });
+  viz.addEventListener("pointerout",  e => { const el = e.target.closest("[data-thema]"); if(el) hot(el.dataset.thema, false); });
+  viz.addEventListener("click", e => {
+    if(e.target.closest("a")) return;                          /* Aufgaben-Chips springen, filtern nicht */
+    const el = e.target.closest("[data-thema]"); if(el) setThemaFilter(el.dataset.thema);
+  });
+  viz.addEventListener("keydown", e => {
+    if(e.key !== "Enter" && e.key !== " ") return;
+    const el = e.target.closest("[data-thema]");
+    if(el && !e.target.closest("a")){ e.preventDefault(); setThemaFilter(el.dataset.thema); }
+  });
+  const showTip = (key, x, y) => {                             /* Wert zuerst, Name danach; nur textContent */
+    const r = byKey[key]; if(!r) return;
+    tip.textContent = "";
+    const b = document.createElement("b"); b.textContent = `${r.p} Punkte · ${pct(r.share)}`;
+    const s = document.createElement("span"); s.textContent = `${r.label} — ${r.tasks.length} Aufgabe${r.tasks.length===1 ? "" : "n"}`;
+    tip.append(b, s); tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - w - 8)) + "px";
+    tip.style.top  = Math.max(8, Math.min(y + 14, window.innerHeight - h - 8)) + "px";
+  };
+  viz.querySelectorAll(".dslice").forEach(sl => {
+    sl.addEventListener("pointermove", e => showTip(sl.dataset.thema, e.clientX, e.clientY));
+    sl.addEventListener("pointerleave", () => { tip.hidden = true; });
+    sl.addEventListener("focus", () => { const r = sl.getBoundingClientRect(); showTip(sl.dataset.thema, r.left + r.width/2, r.top + r.height/2); });
+    sl.addEventListener("blur", () => { tip.hidden = true; });
+  });
+}
+
+/* ---------- Merkzettel: jede Aufgabe in ein, zwei Zeilen ---------- */
+function renderMerkzettel(t){
+  const blocks = t.blaetter.map(b => `<div class="mzb"><div class="mzh">Hausübung ${b.n}</div>` + b.aufgaben.map(a =>
+    `<div class="mzt"><a class="mztn" href="#/testat/${t.n}/a-${a.id}">A${a.nr}</a><div class="mzc">
+      <div class="mztt">${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</div>` +
+      a.teile.map(p => `<div class="mzl">${p.k ? `<span class="mzk">${p.k}</span>` : ""}<span class="mzx">${p.merk}</span></div>`).join("") +
+    `</div></div>`).join("") + `</div>`).join("");
+  return `<details class="wk mz" id="mz"><summary>📝 Merkzettel — jede Aufgabe in ein, zwei Zeilen
+    <small>die Beweis-Skelette zum Wiederholen kurz vor dem Testat</small></summary><div class="wkbody mzbody">${blocks}</div></details>`;
+}
+
+/* ---------- Aufgaben-Karte: Aufgabe → Kernidee → Teile mit nummerierten Schritten → Merksatz → Fallen ---------- */
+const FIGS = {
+  venn:   () => vennGrid(),
+  cantor: () => `<div class="figbox">${cantorSvg()}<div class="figcap">` +
+    String.raw`Cantor: Diagonale für Diagonale — die Nummer am Punkt ist der Listenplatz. So bekommt jedes Paar \((n,m)\) genau eine Nummer.` + `</div></div>`,
+  sup:    () => `<div class="figbox">${supSvg()}<div class="figcap">` +
+    String.raw`Die Punkte \(1-\frac1n\) drängen sich bei \(1\), erreichen es aber nie. Alles ab \(1\) ist obere Schranke.` + `</div></div>`
+};
+const RV = inner => `<div class="rvw"><div class="rvi">${inner}</div></div>`;      /* im Abfrage-Modus verdeckbar */
+function wchip(k, small){
+  const x = TOOLS[k];
+  if(!x){ console.warn("Unbekanntes Werkzeug:", k); return ""; }
+  return `<button type="button" class="wchip${small ? " sm" : ""}" data-w="${k}" style="--c:${TYPCOL[x.typ]}">${x.n}</button>`;
+}
+function teilId(a, p){ return `a-${a.id}-` + (p.k ? p.k.replace(/[^a-z]/gi, "").toLowerCase() : "l"); }   /* "-l" = Lösung (nur ein Teil) */
+function tagClass(tag){ return "tg-" + String(tag).toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+function renderTeil(a, p){
+  const steps = p.schritte.map((s,i) => `<li class="st rv">
+      <div class="sh"><div class="shl"><span class="sno">${i+1}</span><span class="sht">${s.tag ? `<span class="b ${tagClass(s.tag)}">${s.tag}</span>` : ""}${s.h}</span></div>
+        ${(s.w && s.w.length) ? `<div class="swz">${s.w.map(k => wchip(k, true)).join("")}</div>` : ""}</div>
+      <div class="sb rvw"><div class="rvi">${s.b}</div></div></li>`).join("");
+  return `<details class="teil" id="${teilId(a,p)}" open>
+    <summary><span class="tk">${p.k || "Lösung"}</span><h4>${p.t}</h4><span class="tp">${p.p} P</span></summary>
+    <div class="teilb">
+      ${p.idee ? `<div class="idee rv"><div class="il">💡 Idee</div>${RV(p.idee)}</div>` : ""}
+      ${(p.fig && FIGS[p.fig]) ? `<div class="rv">${RV(FIGS[p.fig]())}</div>` : ""}
+      <ol class="steps">${steps}</ol>
+      ${p.fazit ? `<div class="fazit rv">${RV(p.fazit)}</div>` : ""}
+      ${p.merk ? `<div class="merk rv"><div class="il">🧠 Merke</div>${RV(p.merk)}</div>` : ""}
+      ${p.extra ? `<div class="aside rv">${RV(p.extra)}</div>` : ""}
+    </div></details>`;
+}
 function renderTask(a){
-  const tl = a.tools.map(k => { const t = TOOLS[k];
-    return `<li style="--c:${TYPCOL[t.typ]}"><span class="tn">${t.n}</span> — ${t.d}</li>`; }).join("");
-  return `<article class="task" id="a-${a.id}">
-    <header class="task-h"><span class="tnum">HÜ ${a.hu} · A${a.nr}</span><h3>${a.t}</h3><span class="pts">${a.pts}</span></header>
-    <div class="stmt"><div class="lbl">📋 Aufgabe</div>${a.stmt}</div>
-    <div class="tools"><div class="lbl">🧰 Werkzeuge</div><ul>${tl}</ul></div>
-    <div class="plan"><div class="lbl">🧭 Plan in Worten</div>${a.plan}</div>
-    <details class="sol" open><summary>✍️ Saubere Lösung</summary><div class="solbody">${a.sol}</div></details>
-    ${a.falle ? `<div class="falle"><b>⚠️ Typische Fallen:</b> ${a.falle}</div>` : ""}
+  const th = THEMEN.find(x => x.key === a.thema) || { slot:1, label:a.thema };
+  const hint = x => x ? `<div class="hint"><b>Hinweis:</b> ${x}</div>` : "";
+  let q = a.geg ? `<p class="geg">${a.geg}</p>` : "";
+  q += a.teile.length > 1
+    ? `<ol class="qparts">${a.teile.map(p => `<li><a class="qk" href="#/testat/${a.testat}/${teilId(a,p)}" title="zur Lösung von ${esc(p.k)}">${p.k}</a>
+        <div class="qt">${p.auf}${hint(p.hinweis)}</div><span class="qp">${p.p} P</span></li>`).join("")}</ol>`
+    : `<div class="qt">${a.teile[0].auf}</div>${hint(a.teile[0].hinweis)}`;
+  q += hint(a.hinweis);
+  return `<article class="task" id="a-${a.id}" data-thema="${a.thema}">
+    <header class="task-h"><span class="tnum">HÜ ${a.hu} · A${a.nr}</span><h3>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</h3>
+      <button type="button" class="tthema" data-thema="${a.thema}" title="Nur Aufgaben zu diesem Thema zeigen"><i class="sw" style="background:var(--s${th.slot})"></i>${th.short || th.label}</button>
+      <span class="pts">${a.p} P</span></header>
+    <section class="tq"><div class="lbl">📋 Aufgabe</div>${q}</section>
+    ${a.kern ? `<div class="kern"><div class="lbl">🎯 Kernidee</div>${a.kern}</div>` : ""}
+    ${a.box ? `<div class="mbox">${a.box}</div>` : ""}
+    <div class="twz"><span class="lbl">🧰 Werkzeuge</span>${a.tools.map(k => wchip(k)).join("")}</div>
+    ${(a.fig && FIGS[a.fig]) ? `<div class="rv">${RV(FIGS[a.fig]())}</div>` : ""}
+    ${a.teile.map(p => renderTeil(a, p)).join("")}
+    ${a.ergebnis ? `<div class="erg rv"><div class="lbl">📌 Ergebnis auf einen Blick</div>${RV(a.ergebnis)}</div>` : ""}
+    ${(a.fallen && a.fallen.length) ? `<div class="falle"><div class="lbl">⚠️ Typische Fallen</div><ul>${a.fallen.map(f => `<li>${f}</li>`).join("")}</ul></div>` : ""}
   </article>`;
 }
-function renderTestat(n, anchor){
+
+function renderTestat(n){
   const t = TESTATE.find(x => String(x.n)===String(n));
   if(!t){ renderBereich("testate"); return; }
+  app.classList.remove("recall");
+  TFILTER = null;
   let h = crumbs([["#/","Übersicht"],["#/bereich/testate","Testate"],[null,t.title]]);
   if(!t.blaetter){
     h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title}</h1></div>
       <p class="lead">Noch kein Material. Sobald die Blätter zu ${t.title} im Ordner <code>Testate/</code> liegen, kommt hier dieselbe Ausarbeitung wie bei Testat 1 hin.</p>
-      <div class="note">🚧 folgt — Aufbau wie <a href="#/testat/1">Testat 1</a>: Aufgabe → Werkzeuge → Plan in Worten → Lösung → Fallen.</div>`;
+      <div class="note">🚧 folgt — Aufbau wie <a href="#/testat/1">Testat 1</a>: Themen-Kuchen → pro Aufgabe Kernidee, nummerierte Schritte, Merksatz und Fallen.</div>`;
     app.innerHTML = h; typeset(app); return;
   }
+  const st = themenStats(t);
   h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title} <span class="h1sub">— ${t.sub}</span></h1></div>
-    <p class="lead">Alle ${ALL_TASKS.length} Aufgaben sauber gelöst. Jede Karte: <b>📋 Aufgabe</b> → <b>🧰 Werkzeuge</b> (was man kennen muss, in einem Satz)
-    → <b>🧭 Plan in Worten</b> (warum genau dieser Weg) → <b>✍️ Lösung</b> → <b>⚠️ Fallen</b>.</p>
-    <div class="tbar">
-      <button class="btn" id="selfTest">🙈 Lösungen zuklappen (Selbsttest)</button>
+    <p class="lead">Jede Aufgabe ist zum Einprägen aufbereitet: <b>📋 Aufgabe</b> im Wortlaut des Blattes → <b>💡 Idee</b> in einem Satz →
+    <b>nummerierte Schritte</b> (links das Stichwort, rechts die Rechnung) → <b>🧠 Merksatz</b> → <b>⚠️ Fallen</b>.</p>` +
+    vizHtml(t, st) +
+    `<div class="tbar">
+      <button class="btn" id="btnRecall" aria-pressed="false" title="Nur Aufgabe und Schritt-Stichwörter zeigen — Inhalte einzeln aufdecken">🧠 Abfrage-Modus</button>
+      <button class="btn" id="btnFold">▾ Lösungen einklappen</button>
+      <button class="btn" id="openMz">📝 Merkzettel</button>
       <button class="btn" id="openWk">🧰 Werkzeugkasten</button>
-      <div class="jump">${t.blaetter.map(b => `<span class="jg"><b>HÜ ${b.n}</b>${b.aufgaben.map(a => `<a href="#/testat/1/a-${a.id}" title="${esc(a.t)}">A${a.nr}</a>`).join("")}</span>`).join("")}</div>
-    </div>` + renderWK();
+      <div class="jump">${t.blaetter.map(b => `<span class="jg"><b>HÜ ${b.n}</b>${b.aufgaben.map(a =>
+        `<a href="#/testat/${t.n}/a-${a.id}" title="${esc(a.t + (a.u ? " — " + a.u : ""))}">A${a.nr}</a>`).join("")}</span>`).join("")}</div>
+    </div>
+    <div class="recallhint" id="recallhint" hidden>🧠 <b>Abfrage-Modus:</b> Du siehst nur die Aufgabe und die Stichwörter der Schritte.
+      Überlege dir erst selbst, was hingehört — dann das graue Feld antippen, um es aufzudecken.</div>
+    <div class="tfbar" id="tfbar" hidden></div>` + renderMerkzettel(t) + renderWK(t);
   for(const b of t.blaetter){
     const u = UE.find(x => x.n===b.n);          /* Dateien kommen aus UE (eine einzige Quelle) */
     h += `<section class="blatt" id="b-${b.key}"><div class="blatthead"><h2><a href="#/bereich/uebung/hu-${b.n}" title="zur Hausübung ${b.n}">Hausübung ${b.n}</a></h2>
@@ -1368,26 +1939,87 @@ function renderTestat(n, anchor){
   }
   app.innerHTML = h;
   typeset(app);
-  const st = document.getElementById("selfTest");
-  st.addEventListener("click", () => {
-    const sols = [...document.querySelectorAll("details.sol")];
-    const anyOpen = sols.some(d => d.open);
-    sols.forEach(d => d.open = !anyOpen);
-    st.textContent = anyOpen ? "👀 Lösungen aufklappen" : "🙈 Lösungen zuklappen (Selbsttest)";
+  wireViz(st);
+
+  const rb = document.getElementById("btnRecall"), rh = document.getElementById("recallhint");
+  rb.addEventListener("click", () => {
+    const on = app.classList.toggle("recall");
+    rb.setAttribute("aria-pressed", String(on));
+    rb.textContent = on ? "👀 Abfrage-Modus beenden" : "🧠 Abfrage-Modus";
+    rh.hidden = !on;
+    if(on) document.querySelectorAll("details.teil").forEach(d => { d.open = true; });
+    document.querySelectorAll(".rv.shown").forEach(x => x.classList.remove("shown"));
   });
-  document.getElementById("openWk").addEventListener("click", () => {
-    const wk = document.getElementById("wk"); wk.open = true; wk.scrollIntoView({block:"start"});
+  const fb = document.getElementById("btnFold");
+  fb.addEventListener("click", () => {
+    const ds = [...document.querySelectorAll("details.teil")], anyOpen = ds.some(d => d.open);
+    ds.forEach(d => { d.open = !anyOpen; });
+    fb.textContent = anyOpen ? "▸ Lösungen ausklappen" : "▾ Lösungen einklappen";
   });
+  for(const [btn, id] of [["openMz","mz"],["openWk","wk"]]){
+    document.getElementById(btn).addEventListener("click", () => {
+      const d = document.getElementById(id); d.open = true; d.scrollIntoView({block:"start"});
+    });
+  }
+  document.querySelectorAll(".tthema").forEach(b => b.addEventListener("click", () => {
+    setThemaFilter(b.dataset.thema);
+    if(TFILTER) document.getElementById("tfbar").scrollIntoView({block:"start"});
+  }));
 }
 function scrollToAnchor(anchor){
   const el = document.getElementById(anchor);
   if(!el) return;
   if(anchor.startsWith("w-")){ const wk = document.getElementById("wk"); if(wk) wk.open = true; }
+  const task = el.closest(".task");
+  if(task && task.hidden) setThemaFilter(null);                /* Ziel ist weggefiltert → Filter aufheben */
+  if(el.tagName === "DETAILS") el.open = true;
   el.scrollIntoView({block: anchor.startsWith("w-") ? "center" : "start"});   /* sofort springen: zuverlässiger als smooth */
-  if(anchor.startsWith("w-") || anchor.startsWith("a-") || anchor.startsWith("hu-")){
-    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
-  }
+  const fl = (anchor.startsWith("w-") || anchor.startsWith("hu-")) ? el : (anchor.startsWith("a-") ? task : null);
+  if(fl){ fl.classList.remove("flash"); void fl.offsetWidth; fl.classList.add("flash"); }
 }
+
+/* Abfrage-Modus: verdeckte Felder per Klick auf-/zudecken (ein Listener für die ganze Seite) */
+app.addEventListener("click", e => {
+  if(!app.classList.contains("recall")) return;
+  if(e.target.closest("a, button, summary")) return;
+  const rv = e.target.closest(".rv");
+  if(!rv || String(window.getSelection()).length) return;
+  rv.classList.toggle("shown");
+});
+
+/* Werkzeug-Chips: Klick öffnet die Ein-Satz-Erklärung als kleines Popover */
+const wpop = document.createElement("div");
+wpop.className = "wpop"; wpop.hidden = true;
+document.body.appendChild(wpop);
+let POP_BTN = null;
+function hideToolPop(){ wpop.hidden = true; POP_BTN = null; }
+function showToolPop(btn){
+  const k = btn.dataset.w, x = TOOLS[k];
+  if(!x) return;
+  const ty = TYPEN.find(y => y.key === x.typ);
+  wpop.style.setProperty("--c", ty.col);
+  wpop.innerHTML = `<div class="wpt">${ty.icon} ${ty.label}</div><div class="wpn">${x.n}</div><div class="wpd">${x.d}</div>
+    <div class="wpu"><span>benutzt in</span>${(TOOL_USES[k] || []).map(id =>
+      `<a href="#/testat/${TASK_BY_ID[id].testat}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div>`;
+  typeset(wpop);
+  wpop.hidden = false;
+  const r = btn.getBoundingClientRect(), pw = Math.min(380, window.innerWidth - 16);
+  wpop.style.width = pw + "px";
+  const ph = wpop.offsetHeight;
+  let top = r.bottom + 6;
+  if(top + ph > window.innerHeight - 8 && r.top - ph - 6 > 8) top = r.top - ph - 6;      /* unten kein Platz → nach oben klappen */
+  wpop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pw - 8)) + "px";
+  wpop.style.top = top + "px";
+  POP_BTN = btn;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".wchip");
+  if(b){ e.preventDefault(); if(POP_BTN === b) hideToolPop(); else showToolPop(b); return; }
+  if(!e.target.closest(".wpop")) hideToolPop();
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape") hideToolPop(); });
+window.addEventListener("scroll", () => { if(!wpop.hidden) hideToolPop(); }, {passive:true});
+window.addEventListener("hashchange", hideToolPop);
 
 /* ---------- Hands-on-Seite (Gerüst) ---------- */
 function renderRef(key){
@@ -1446,9 +2078,12 @@ window.addEventListener("hashchange", route);
 const SEARCH_IX = [];
 BEREICHE.forEach(b => SEARCH_IX.push({ label:b.title, tag:"Bereich", href:`#/bereich/${b.key}` }));
 TESTATE.forEach(t => SEARCH_IX.push({ label:t.title, tag:"Testate · " + t.sub, href:`#/testat/${t.n}` }));
-ALL_TASKS.forEach(a => SEARCH_IX.push({ label:`HÜ ${a.hu} A${a.nr} · ${a.t}`, tag:"Testat 1 · Aufgabe", href:`#/testat/1/a-${a.id}`,
-  extra: a.tools.map(k => TOOLS[k].n).join(" ") }));
-Object.entries(TOOLS).forEach(([k,t]) => SEARCH_IX.push({ label:t.n, tag:"Werkzeug · Testat 1", href:`#/testat/1/w-${k}` }));
+ALL_TASKS.forEach(a => {
+  const th = THEMEN.find(x => x.key === a.thema);
+  SEARCH_IX.push({ label:`HÜ ${a.hu} A${a.nr} · ${a.t}${a.u ? " — " + a.u : ""}`, tag:`Testat ${a.testat} · Aufgabe${th ? " · " + th.label : ""}`,
+    href:`#/testat/${a.testat}/a-${a.id}`, extra: a.tools.map(k => TOOLS[k].n).join(" ") });
+});
+Object.entries(TOOLS).forEach(([k,t]) => SEARCH_IX.push({ label:t.n, tag:`Werkzeug · Testat ${toolTestat(k)}`, href:`#/testat/${toolTestat(k)}/w-${k}` }));
 HANDSON.forEach(t => SEARCH_IX.push({ label:t.title, tag:"Hands-on · " + t.tag, href:`#/ref/${t.key}` }));
 SK_FLAT.forEach(s => SEARCH_IX.push({ label:`${s.id} ${s.title}`, tag:`Skript · Kap. ${s.ch.id}`, href:`#/skript/${s.id}` }));
 UE.forEach(u => {
