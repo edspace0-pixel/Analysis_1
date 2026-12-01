@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ana1",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-m", "http.server", "8141"],
+      "port": 8141
+    }
+  ]
+}
