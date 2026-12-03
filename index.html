@@ -573,10 +573,40 @@ svg.mm{max-height:640px}
 .mzpt{font-style:italic}
 .mztt{font-size:14.5px} .mzl{font-size:14px}
 @media (max-width:640px){ .st{grid-template-columns:1fr} .taskb{padding:12px 12px 14px} .teilb{padding:12px 12px 14px} }
+.anl ul{margin:6px 0 0; padding-left:20px} .anl li{margin:7px 0}
+.titlebar .pill{font-size:12.5px}
+
+/* ---------- Stoff-Seiten, Hands-on-Übersichten, Vortragsübungs-Seiten ---------- */
+.stf{display:grid; grid-template-columns:repeat(auto-fit,minmax(400px,1fr)); gap:10px}
+.stf.one{grid-template-columns:1fr}
+.sti{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--c,var(--accent)); padding:10px 14px 11px; min-width:0}
+.sti.bsp{--c:var(--s3)}
+a.sti{display:block; text-decoration:none; color:inherit}
+a.sti:hover{border-color:var(--c,var(--accent))}
+.stn{font-weight:800; margin-bottom:4px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+.sty{font-size:10.5px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:#fff; background:var(--c,var(--accent)); padding:1px 7px}
+.stb{overflow-x:auto; overflow-y:hidden; padding-bottom:1px}
+.stb .katex-display{margin:.45em 0}
+.stw{margin-top:6px; padding-top:6px; border-top:1px dashed var(--line); color:var(--muted); font-size:.95em}
+.skern{margin:0 0 4px}
+.fsec{margin-top:10px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+.fsec .lbl{margin:0}
+.fsec a,.wps a{font-weight:700; text-decoration:none}
+.fsec a:hover,.wps a:hover{text-decoration:underline}
+.wps{margin-top:6px; font-size:12.5px}
+table.wt{border-collapse:collapse; margin:4px 0}
+.wt th,.wt td{border:1px solid var(--line); padding:3px 10px; text-align:center}
+.wt th{background:var(--bg); font-weight:600}
+.vfig{max-width:100%; height:auto; display:block; margin:4px 0}
+.vuf{max-width:520px; margin:0 0 12px}
+.vuf + .tafel{margin:0 0 12px}
 </style>
 <link rel="stylesheet" href="website_data/katex/katex.min.css">
 <script src="website_data/katex/katex.min.js"></script>
 <script src="website_data/katex/auto-render.min.js"></script>
+<script src="website_data/material.js"></script>
+<script src="website_data/stoff.js"></script>
+<script src="website_data/vu.js"></script>
 </head>
 <body>
 <header>
@@ -597,8 +627,8 @@ svg.mm{max-height:640px}
     <button class="btn" id="theme" title="Hell/Dunkel umschalten">🌙</button>
   </div>
 </header>
-<div class="disc">Hinweis: Diese Seite wurde von einer KI erstellt und dient nur der privaten Nutzung. Sie ist kein eigenes geistiges Eigentum —
-  Aufgaben und Stoff stammen aus der Vorlesung Analysis 1 (Uni Stuttgart). Kein Anspruch auf Richtigkeit oder Vollständigkeit.</div>
+<div class="disc">Hinweis: Diese Seite wurde von einer KI erstellt und dient nur der privaten Nutzung. Der Inhalt orientiert sich am Modul Analysis 1 an der Universität Stuttgart;
+  Übungsblätter und Vortragsübungen stammen von dort. Kein eigenes geistiges Eigentum, kein Anspruch auf Richtigkeit oder Vollständigkeit.</div>
 
 <main id="app"><noscript>Bitte JavaScript aktivieren — die Seite wird per Script aufgebaut.</noscript></main>
 
@@ -624,146 +654,84 @@ function fileLink(rel, label, cls){
    DATEN 1 — BEREICHE (vier Einstiegs-Kacheln ganz oben)
    ========================================================================= */
 const BEREICHE = [
-  { key:"vortrag", title:"Vortragsübung", icon:"🗣️", cls:"vt", badge:"Gerüst",
-    tag:"VÜ 1–5 · Blätter, Mitschriebe, Tafelbilder" },
-  { key:"uebung",  title:"Übung",         icon:"📝", cls:"ue", badge:"Gerüst",
-    tag:"Hausübungen 1–6 · Aufgabe · Abgabe · Testat-Aufschrieb · Feedback" },
+  { key:"vortrag", title:"Vortragsübung", icon:"🗣️", cls:"vt", badge:"ausgearbeitet",
+    tag:"VÜ 1–7 · Plan, Schlüsselschritte, Merksätze · Blätter & Lösungen" },
+  { key:"uebung",  title:"Übung",         icon:"📝", cls:"ue", badge:"7 Blätter",
+    tag:"Hausübungen 1–7 · Aufgabe · Abgabe · Testat-Aufschrieb · Feedback" },
   { key:"testate", title:"Testate",       icon:"✅", cls:"te", badge:"1 / 3 fertig",
-    tag:"Testat 1 komplett ausgearbeitet · Testat 2 & 3 folgen" },
+    tag:"20.11. · 18.12. · 29.01. — Testat 1 ausgearbeitet, Testat 2 angelegt" },
   { key:"klausur", title:"Klausur",       icon:"🎓", cls:"kl", badge:"folgt",
     tag:"Fahrplan, Altklausuren & Merkliste" }
 ];
 
-/* Vortragsübungen: Dateien relativ zu dieser index.html */
-const VT = [
-  { n:1, datum:"16.10.2026",
-    themen:["Formale Logik: Wahrheitstafeln, Quantoren negieren","Rechnen in Körpern: Rechenregeln aus Körper- und Ordnungsaxiomen"],
-    /* Achtung: Auf der Platte heisst die Datei mit zerlegtem Umlaut (u + kombinierendes Trema U+0308). Deshalb steht im Pfad das JS-Escape \u0308 - nicht durch ein normales ue-Zeichen ersetzen! */
-    files:[["Vortragsuebung/VTUE1/Vortragsu\u0308bung 1.pdf","📄 Blatt + Mitschrieb"]] },
-  { n:2, datum:"23.10.2026",
-    themen:["Induktion ab n₀ (Satz 2.20)","Summe der Quadrate","Rechnen mit Summen","Geometrische Summe (Lemma 2.29)"],
-    files:[["Vortragsuebung/VTUE2/Vortragsu\u0308bung 2.pdf","📄 Blatt + Mitschrieb"]] },
-  { n:3, datum:"30.10.2026",
-    themen:["Binomialkoeffizienten & Pascal-Dreieck","Binomischer Lehrsatz: Σ (n über k) = 2ⁿ","Verkettung injektiver/surjektiver/bijektiver Abbildungen"],
-    files:[["Vortragsuebung/VTUE3/Vortragsuebung03.pdf","📄 Blatt"],["Vortragsuebung/VTUE3/VTUE3_Mitschrieb.pdf","✍️ Mitschrieb"]],
-    tafel:["15.59.04","15.59.05","15.59.06","15.59.06 (1)","15.59.08","15.59.08 (1)","15.59.08 (2)","15.59.09","15.59.10","15.59.10 (1)"]
-      .map(t=>`Vortragsuebung/VTUE3/Tafelaufschrieb/WhatsApp Image 2026-10-30 at ${t}.jpeg`) },
-  { n:4, missing:true },
-  { n:5, datum:"13.11.2026",
-    themen:["Dichtheit: ℝ∖ℚ ist dicht in ℝ, ℚ ist nicht ordnungsvollständig","Komplexe Zahlen: p-q-Formel, Lösungen von z⁶ = 1","Fragestunde"],
-    files:[["Vortragsuebung/VTUE5/Analysis  1 - Vortragsübung 05 am (13.11.2026).pdf","📄 Blatt"]] }
-];
+/* Vortragsübungen und Hausübungen: Die DATEIEN kommen aus website_data/material.js (erzeugt von material_scan.py —
+   nach neuem Material einfach das Skript laufen lassen, dann erscheinen die Links von selbst). Hier stehen nur Themen und Termine. */
+const MAT = window.MATERIAL || { vt:[], ue:[] };
+const VT_INFO = {
+  1:["Formale Logik: Wahrheitstafeln, Quantoren negieren","Rechnen in Körpern: Rechenregeln aus Körper- und Ordnungsaxiomen"],
+  2:["Vollständige Induktion II (Start bei n₀)","Summe der Quadrate","Rechnen mit Summen","Geometrische Summe"],
+  3:["Binomialkoeffizienten & Pascal-Dreieck","Binomischer Lehrsatz","Verknüpfung injektiver, surjektiver, bijektiver Abbildungen"],
+  4:["Charakterisierung von Suprema","Suprema und Infima bei Addition von Mengen","Schrankenanalyse einer Menge","Potenzen und Intervallschachtelung"],
+  5:["Dichtheit","Komplexe Zahlen, p-q-Formel"],
+  6:["Konvergenz und Divergenz von Folgen"],
+  7:["Häufungspunkte und Teilfolgen","Charakterisierung des Supremums über Folgen","Häufungspunkte, lim inf und lim sup","Bestimmt divergente Folgen"]
+};
+const VT = MAT.vt.map(m => Object.assign({ themen: VT_INFO[m.n] || [] }, m));
+const UE_INFO = {
+  1:{ datum:"21.10.2026", themen:["Mengen & Venn-Diagramme, De Morgan","Körperaxiome: Eindeutigkeit, −a = (−1)·a","Induktion: ℕ abgeschlossen, gerade/ungerade"], notes:{ aufschrieb:"= Abgabe (identische Datei)" } },
+  2:{ datum:"04.11.2026", themen:["Σ i³ per Induktion","Kleinstes n₀ mit 2ⁿ ≥ 4n","AM-GM-Ungleichung (Bernoulli)","Injektivität von x/(1+x)"] },
+  3:{ datum:"11.11.2026", themen:["Bijektionen, Umkehrfunktion, Urbilder","Abzählbarkeit: A × B und ℚ","Rekursion: xₙ = 2ⁿ","Supremum & Infimum"] },
+  4:{ datum:"18.11.2026", themen:["Intervallschachtelung, Heron-Verfahren","Infimum & Supremum","Monotonie der Potenzen (Induktion)"] },
+  5:{ datum:"25.11.2026", themen:["Komplexe Zahlen: Mengen skizzieren","Komplexe Gleichung z⁴ + 6z² = −5","Assoziativität der Multiplikation in ℂ","Konvergenz von Folgen per Definition"] },
+  6:{ datum:"", themen:["Grenzwert und Konvergenz: ⁿ√a → 1, aⁿ/n! → 0","Nullfolgen","Monotone Konvergenz, Heron-Verfahren II","Häufungspunkte"] },
+  7:{ datum:"09.12.2026", themen:["Häufungspunkte","Bestimmt divergente Folgen","Limes inferior und Limes superior","Cauchy-Folgen"] }
+};
+const UE = MAT.ue.map(m => { const i = UE_INFO[m.n] || {};
+  return { n:m.n, datum:i.datum || "", themen:i.themen || [], notes:i.notes || {},
+    slots:{ aufgabe:m.aufgabe || null, abgabe:m.abgabe || null, aufschrieb:m.aufschrieb || null, feedback:m.feedback || null },
+    nachtrag:(m.nachtrag || []).map(x => ({ aufgabe:x.aufgabe, zu:"", text:"", file:x.file })) }; });
 
-/* Hausübungen — pro Blatt vier feste Slots (Renderer: slotGrid, Slot-Definition: UE_SLOTS):
-     slots.aufgabe    1  offizielles Aufgabenblatt            Uebung_Abgaben/HA_xx/Hausübungxx.pdf
-     slots.abgabe     2  eigene Abgabe                        Uebung_Abgaben/HA_xx/Hausuebung_xx_Abgabe.pdf
-     slots.aufschrieb 3  Aufschrieb fürs Testat (falls da)    Testate/Testat_xx/…
-     slots.feedback   4  Tutor-Feedback = korrigierte Abgabe
-   null = Datei gibt es (noch) nicht → grauer Platzhalter. notes.<slot> = kleiner Hinweis unter dem Slot.
-   nachtrag = Liste { aufgabe, zu, text, file } → wird ausdrücklich als „➕ NACHTRAG“ markiert.
-   datum = Abgabedatum laut Blatt. */
-const UE = [
-  { n:1, datum:"21.10.2026", testat:1,
-    themen:["Mengen & Venn-Diagramme, De Morgan","Körperaxiome: Eindeutigkeit, −a = (−1)·a","Induktion: ℕ abgeschlossen, gerade/ungerade"],
-    slots:{ aufgabe:"Uebung_Abgaben/HA_01/Hausübung01.pdf", abgabe:"Uebung_Abgaben/HA_01/Hausuebung_01_Abgabe.pdf",
-            aufschrieb:"Testate/Testat_01/Blatt1.pdf", feedback:null },
-    notes:{ aufschrieb:"= Abgabe (identische Datei)" }, nachtrag:[] },
-  { n:2, datum:"04.11.2026", testat:1,
-    themen:["Σ i³ per Induktion","Kleinstes n₀ mit 2ⁿ ≥ 4n","AM-GM-Ungleichung (Bernoulli)","Injektivität von x/(1+x)"],
-    slots:{ aufgabe:"Uebung_Abgaben/HA_02/Hausübung02.pdf", abgabe:"Uebung_Abgaben/HA_02/Hausuebung_02_Abgabe.pdf",
-            aufschrieb:"Testate/Testat_01/Blatt2-korrigiert.pdf", feedback:null },
-    notes:{}, nachtrag:[] },
-  { n:3, datum:"11.11.2026", testat:1,
-    themen:["Bijektionen, Umkehrfunktion, Urbilder","Abzählbarkeit: A × B und ℚ","Rekursion: xₙ = 2ⁿ","Supremum & Infimum"],
-    slots:{ aufgabe:"Uebung_Abgaben/HA_03/Hausübung03.pdf", abgabe:"Uebung_Abgaben/HA_03/Hausuebung_03_Abgabe.pdf",
-            aufschrieb:"Testate/Testat_01/Blatt3-korrigiert.pdf", feedback:null },
-    notes:{}, nachtrag:[] },
-  { n:4, datum:"18.11.2026",
-    themen:["Heron-Verfahren / Intervallschachtelung","sup & inf von {1/n − 1/m²}, sup X = −inf(−X)","Monotonie der Potenzen (Lemma 2.78)"],
-    slots:{ aufgabe:"Uebung_Abgaben/HA_04/Hausübung04.pdf", abgabe:"Uebung_Abgaben/HA_04/Hausuebung_04_Abgabe.pdf",
-            aufschrieb:null, feedback:null },
-    notes:{}, nachtrag:[ { aufgabe:2, zu:"", text:"", file:"Uebung_Abgaben/HA_04/Nachtrag Hausübung 04 Aufgabe 2.pdf" } ] },
-  { n:5, datum:"",
-    themen:["Teilmengen von ℂ skizzieren","z⁴ + 6z² = −5 lösen","Assoziativität der Multiplikation in ℂ","Konvergenz per ε-Definition"],
-    slots:{ aufgabe:"Uebung_Abgaben/HA_05/Hausübung05.pdf", abgabe:"Uebung_Abgaben/HA_05/Hausuebung_05_Abgabe.pdf",
-            aufschrieb:null, feedback:null },
-    notes:{}, nachtrag:[] },
-  { n:6, datum:"",
-    themen:["Folgen & Grenzwerte (z. B. ⁿ√a → 1)"],
-    slots:{ aufgabe:"Uebung_Abgaben/HA_06/Hausübung06.pdf", abgabe:"Uebung_Abgaben/HA_06/Hausuebung_06_Abgabe.pdf",
-            aufschrieb:null, feedback:null },
-    notes:{}, nachtrag:[] }
+/* =========================================================================
+   DATEN 2 — SCHNELLZUGRIFF Hands-on-Themen (Einstieg nach Fertigkeit)
+   ========================================================================= */
+const HANDSON = [   /* secs = Themen aus SKRIPT; Stoff, Werkzeuge und Aufgaben der Seite ergeben sich daraus von selbst */
+  { key:"logik", icon:"¬∀", title:"Logik & Beweistechniken", tag:"Quantoren · Kontraposition · Widerspruch · Ringschluss", secs:["A1"] },
+  { key:"mengen", icon:"∪", title:"Mengen & Abbildungen", tag:"∪ ∩ ∖ · Bild/Urbild · injektiv/surjektiv/bijektiv", secs:["A2","A3"] },
+  { key:"koerper", icon:"+·", title:"Rechnen im Körper", tag:"Körper- & Ordnungsaxiome · Rechenregeln herleiten", secs:["B1","B3"] },
+  { key:"induktion", icon:"n+1", title:"Vollständige Induktion", tag:"IA · IV · IS · ab n₀ · zwei Vorgänger", secs:["A4"] },
+  { key:"ungleichungen", icon:"≤", title:"Ungleichungen", tag:"Bernoulli · AM-GM · Dreiecksungleichung · Abschätzen", secs:["B2"] },
+  { key:"summen", icon:"Σ", title:"Summen & Binomialkoeffizienten", tag:"Σ-Regeln · geometrische Summe · Pascal", secs:["A5"] },
+  { key:"abzaehlbar", icon:"|ℕ|", title:"Abzählbarkeit", tag:"Cantor · ℕ×ℕ · ℚ abzählbar, ℝ nicht", secs:["B6"] },
+  { key:"supinf", icon:"sup", title:"Supremum & Infimum", tag:"Schranken · Archimedes · Intervallschachtelung", secs:["B4","B5"] },
+  { key:"komplex", icon:"ℂ", title:"Komplexe Zahlen", tag:"Rechnen · Betrag · Mengen skizzieren · Einheitswurzeln", secs:["B7"] },
+  { key:"folgen", icon:"lim", title:"Folgen & Grenzwerte", tag:"ε-N · Grenzwertsätze · Teilfolgen · lim sup · Cauchy", secs:["C1","C2","C3","C4","C5","C6"] }
 ];
 
 /* =========================================================================
-   DATEN 2 — SCHNELLZUGRIFF Hands-on-Themen (Gerüst)
-   plan = geplante Karten · seen = schon ausgearbeitete Aufgaben (IDs aus Testat 1)
+   DATEN 3 — STOFFGLIEDERUNG (Inhalte der Themen: website_data/stoff.js)
    ========================================================================= */
-const HANDSON = [
-  { key:"logik", icon:"¬∀", title:"Logik & Beweistechniken", tag:"Quantoren · Kontraposition · Widerspruch · Ringschluss",
-    plan:["Quantoren & Negation","Direkt · Kontraposition · Widerspruch","Äquivalenzen & Ringschluss","Existenz & Eindeutigkeit","Gegenbeispiele"],
-    seen:["h1a1","h1a2","h1a4","h3a1"] },
-  { key:"mengen", icon:"∪", title:"Mengen & Abbildungen", tag:"∪ ∩ ∖ · Bild/Urbild · injektiv/surjektiv/bijektiv",
-    plan:["Mengenoperationen & De Morgan","Bild & Urbild","injektiv · surjektiv · bijektiv nachweisen","Umkehrfunktion bestimmen","Verkettungen"],
-    seen:["h1a1","h2a4","h3a1"] },
-  { key:"koerper", icon:"+·", title:"Rechnen im Körper", tag:"Körper- & Ordnungsaxiome · Rechenregeln herleiten",
-    plan:["Körperaxiome","Rechenregeln herleiten","Ordnungsaxiome & Ungleichungen","Betrag & Dreiecksungleichung"],
-    seen:["h1a2"] },
-  { key:"induktion", icon:"n+1", title:"Vollständige Induktion", tag:"IA · IV · IS · ab n₀ · zwei Vorgänger",
-    plan:["Schema IA · IV · IS","Induktion ab n₀","Starke Induktion / zwei Vorgänger","Summenformeln","Ungleichungen","Rekursive Folgen"],
-    seen:["h1a3","h1a4","h2a1","h2a2","h2a3","h3a3"] },
-  { key:"ungleichungen", icon:"≤", title:"Ungleichungen", tag:"Bernoulli · AM-GM · Dreiecksungleichung · Abschätzen",
-    plan:["Bernoulli","AM-GM","Dreiecksungleichung","Abschätzen in Ketten"],
-    seen:["h2a2","h2a3"] },
-  { key:"summen", icon:"Σ", title:"Summen & Binomialkoeffizienten", tag:"Σ-Regeln · geometrische Summe · Pascal",
-    plan:["Σ- und Π-Rechenregeln","Indexverschiebung","Teleskopsummen","Geometrische Summe","Binomialkoeffizienten & Pascal","Binomischer Lehrsatz"],
-    seen:["h2a1"] },
-  { key:"abzaehlbar", icon:"|ℕ|", title:"Abzählbarkeit", tag:"Cantor · ℕ×ℕ · ℚ abzählbar, ℝ nicht",
-    plan:["endlich · abzählbar · überabzählbar","ℕ × ℕ (Cantor)","ℤ und ℚ abzählbar","ℝ überabzählbar (Diagonalargument)"],
-    seen:["h3a2"] },
-  { key:"supinf", icon:"sup", title:"Supremum & Infimum", tag:"Schranken · Archimedes · ε-Kriterium",
-    plan:["Rezept: sup/inf/max/min bestimmen","ε-Charakterisierung","Archimedes","Vollständigkeit & Intervallschachtelung"],
-    seen:["h3a4"] },
-  { key:"komplex", icon:"ℂ", title:"Komplexe Zahlen", tag:"Rechnen · Betrag · Mengen skizzieren · Einheitswurzeln",
-    plan:["Rechnen in kartesischer Form","Betrag & Konjugation","Mengen in ℂ skizzieren","Polarform & Einheitswurzeln","p-q-Formel in ℂ"],
-    seen:[] },
-  { key:"folgen", icon:"lim", title:"Folgen & Grenzwerte", tag:"ε-n₀ · Grenzwertsätze · monoton & beschränkt",
-    plan:["Konvergenz per ε-n₀-Definition","Grenzwertsätze","Standardgrenzwerte (ⁿ√a → 1 …)","Monoton & beschränkt","Teilfolgen, lim sup & lim inf","Bestimmte Divergenz"],
-    seen:[] }
-];
-
-/* =========================================================================
-   DATEN 3 — SKRIPT-GERÜST (nur Kapitelstruktur, Inhalte folgen)
-   ========================================================================= */
-const SKRIPT = [
-  { id:"1", short:"Grundlagen", title:"Grundlagen: Aussagenlogik, Mengen und Funktionen", col:"var(--ch1)", sections:[
-    { id:"1.1", title:"Grundlagen der Aussagenlogik" },
-    { id:"1.2", title:"Mengen" },
-    { id:"1.3", title:"Funktionen" } ]},
-  { id:"2", short:"Zahlenmengen", title:"Zahlenmengen: ℝ, ℕ, ℤ, ℚ und ℂ", col:"var(--ch2)", sections:[
-    { id:"2.1", title:"Die reellen Zahlen ℝ" },
-    { id:"2.2", title:"Die natürlichen Zahlen ℕ und vollständige Induktion", subs:[
-      { id:"2.2.1", title:"Konstruktion und Eigenschaften von ℕ, vollständige Induktion" },
-      { id:"2.2.2", title:"Konstruktion durch rekursive Definition" },
-      { id:"2.2.3", title:"Minimum und Maximum von Teilmengen von ℕ" } ]},
-    { id:"2.3", title:"Die ganzen Zahlen ℤ und die rationalen Zahlen ℚ" },
-    { id:"2.4", title:"Endliche und abzählbare Mengen", subs:[
-      { id:"2.4.1", title:"Bijektive Abbildungen" },
-      { id:"2.4.2", title:"Kardinalität" },
-      { id:"2.4.3", title:"Abzählbare Mengen" } ]},
-    { id:"2.5", title:"Vollständigkeit von ℝ: Infimum, Supremum & Intervallschachtelung" },
-    { id:"2.6", title:"Wurzeln, Überabzählbarkeit von ℝ und Dichtheit von ℚ in ℝ" },
-    { id:"2.7", title:"Die komplexen Zahlen ℂ" } ]},
-  { id:"3", short:"Folgen & Grenzwerte", title:"Folgen und Grenzwerte", col:"var(--ch3)", sections:[
-    { id:"3.1", title:"Folgen reeller und komplexer Zahlen", subs:[
-      { id:"3.1.1", title:"Konvergente Folgen" },
-      { id:"3.1.2", title:"Summe und Produkt von Folgen" },
-      { id:"3.1.3", title:"Teilfolgen" } ]},
-    { id:"3.2", title:"Folgen reeller Zahlen", subs:[
-      { id:"3.2.1", title:"Nach oben und nach unten beschränkte reelle Folgen" },
-      { id:"3.2.2", title:"Folgen vergleichen" },
-      { id:"3.2.3", title:"Monotone Folgen reeller Zahlen" },
-      { id:"3.2.4", title:"Bestimmt divergente Folgen, lim inf und lim sup" } ]} ]}
+const SKRIPT = [   /* EIGENE Gliederung des Stoffs in drei Teilen — bewusst nicht die Gliederung einer Vorlage. Neue Themen einfach anhängen. */
+  { id:"A", short:"Sprache & Werkzeuge", title:"Sprache und Werkzeuge der Mathematik", col:"var(--ch1)", sections:[
+    { id:"A1", title:"Aussagen, Quantoren und Beweisarten" },
+    { id:"A2", title:"Mengen" },
+    { id:"A3", title:"Abbildungen: injektiv, surjektiv, bijektiv" },
+    { id:"A4", title:"Vollständige Induktion und rekursive Definitionen" },
+    { id:"A5", title:"Summen, Produkte und Binomialkoeffizienten" } ]},
+  { id:"B", short:"Zahlen", title:"Die Zahlbereiche und ihre Eigenschaften", col:"var(--ch2)", sections:[
+    { id:"B1", title:"Körperaxiome und Rechenregeln" },
+    { id:"B2", title:"Anordnung, Betrag und wichtige Ungleichungen" },
+    { id:"B3", title:"Natürliche, ganze und rationale Zahlen" },
+    { id:"B4", title:"Vollständigkeit: Supremum und Infimum" },
+    { id:"B5", title:"Intervallschachtelung, Wurzeln und Dichtheit" },
+    { id:"B6", title:"Mächtigkeit: endlich, abzählbar, überabzählbar" },
+    { id:"B7", title:"Komplexe Zahlen" } ]},
+  { id:"C", short:"Folgen", title:"Folgen und Grenzwerte", col:"var(--ch3)", sections:[
+    { id:"C1", title:"Konvergenz und Grenzwert" },
+    { id:"C2", title:"Rechenregeln, Vergleich und Standardgrenzwerte" },
+    { id:"C3", title:"Monotone Folgen" },
+    { id:"C4", title:"Teilfolgen und Häufungspunkte" },
+    { id:"C5", title:"Limes superior, Limes inferior und bestimmte Divergenz" },
+    { id:"C6", title:"Cauchy-Folgen" } ]}
 ];
 
 /* =========================================================================
@@ -782,8 +750,8 @@ const TOOLS = {
   /* ---- Definitionen & Begriffe ---- */
   mengenops:{ typ:"def", n:String.raw`Mengenoperationen = Logik`,
     d:String.raw`\(x\in A\cup B\Leftrightarrow x\in A\lor x\in B\); \(\ x\in A\cap B\Leftrightarrow x\in A\land x\in B\); \(\ x\in A\setminus B\Leftrightarrow x\in A\land x\notin B\).` },
-  koerper:{ typ:"def", n:String.raw`Körperaxiome (Def. 2.1)`,
-    d:String.raw`(i) kommutativ, (ii) assoziativ, (iii) \(0+a=a\), \(1\cdot a=a\), (iv) Inverse: \(a+x=0\) lösbar, \(a\cdot x=1\) lösbar für \(a\neq0\), (v) \(a(b+c)=ab+ac\). Nur diese Regeln sind erlaubt.` },
+  koerper:{ typ:"def", n:String.raw`Körperaxiome`,
+    d:String.raw`(i) kommutativ, (ii) assoziativ, (iii) neutrale Elemente \(0\neq1\) mit \(0+a=a\), \(1\cdot a=a\), (iv) Inverse: \(a+x=0\) lösbar, \(a\cdot x=1\) lösbar für \(a\neq0\), (v) \(a(b+c)=ab+ac\). Nur diese Regeln sind erlaubt.` },
   ninduktiv:{ typ:"def", n:String.raw`ℕ ist induktiv`,
     d:String.raw`\(0\in\mathbb N\) und \(n\in\mathbb N\Rightarrow n+1\in\mathbb N\) (ℕ ist die kleinste solche Menge). Daraus: Summen natürlicher Zahlen sind natürlich, alle \(n\in\mathbb N\) sind \(\ge0\).` },
   abbildung:{ typ:"def", n:String.raw`injektiv · surjektiv · bijektiv`,
@@ -797,11 +765,11 @@ const TOOLS = {
   supinf:{ typ:"def", n:String.raw`Schranken · sup/inf · max/min`,
     d:String.raw`\(\sup M\) = kleinste obere Schranke: (1) obere Schranke und (2) jedes \(s' < \sup M\) wird von einem \(m\in M\) übertroffen. Liegt \(\sup M\) in \(M\), ist es das Maximum (analog inf/min).` },
   /* ---- Sätze & Lemmata ---- */
-  bem23:{ typ:"satz", n:String.raw`Bem. 2.3: −a eindeutig, a·0 = 0`,
-    d:String.raw`(i) \(a+x=0\) hat genau eine Lösung, genannt \(-a\). (v) \(a\cdot 0=0\). Beides in der VL bewiesen — darf zitiert werden.` },
+  bem23:{ typ:"satz", n:String.raw`−a ist eindeutig · a·0 = 0`,
+    d:String.raw`\(a+x=0\) hat genau eine Lösung, genannt \(-a\). Außerdem gilt \(a\cdot 0=0\). Beides ist aus der Vorlesung bekannt und darf zitiert werden.` },
   nminus1:{ typ:"satz", n:String.raw`n ≠ 0 ⇒ n − 1 ∈ ℕ`,
     d:String.raw`HÜ 1, A3 (b). Folgerung: Zwischen \(0\) und \(1\) liegt keine natürliche Zahl.` },
-  bernoulli:{ typ:"satz", n:String.raw`Bernoulli-Ungleichung (Lemma 2.31)`,
+  bernoulli:{ typ:"satz", n:String.raw`Bernoulli-Ungleichung`,
     d:String.raw`\((1+a)^m\ge 1+m\,a\) für \(a\ge-1\), \(m\in\mathbb N\). Macht aus einer Potenz eine lineare Untergrenze.` },
   cantor:{ typ:"satz", n:String.raw`ℕ × ℕ ist abzählbar (Cantor)`,
     d:String.raw`Paare diagonalweise durchlaufen: \((0,0),(0,1),(1,0),(0,2),(1,1),(2,0),\dots\) — jedes Paar kommt dran.` },
@@ -809,12 +777,12 @@ const TOOLS = {
     d:String.raw`Sind \(f\) und \(g\) surjektiv (injektiv, bijektiv), dann auch \(f\circ g\) (VÜ 3, A3).` },
   surjbild:{ typ:"satz", n:String.raw`Surjektives Bild bleibt abzählbar`,
     d:String.raw`Ist \(M\) abzählbar und \(h:M\to N\) surjektiv, dann ist \(N\) endlich oder abzählbar: einfach die Liste von \(M\) durch \(h\) schicken.` },
-  archimedes:{ typ:"satz", n:String.raw`Archimedes (Satz 2.67)`,
+  archimedes:{ typ:"satz", n:String.raw`Satz von Archimedes`,
     d:String.raw`Zu jedem \(x\in\mathbb R\) gibt es \(n\in\mathbb N\) mit \(n>x\). Damit wird \(\frac1n\) kleiner als jedes \(\varepsilon>0\).` },
   /* ---- Beweistechniken ---- */
   induktion:{ typ:"technik", n:String.raw`Vollständige Induktion`,
     d:String.raw`IA: \(A(n_0)\) prüfen. IS: Aus \(A(n)\) (IV) folgt \(A(n+1)\). Dann gilt \(A(n)\) für alle \(n\ge n_0\) — wie Dominosteine.` },
-  induktionN0:{ typ:"technik", n:String.raw`Induktion ab n₀ (Satz 2.20)`,
+  induktionN0:{ typ:"technik", n:String.raw`Induktion ab n₀`,
     d:String.raw`Start bei \(n_0\) statt \(0\); im IS darf man \(n\ge n_0\) benutzen.` },
   induktion2:{ typ:"technik", n:String.raw`Induktion mit zwei Vorgängern`,
     d:String.raw`Braucht der Schritt \(x_n\) <b>und</b> \(x_{n-1}\): die Aussage für Paare \(B(n): A(n)\land A(n+1)\) beweisen — mit zwei Startwerten.` },
@@ -932,13 +900,18 @@ function supSvg(){
 /* ---------- THEMEN fürs Kuchendiagramm ----------
    Jedes Thema hat einen FESTEN Farbslot (CSS-Variablen --s1 … --s8): Die Farbe folgt dem Thema, nie dem Rang.
    Neue Themen (Testat 2/3) bekommen die nächsten freien Slots 7 und 8 — danach in „Sonstiges“ falten. */
-const THEMEN = [
-  { key:"induktion",   slot:1, label:"Vollständige Induktion" },
+const THEMEN = [   /* Reihenfolge zählt: bei Punktgleichstand im Kuchen. Ein Slot darf doppelt vorkommen, wenn zwei Themen nie im selben Testat stehen. */
   { key:"abbildungen", slot:2, label:"Abbildungen: injektiv · surjektiv · bijektiv", short:"Abbildungen" },
   { key:"mengen",      slot:3, label:"Mengen & Logik" },
   { key:"koerper",     slot:4, label:"Körperaxiome" },
   { key:"abzaehlbar",  slot:5, label:"Abzählbarkeit" },
-  { key:"supinf",      slot:6, label:"Supremum & Infimum" }
+  { key:"supinf",      slot:6, label:"Supremum & Infimum" },
+  { key:"konvergenz",  slot:2, label:"Konvergenz & Grenzwerte von Folgen", short:"Konvergenz" },
+  { key:"komplex",     slot:3, label:"Komplexe Zahlen" },
+  { key:"haeufung",    slot:4, label:"Häufungspunkte · lim inf · lim sup", short:"Häufungspunkte" },
+  { key:"intervall",   slot:5, label:"Intervallschachtelung & Wurzeln", short:"Intervallschachtelung" },
+  { key:"cauchy",      slot:7, label:"Bestimmte Divergenz & Cauchy-Folgen", short:"Divergenz & Cauchy" },
+  { key:"induktion",   slot:1, label:"Vollständige Induktion" }
 ];
 
 /* ---------- TESTAT 1: alle Aufgaben aus Hausübung 1–3 ----------
@@ -956,7 +929,7 @@ const T1_BLAETTER = [
 { n:1, key:"h1", themen:"Mengen · Körperaxiome · vollständige Induktion",
   aufgaben:[
   /* ======================= HÜ 1 · A1 ======================= */
-  { id:"h1a1", hu:1, nr:1, t:"Mengen", u:"Venn-Diagramme · De Morgan", p:10, thema:"mengen", sec:"1.2",
+  { id:"h1a1", hu:1, nr:1, t:"Mengen", u:"Venn-Diagramme · De Morgan", p:10, thema:"mengen", sec:"A2",
     tools:["mengenops","demorgan","mengengleich"],
     kern:String.raw`Jede Mengenoperation ist eine Ja/Nein-Frage an einen Punkt \(x\): „Liegt \(x\) in \(A\)? In \(B\)?“
       Bilder malt man Region für Region — Gleichungen beweist man, indem man beide Seiten in Logik übersetzt.`,
@@ -1004,16 +977,16 @@ const T1_BLAETTER = [
     ] },
 
   /* ======================= HÜ 1 · A2 ======================= */
-  { id:"h1a2", hu:1, nr:2, t:"Körperaxiome und Grundrechenarten", u:"Eindeutigkeit · −a = (−1)·a", p:10, thema:"koerper", sec:"2.1",
+  { id:"h1a2", hu:1, nr:2, t:"Körperaxiome und Grundrechenarten", u:"Eindeutigkeit · −a = (−1)·a", p:10, thema:"koerper", sec:"B1",
     tools:["koerper","eindeutig","bem23"],
     geg:String.raw`Beweisen Sie folgende Aussagen (vgl. Bemerkung 2.3 (ii), (iii), (vi)).`,
     kern:String.raw`In einem Körper kennt man anfangs nur die fünf Axiome. Jede vertraute Regel muss daraus hergeleitet werden —
       und jeder Rechenschritt bekommt seine Axiom-Nummer.`,
-    box:String.raw`<div class="lbl">📖 Die fünf Körperaxiome (Def. 2.1) — nur diese sind erlaubt</div>
+    box:String.raw`<div class="lbl">📖 Die fünf Körperaxiome — nur diese sind erlaubt</div>
       <table class="axi">
         <tr><th>(i)</th><td>kommutativ</td><td>\(a+b=b+a\) &nbsp;und&nbsp; \(a\cdot b=b\cdot a\)</td></tr>
         <tr><th>(ii)</th><td>assoziativ</td><td>\((a+b)+c=a+(b+c)\) &nbsp;und&nbsp; \((a\cdot b)\cdot c=a\cdot(b\cdot c)\)</td></tr>
-        <tr><th>(iii)</th><td>neutrale Elemente</td><td>\(0+a=a\) &nbsp;und&nbsp; \(1\cdot a=a\)</td></tr>
+        <tr><th>(iii)</th><td>neutrale Elemente</td><td>\(0+a=a\) &nbsp;und&nbsp; \(1\cdot a=a\), wobei \(0\neq1\)</td></tr>
         <tr><th>(iv)</th><td>inverse Elemente</td><td>\(a+x=0\) ist lösbar; \(a\cdot x=1\) ist lösbar für \(a\neq0\)</td></tr>
         <tr><th>(v)</th><td>distributiv</td><td>\(a\cdot(b+c)=a\cdot b+a\cdot c\)</td></tr>
       </table>`,
@@ -1061,20 +1034,20 @@ const T1_BLAETTER = [
         { h:String.raw`\(a\) als \(1\cdot a\) schreiben`, w:["koerper"],
           b:String.raw`\[a+(-1)\cdot a\overset{(iii)}{=}1\cdot a+(-1)\cdot a\overset{(i)}{=}a\cdot1+a\cdot(-1)\]` },
         { h:String.raw`\(a\) ausklammern`,
-          b:String.raw`\[a\cdot1+a\cdot(-1)\overset{(v)}{=}a\cdot\big(1+(-1)\big)\overset{(iv)}{=}a\cdot0\overset{\text{2.3 (v)}}{=}0\]` },
+          b:String.raw`\[a\cdot1+a\cdot(-1)\overset{(v)}{=}a\cdot\big(1+(-1)\big)\overset{(iv)}{=}a\cdot0\overset{a\cdot0=0}{=}0\]` },
         { h:"Eindeutigkeit nutzen", w:["bem23"],
-          b:String.raw`\(a+x=0\) hat genau eine Lösung, genannt \(-a\) (Bem. 2.3 (i)). Auch \((-1)\cdot a\) löst sie — also \((-1)\cdot a=-a\). \(\square\)` }
+          b:String.raw`\(a+x=0\) hat genau eine Lösung, genannt \(-a\) (das Negative ist eindeutig). Auch \((-1)\cdot a\) löst sie — also \((-1)\cdot a=-a\). \(\square\)` }
       ],
       merk:String.raw`\(a+(-1)\,a=a\,\big(1+(-1)\big)=a\cdot0=0\) — also ist \((-1)\,a\) „das“ \(-a\).` }
     ],
     fallen:[
       String.raw`(a) Nicht einfach „durch \(a\) teilen“ — \(\frac1a\) wird ja gerade erst durch diese Eindeutigkeit definiert.`,
-      String.raw`(c) \(a\cdot0=0\) ist kein Axiom, sondern Bem. 2.3 (v) — zitieren.`,
-      String.raw`Das Distributivgesetz steht in Def. 2.1 nur als \(a(b+c)=ab+ac\). Für \((b+c)\,a\) erst die Kommutativität anwenden.`
+      String.raw`(c) \(a\cdot0=0\) ist kein Axiom, sondern eine eigene Rechenregel — als bekannt zitieren.`,
+      String.raw`Das Distributivgesetz steht in den Axiomen nur als \(a(b+c)=ab+ac\). Für \((b+c)\,a\) erst die Kommutativität anwenden.`
     ] },
 
   /* ======================= HÜ 1 · A3 ======================= */
-  { id:"h1a3", hu:1, nr:3, t:"Vollständige Induktion", u:"n·m ∈ ℕ · n = 0 oder n − 1 ∈ ℕ", p:10, thema:"induktion", sec:"2.2.1",
+  { id:"h1a3", hu:1, nr:3, t:"Vollständige Induktion", u:"n·m ∈ ℕ · n = 0 oder n − 1 ∈ ℕ", p:10, thema:"induktion", sec:"B3",
     tools:["induktion","ninduktiv","bem23","koerper"],
     geg:String.raw`Beweisen Sie folgende Aussagen mittels vollständiger Induktion (vgl. Lemma 2.18 (ii), (iii)).`,
     kern:String.raw`ℕ ist die kleinste Menge, die \(0\) enthält und mit jedem \(n\) auch \(n+1\). Induktion heißt also:
@@ -1122,7 +1095,7 @@ const T1_BLAETTER = [
     ] },
 
   /* ======================= HÜ 1 · A4 ======================= */
-  { id:"h1a4", hu:1, nr:4, t:"Vollständige Induktion", u:"jede Zahl ist gerade oder ungerade", p:10, thema:"induktion", sec:"2.2.1",
+  { id:"h1a4", hu:1, nr:4, t:"Vollständige Induktion", u:"jede Zahl ist gerade oder ungerade", p:10, thema:"induktion", sec:"B3",
     tools:["induktion","entwederoder","fallunterscheidung","nminus1","ninduktiv"],
     teile:[
     { k:"", t:"Gerade oder ungerade — genau eins", p:10,
@@ -1164,7 +1137,7 @@ const T1_BLAETTER = [
 { n:2, key:"h2", themen:"Induktion: Summen & Ungleichungen · AM-GM · Injektivität",
   aufgaben:[
   /* ======================= HÜ 2 · A1 ======================= */
-  { id:"h2a1", hu:2, nr:1, t:"Summe der Kubikzahlen", u:"Σ i³ = n²(n+1)²/4", p:10, thema:"induktion", sec:"2.2.1",
+  { id:"h2a1", hu:2, nr:1, t:"Summe der Kubikzahlen", u:"Σ i³ = n²(n+1)²/4", p:10, thema:"induktion", sec:"A5",
     tools:["induktion","abspalten","ausklammern"],
     teile:[
     { k:"", t:"Summenformel per Induktion", p:10,
@@ -1191,7 +1164,7 @@ const T1_BLAETTER = [
     ] },
 
   /* ======================= HÜ 2 · A2 ======================= */
-  { id:"h2a2", hu:2, nr:2, t:"Vollständige Induktion für eine Ungleichung", u:"kleinstes n₀ mit 2ⁿ ≥ 4n", p:10, thema:"induktion", sec:"2.2.1",
+  { id:"h2a2", hu:2, nr:2, t:"Vollständige Induktion für eine Ungleichung", u:"kleinstes n₀ mit 2ⁿ ≥ 4n", p:10, thema:"induktion", sec:"A4",
     tools:["testen","induktionN0","ukette"],
     teile:[
     { k:"", t:String.raw`Kleinstes \(n_0\) mit \(2^n\ge4n\)`, p:10,
@@ -1225,7 +1198,7 @@ const T1_BLAETTER = [
     ] },
 
   /* ======================= HÜ 2 · A3 ======================= */
-  { id:"h2a3", hu:2, nr:3, t:"Ungleichung zu arithmetischem und geometrischem Mittel", u:"AM-GM mit Bernoulli", p:10, thema:"induktion", sec:"2.2.2",
+  { id:"h2a3", hu:2, nr:3, t:"Ungleichung zu arithmetischem und geometrischem Mittel", u:"AM-GM mit Bernoulli", p:10, thema:"induktion", sec:"B2",
     tools:["induktion","mittel","bernoulli","fallunterscheidung","ukette"],
     teile:[
     { k:"", t:"AM-GM per Induktion", p:10,
@@ -1265,7 +1238,7 @@ const T1_BLAETTER = [
     ] },
 
   /* ======================= HÜ 2 · A4 ======================= */
-  { id:"h2a4", hu:2, nr:4, t:"Injektivität", u:"f(x) = x/(1+x)", p:10, thema:"abbildungen", sec:"1.3",
+  { id:"h2a4", hu:2, nr:4, t:"Injektivität", u:"f(x) = x/(1+x)", p:10, thema:"abbildungen", sec:"A3",
     tools:["abbildung","umformen"],
     teile:[
     { k:"", t:String.raw`\(f(x)=\frac{x}{1+x}\) ist injektiv`, p:10,
@@ -1294,7 +1267,7 @@ const T1_BLAETTER = [
 { n:3, key:"h3", themen:"Bijektionen · Abzählbarkeit · Rekursion · Supremum & Infimum",
   aufgaben:[
   /* ======================= HÜ 3 · A1 ======================= */
-  { id:"h3a1", hu:3, nr:1, t:"Bijektive Abbildungen", u:"Umkehrfunktion · Gegenbeispiele · Ringschluss", p:10, thema:"abbildungen", sec:"2.4.1",
+  { id:"h3a1", hu:3, nr:1, t:"Bijektive Abbildungen", u:"Umkehrfunktion · Gegenbeispiele · Ringschluss", p:10, thema:"abbildungen", sec:"A3",
     tools:["umkehr","abbildung","umformen","gegenbeispiel","quaderg","bildurbild","ringschluss","mengengleich"],
     teile:[
     { k:"(a)(i)", t:String.raw`\(f\) ist bijektiv — Umkehrfunktion angeben`, p:2,
@@ -1362,7 +1335,7 @@ const T1_BLAETTER = [
     ] },
 
   /* ======================= HÜ 3 · A2 ======================= */
-  { id:"h3a2", hu:3, nr:2, t:"Abzählbarkeit", u:"A × B und ℚ sind abzählbar", p:10, thema:"abzaehlbar", sec:"2.4.3",
+  { id:"h3a2", hu:3, nr:2, t:"Abzählbarkeit", u:"A × B und ℚ sind abzählbar", p:10, thema:"abzaehlbar", sec:"B6",
     tools:["abzaehlbar","cantor","verkettung","surjbild"],
     geg:String.raw`Zeigen Sie die Aussagen von Satz 2.59 (ii) und (iii):`,
     kern:String.raw`Abzählen heißt: eine Liste angeben, in der jedes Element vorkommt. Wiederholungen in der Liste stören nicht — man streicht sie einfach.`,
@@ -1384,7 +1357,8 @@ const T1_BLAETTER = [
           b:String.raw`Es gibt eine Bijektion \(c:\mathbb N\to\mathbb N\times\mathbb N\) (Diagonal-Abzählung). Dann ist
             \(\Phi\circ c:\mathbb N\to A\times B\) surjektiv.` }
       ],
-      fazit:String.raw`Also ist \(A\times B\) abzählbar. \(\square\)`,
+      fazit:String.raw`\(A\times B\) ist unendlich (für ein festes \(b_0\in B\) ist \(a\mapsto(a,b_0)\) injektiv, und \(A\) ist unendlich) und Bild einer
+        surjektiven Abbildung von \(\mathbb N\). Also ist \(A\times B\) abzählbar. \(\square\)`,
       merk:String.raw`\(\mathbb N\xrightarrow{\ c\ }\mathbb N\times\mathbb N\xrightarrow{\ \Phi=(f,g)\ }A\times B\) — beide surjektiv, also auch die Verkettung.`,
       extra:String.raw`Sind \(f,g\) sogar bijektiv, so auch \(\Phi\) (Umkehrung \((a,b)\mapsto(f^{-1}(a),g^{-1}(b))\)) — dann ist \(\Phi\circ c\) direkt eine Bijektion.` },
     { k:"(b)", t:String.raw`\(\mathbb Q\) ist abzählbar`, p:5,
@@ -1411,7 +1385,7 @@ const T1_BLAETTER = [
     ] },
 
   /* ======================= HÜ 3 · A3 ======================= */
-  { id:"h3a3", hu:3, nr:3, t:"Vollständige Induktion III", u:"Rekursion: xₙ = 2ⁿ", p:10, thema:"induktion", sec:"2.2.2",
+  { id:"h3a3", hu:3, nr:3, t:"Vollständige Induktion III", u:"Rekursion: xₙ = 2ⁿ", p:10, thema:"induktion", sec:"A4",
     tools:["induktion2","ausklammern"],
     teile:[
     { k:"", t:String.raw`Rekursion: \(x_n=2^n\)`, p:10,
@@ -1442,7 +1416,7 @@ const T1_BLAETTER = [
     ] },
 
   /* ======================= HÜ 3 · A4 ======================= */
-  { id:"h3a4", hu:3, nr:4, t:"Supremum & Infimum", u:"M₁ = {1 − 1/n} und seine oberen Schranken", p:10, thema:"supinf", sec:"2.5",
+  { id:"h3a4", hu:3, nr:4, t:"Supremum & Infimum", u:"M₁ = {1 − 1/n} und seine oberen Schranken", p:10, thema:"supinf", sec:"B4",
     tools:["supinf","archimedes","testen"],
     geg:String.raw`Untersuchen Sie, ob folgende Mengen ein Supremum, Infimum, Maximum oder Minimum besitzen und bestimmen Sie es gegebenenfalls.
       Begründen Sie Ihre Ergebnisse.`,
@@ -1475,16 +1449,16 @@ const T1_BLAETTER = [
           b:String.raw`Jedes \(M\ge1\) ist obere Schranke (\(1-\frac1n < 1\le M\)); jedes \(M < 1\) nicht (Teil (a)). Also \(M_2=[1,\infty)\).` },
         { h:"Minimum = Infimum = 1",
           b:String.raw`\(1\in M_2\) und \(1\le M\) für alle \(M\in M_2\): \(\min M_2=\inf M_2=1=\sup M_1\).` },
-        { h:"Kein Supremum, kein Maximum",
+        { h:"sup = ∞, kein Maximum",
           b:String.raw`\(M_2\) ist nach oben unbeschränkt: Zu jedem \(c\in\mathbb R\) liegt \(\max\{c,1\}+1\in M_2\) über \(c\).
-            (Erweitert schreibt man \(\sup M_2=+\infty\).) \(\square\)` }
+            Nach Definition ist dann \(\sup M_2=\infty\) — eine reelle kleinste obere Schranke gibt es nicht, also auch kein Maximum. \(\square\)` }
       ],
-      merk:String.raw`\(M_2=[1,\infty)\): \(\min=\inf=1=\sup M_1\); nach oben offen, also kein \(\sup\), kein \(\max\).` }
+      merk:String.raw`\(M_2=[1,\infty)\): \(\min=\inf=1=\sup M_1\); nach oben unbeschränkt, also \(\sup M_2=\infty\) und kein \(\max\).` }
     ],
     ergebnis:String.raw`<table class="vt">
         <tr><th></th><th>inf</th><th>min</th><th>sup</th><th>max</th></tr>
         <tr><th>\(M_1\)</th><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td><td>—</td></tr>
-        <tr><th>\(M_2=[1,\infty)\)</th><td>\(1\)</td><td>\(1\)</td><td>—</td><td>—</td></tr>
+        <tr><th>\(M_2=[1,\infty)\)</th><td>\(1\)</td><td>\(1\)</td><td>\(\infty\)</td><td>—</td></tr>
       </table>`,
     fallen:[
       String.raw`\(\sup M_1=1\) <b>nicht</b> mit „\(\lim(1-\frac1n)=1\)“ begründen — Grenzwerte gibt es an dieser Stelle noch nicht.`,
@@ -1493,46 +1467,188 @@ const T1_BLAETTER = [
   ]}
 ];
 
-const TESTATE = [
-  { n:1, title:"Testat 1", sub:"Hausübungen 1–3", status:"fertig", blaetter:T1_BLAETTER },
-  { n:2, title:"Testat 2", sub:"Material folgt", status:"folgt" },
-  { n:3, title:"Testat 3", sub:"Material folgt", status:"folgt" }
+/* ---------- HAUSÜBUNGEN 4–7: bisher nur die Aufgaben im Wortlaut der Blätter (Lösungen folgen) ----------
+   Gleiches Schema wie T1_BLAETTER. Teile ohne Schritte (schritte:[]) zeigen „Lösung folgt“. */
+const HU_4_7 = [
+{ n:4, key:"h4", themen:"Intervallschachtelung · Infimum & Supremum · Monotonie der Potenzen",
+  aufgaben:[
+  { id:"h4a1", hu:4, nr:1, t:"Intervallschachtelung, Heron-Verfahren", u:"Wurzeln näherungsweise berechnen", p:20, thema:"intervall", sec:"B5", tools:[],
+    geg:String.raw`Es sei \(a\in\mathbb R\) mit \(a>0\) und \(x_0\in\mathbb R\) mit \(x_0\ge\sqrt a\). Für \(n\in\mathbb N\) definieren wir rekursiv:
+      \[x_{n+1}:=\frac12\Big(x_n+\frac a{x_n}\Big),\qquad y_{n+1}:=\frac a{x_n}.\]`,
+    teile:[
+      { k:"(a)", t:"", p:2, auf:String.raw`Zeigen Sie per vollständiger Induktion, dass \(x_n>0\) für alle \(n\in\mathbb N\).`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:2, auf:String.raw`Verwenden Sie die Ungleichung zum arithmetischen und geometrischen Mittel (Hausübung 2, Aufgabe 3), um zu zeigen, dass \(x_n\ge\sqrt a\) für alle \(n\in\mathbb N^*\) gilt.`, idee:"", schritte:[], merk:"" },
+      { k:"(c)", t:"", p:2, auf:String.raw`Zeigen Sie mittels (b), dass \(y_n\le\sqrt a\) für alle \(n\in\mathbb N^*\) gilt.`, idee:"", schritte:[], merk:"" },
+      { k:"(d)", t:"", p:2, auf:String.raw`Verwenden Sie (b) und (c), um zu zeigen, dass \(x_{n+1}\le x_n\) für alle \(n\in\mathbb N\) gilt.`, idee:"", schritte:[], merk:"" },
+      { k:"(e)", t:"", p:2, auf:String.raw`Verwenden Sie (d), um zu zeigen, dass \(y_{n+1}\ge y_n\) für alle \(n\in\mathbb N^*\) gilt.`, idee:"", schritte:[], merk:"" },
+      { k:"(f)", t:"", p:2, auf:String.raw`Zeigen Sie mittels (e), dass für alle \(n\in\mathbb N^*\) gilt: \(x_{n+1}-y_{n+1}\le\frac12(x_n-y_n)\).`, idee:"", schritte:[], merk:"" },
+      { k:"(g)", t:"", p:2, auf:String.raw`Zeigen Sie mittels vollständiger Induktion und (f), dass für alle \(n\in\mathbb N^*\) gilt: \(x_n-y_n\le\dfrac1{2^n}\Big(x_0-\dfrac a{x_0}\Big)\).`, idee:"", schritte:[], merk:"" },
+      { k:"(h)", t:"", p:2, auf:String.raw`Zeigen Sie: Für alle \(\varepsilon>0\) existiert ein \(n_\varepsilon\in\mathbb N^*\), so dass \(x_{n_\varepsilon}-y_{n_\varepsilon} < \varepsilon\).`,
+        hinweis:String.raw`Nach dem Satz von Archimedes (Satz 2.67) können Sie ein \(n_\varepsilon\in\mathbb N^*\) mit \(n_\varepsilon>\frac{x_0^2-a}{\varepsilon x_0}\) finden. Verwenden Sie (g) und die Bernoullische Ungleichung (Lemma 2.31), um \(x_{n_\varepsilon}-y_{n_\varepsilon} < \varepsilon\) zu zeigen.`, idee:"", schritte:[], merk:"" },
+      { k:"(i)", t:"", p:2, auf:String.raw`Zeigen Sie, dass gilt: \(\displaystyle\bigcap_{n\in\mathbb N^*}[y_n,x_n]=\{\sqrt a\}\).`, idee:"", schritte:[], merk:"" },
+      { k:"(j)", t:"", p:2, auf:String.raw`Berechnen Sie einen ungefähren Wert für \(\sqrt2\), indem Sie für \(a=x_0=2\) die Werte von \(x_1,y_1,x_2,y_2,x_3,y_3\) bestimmen.`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h4a2", hu:4, nr:2, t:"Infimum & Supremum", u:"M = {1/n − 1/m²} · sup X = −inf(−X)", p:10, thema:"supinf", sec:"B4", tools:[],
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`Bestimmen Sie Infimum und Supremum und – falls vorhanden – Minimum und Maximum der Menge \(M=\Big\{\dfrac1n-\dfrac1{m^2};\ n,m\in\mathbb N^*\Big\}\).`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`Sei \(X\subseteq\mathbb R\) eine nichtleere Menge. Wir definieren \(-X:=\{-x\in\mathbb R;\ x\in X\}\). Beweisen Sie, dass gilt: \(\sup(X)=-\inf(-X)\).`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h4a3", hu:4, nr:3, t:"Monotonie der Potenzen, vollständige Induktion", u:"aus a < b folgt aᵏ < bᵏ", p:10, thema:"induktion", sec:"B2", tools:[],
+    geg:String.raw`Beweisen Sie Lemma 2.78 aus der Vorlesung: Seien \(a,b\in\mathbb R\). Dann gilt:`,
+    hinweis:String.raw`Sie können Teil (b) entweder direkt (per Fallunterscheidung) unter Verwendung von (a) zeigen oder per vollständiger Induktion.`,
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`Falls \(0\le a < b\) gilt, so folgt \(0\le a^k < b^k\) für alle \(k\in\mathbb N^*\).`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`Falls \(0\le a\le b\) gilt, so folgt \(0\le a^k\le b^k\) für alle \(k\in\mathbb N\).`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] }
+  ]},
+{ n:5, key:"h5", themen:"Komplexe Zahlen · Konvergenz per Definition",
+  aufgaben:[
+  { id:"h5a1", hu:5, nr:1, t:"Komplexe Zahlen", u:"Teilmengen von ℂ skizzieren", p:10, thema:"komplex", sec:"B7", tools:[],
+    geg:String.raw`Skizzieren Sie die folgenden Teilmengen von \(\mathbb C\). Sie müssen keine Begründung angeben.`,
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`\(A=\{z\in\mathbb C;\ \operatorname{Im}(z+i) < 4+3\operatorname{Re}z\}\)`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`\(B=\{z\in\mathbb C;\ 1\le|z-i|\ \land\ |z-2i-1|\le3\}\)`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h5a2", hu:5, nr:2, t:"Komplexe Gleichung", u:"z⁴ + 6z² = −5", p:10, thema:"komplex", sec:"B7", tools:[],
+    teile:[ { k:"", t:"", p:10, auf:String.raw`Bestimmen Sie alle komplexen Lösungen der Gleichung \[z^4+6z^2=-5.\]`, idee:"", schritte:[], merk:"" } ], fallen:[] },
+  { id:"h5a3", hu:5, nr:3, t:"Assoziativität der Multiplikation komplexer Zahlen", u:"", p:10, thema:"komplex", sec:"B7", tools:[],
+    teile:[ { k:"", t:"", p:10, auf:String.raw`Beweisen Sie, dass für beliebige drei komplexe Zahlen \(z_1=a+bi\), \(z_2=c+di\) und \(z_3=e+fi\) (wobei \(a,b,c,d,e,f\in\mathbb R\) gelten) die Multiplikation assoziativ ist:
+      \[(z_1\cdot z_2)\cdot z_3=z_1\cdot(z_2\cdot z_3).\]`, idee:"", schritte:[], merk:"" } ], fallen:[] },
+  { id:"h5a4", hu:5, nr:4, t:"Konvergenz von Folgen", u:"Grenzwert per Definition", p:10, thema:"konvergenz", sec:"C1", tools:[],
+    teile:[ { k:"", t:"", p:10, auf:String.raw`Beweisen Sie unter Verwendung der Definition von Konvergenz, dass gilt: \[\lim_{n\to\infty}\frac{n^2-1}{3n^2+1}=\frac13.\]`, idee:"", schritte:[], merk:"" } ], fallen:[] }
+  ]},
+{ n:6, key:"h6", themen:"Grenzwerte · Nullfolgen · monotone Konvergenz · Häufungspunkte",
+  aufgaben:[
+  { id:"h6a1", hu:6, nr:1, t:"Grenzwert und Konvergenz", u:"ⁿ√a → 1 und aⁿ/n! → 0", p:10, thema:"konvergenz", sec:"C2", tools:[],
+    geg:String.raw`Es sei \(a>0\) gegeben. Zeigen Sie, dass die folgenden Grenzwertaussagen gelten:`,
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`\(\sqrt[n]{a}\to1\).`, hinweis:String.raw`Betrachten Sie zunächst \(a\ge1\) und führen Sie anschließend den Fall \(a < 1\) auf ersteren zurück.`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`\(\dfrac{a^n}{n!}\to0\).`, hinweis:String.raw`Für die Existenz des Grenzwertes zeigen Sie, dass es ein \(n_0\in\mathbb N\) gibt, sodass \(\frac{a^n}{n!}>\frac{a^{n+1}}{(n+1)!}\ge0\) für alle \(n\ge n_0\). Um den Grenzwert zu bestimmen, nutzen Sie Lemma 3.11 (ii).`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h6a2", hu:6, nr:2, t:"Nullfolgen", u:"Nullfolge mal beschränkt · Betrag", p:10, thema:"konvergenz", sec:"C2", tools:[],
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`Seien \((a_n)_{n\in\mathbb N}\) eine komplexe Nullfolge und \((b_n)_{n\in\mathbb N}\) eine beschränkte komplexe Folge. Zeigen Sie, dass \((a_n\cdot b_n)_{n\in\mathbb N}\) eine Nullfolge ist.`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`Beweisen Sie, dass eine komplexe Folge \((a_n)_{n\in\mathbb N}\) genau dann gegen \(0\) konvergiert, wenn die Folge ihrer Absolutbeträge \((|a_n|)_{n\in\mathbb N}\) gegen \(0\) konvergiert:
+        \(\ \lim_{n\to\infty}a_n=0\Leftrightarrow\lim_{n\to\infty}|a_n|=0\).`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h6a3", hu:6, nr:3, t:"Monotone Konvergenz, Heronsche Methode II", u:"k-te Wurzel als Grenzwert", p:10, thema:"konvergenz", sec:"C3", tools:[],
+    geg:String.raw`Seien \(k\in\mathbb N^*\), \(a>0\) und \(x_0>\sqrt[k]{a}\). Ferner sei
+      \[x_{n+1}:=\frac1k\Big((k-1)\,x_n+\frac{a}{x_n^{\,k-1}}\Big)\qquad\text{für alle }n\in\mathbb N.\]
+      Zeigen Sie, dass die Folge \((x_n)_{n\in\mathbb N}\) gegen \(\sqrt[k]{a}\) konvergiert. Gehen Sie dabei wie folgt vor:`,
+    hinweis:String.raw`Bemerkung des Blattes: Für \(k=2\) ist das die babylonische bzw. Heronsche Methode zur Wurzelbestimmung aus Hausübung 4.`,
+    teile:[
+      { k:"(a)", t:"", p:3, auf:String.raw`Zeigen Sie, dass \(x_n\ge\sqrt[k]{a}>0\) für alle \(n\in\mathbb N\) gilt.`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:4, auf:String.raw`Zeigen Sie, dass der Grenzwert \(x^*=\lim_{n\to\infty}x_n\) existiert.`, idee:"", schritte:[], merk:"" },
+      { k:"(c)", t:"", p:3, auf:String.raw`Zeigen Sie, dass schon \(x^*=\sqrt[k]{a}\) gelten muss.`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h6a4", hu:6, nr:4, t:"Häufungspunkte", u:"alle Häufungspunkte bestimmen", p:10, thema:"haeufung", sec:"C4", tools:[],
+    geg:String.raw`Bestimmen Sie die Menge aller Häufungspunkte der Folgen`,
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`\(a_n=|1-i^n|\) für alle \(n\in\mathbb N\);`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`\(b_n=(-1)^n\,\dfrac{(-1)^n+2n}{n}\) für alle \(n\in\mathbb N\).`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] }
+  ]},
+{ n:7, key:"h7", themen:"Häufungspunkte · bestimmte Divergenz · lim inf / lim sup · Cauchy-Folgen",
+  aufgaben:[
+  { id:"h7a1", hu:7, nr:1, t:"Häufungspunkte", u:"beweisen oder widerlegen", p:10, thema:"haeufung", sec:"C4", tools:[],
+    geg:String.raw`Beweisen oder widerlegen Sie die folgenden Aussagen:`,
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`Es gibt eine reelle divergente Folge \((a_n)_{n\in\mathbb N}\) mit genau einem Häufungspunkt.`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`Es gibt eine reelle beschränkte und divergente Folge \((a_n)_{n\in\mathbb N}\) mit genau einem Häufungspunkt.`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h7a2", hu:7, nr:2, t:"Bestimmt divergente Folgen", u:"Rechenregeln für Grenzwert ∞", p:10, thema:"cauchy", sec:"C5", tools:[],
+    geg:String.raw`Seien \((a_n)_{n\in\mathbb N}\) und \((b_n)_{n\in\mathbb N}\subseteq\mathbb R\) reelle Folgen. Zeigen Sie:`,
+    teile:[
+      { k:"(a)", t:"", p:3, auf:String.raw`Gilt \(\lim_{n\to\infty}a_n=0\) und \(a_n\neq0\) für alle \(n\in\mathbb N\), so folgt \(\lim_{n\to\infty}\frac1{|a_n|}=\infty\).`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:3, auf:String.raw`Gilt \(\lim_{n\to\infty}a_n=\infty\) und ist \((b_n)_{n\in\mathbb N}\) beschränkt, so folgt \(\lim_{n\to\infty}(a_n+b_n)=\infty\).`, idee:"", schritte:[], merk:"" },
+      { k:"(c)", t:"", p:4, auf:String.raw`Gilt \(\lim_{n\to\infty}a_n=\infty\), so folgt auch \(\lim_{k\to\infty}a_{n_k}=\infty\) für jede Teilfolge \((a_{n_k})_{k\in\mathbb N}\) von \((a_n)_{n\in\mathbb N}\).`,
+        hinweis:String.raw`Zeigen Sie, dass für eine streng monoton wachsende Indexfolge \((n_k)_{k\in\mathbb N}\) gilt: \(n_k\ge k\) für alle \(k\in\mathbb N\).`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h7a3", hu:7, nr:3, t:"Limes inferior und Limes superior", u:"zwei Rechenregeln", p:10, thema:"haeufung", sec:"C5", tools:[],
+    geg:String.raw`Es seien \((a_n)\), \((b_n)\) zwei beschränkte Folgen. Man zeige:`,
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`\(\displaystyle\limsup_{n\to\infty}(-a_n)=-\liminf_{n\to\infty}a_n\)`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`\(\displaystyle\limsup_{n\to\infty}(a_n+b_n)\le\limsup_{n\to\infty}a_n+\limsup_{n\to\infty}b_n\)`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h7a4", hu:7, nr:4, t:"Cauchy-Folgen", u:"rekursive Folge, Grenzwert bestimmen", p:10, thema:"cauchy", sec:"C6", tools:[],
+    teile:[ { k:"", t:"", p:10, auf:String.raw`Beweisen Sie, dass die Folge \[a_1:=1,\qquad a_{n+1}:=\frac{2+a_n}{1+a_n}\] eine Cauchy-Folge ist, folgern Sie daraus die Konvergenz der rekursiv definierten Folge und bestimmen Sie ihren Grenzwert.`, idee:"", schritte:[], merk:"" } ], fallen:[] }
+  ]}
 ];
+
+/* ---------- TESTATE ----------
+   hue = zugehörige Hausübungen. Das ist die EINZIGE Stelle, an der der Umfang eines Testats steht — zum Ändern nur diese Liste anpassen;
+   Kuchendiagramm, Aufgabenliste, Merkzettel und die Verweise auf der Übungsseite folgen automatisch. */
+const BLAETTER = T1_BLAETTER.concat(HU_4_7);
+const TESTATE = [
+  { n:1, title:"Testat 1", datum:"20.11.2026", hue:[1,2,3], status:"fertig" },
+  { n:2, title:"Testat 2", datum:"18.12.2026", hue:[4,5,6,7], vorlaeufig:true, status:"angelegt",
+    analyse:String.raw`<ul>
+      <li><b>Folgen sind der Schwerpunkt — 90 von 150 Punkten.</b> Konvergenz mit der \(\varepsilon\)-\(n_0\)-Definition nachweisen (HÜ 5 A4),
+        Standardgrenzwerte \(\sqrt[n]{a}\to1\) und \(\frac{a^n}{n!}\to0\), Rechnen mit Nullfolgen, monotone und beschränkte Folgen (Heron II),
+        Häufungspunkte bestimmen bzw. Aussagen dazu beweisen oder widerlegen, Regeln für \(\limsup\) und \(\liminf\), bestimmte Divergenz,
+        eine rekursive Folge als Cauchy-Folge.</li>
+      <li><b>Komplexe Zahlen — 30 Punkte.</b> Mengen in der Zahlenebene skizzieren, eine biquadratische Gleichung lösen, die Assoziativität nachrechnen.</li>
+      <li><b>Aus dem ersten Teil kehrt wieder:</b> Induktion (HÜ 4 A1 a und g, A3), AM-GM, Bernoulli und Archimedes (HÜ 4 A1 b und h), Supremum und Infimum (HÜ 4 A2).</li>
+      <li><b>Passende Vortragsübungen:</b> <a href="#/bereich/vortrag/vu-4">VÜ 4</a> (Suprema, Intervallschachtelung) zu HÜ 4 ·
+        <a href="#/bereich/vortrag/vu-5">VÜ 5</a> (komplexe Zahlen) zu HÜ 5 · <a href="#/bereich/vortrag/vu-6">VÜ 6</a> (Konvergenz und Divergenz) zu HÜ 5 A4 und HÜ 6 ·
+        <a href="#/bereich/vortrag/vu-7">VÜ 7</a> (Häufungspunkte, lim inf / lim sup, bestimmte Divergenz) zu HÜ 6 A4 und HÜ 7.</li>
+    </ul>` },
+  { n:3, title:"Testat 3", datum:"29.01.2027", hue:[], status:"folgt" }
+];
+TESTATE.forEach(t => {
+  const bl = BLAETTER.filter(b => t.hue.includes(b.n));
+  t.blaetter = bl.length ? bl : null;
+  t.sub = t.hue.length ? `Hausübungen ${t.hue[0]}–${t.hue[t.hue.length - 1]}${t.vorlaeufig ? " (voraussichtlich)" : ""}` : "Umfang noch offen";
+});
+function testatOfHue(n){ return TESTATE.find(x => x.hue.includes(n)) || null; }
+
 
 /* =========================================================================
    ABGELEITETE STRUKTUREN
    ========================================================================= */
-const ALL_TASKS = TESTATE.flatMap(t => (t.blaetter || []).flatMap(b => b.aufgaben.map(a => { a.testat = t.n; return a; })));
-const TASK_BY_ID = Object.fromEntries(ALL_TASKS.map(a => [a.id, a]));
-ALL_TASKS.forEach(a => {
-  a.short = `HÜ${a.hu} A${a.nr}`;
+Object.assign(TOOLS, window.TOOLS_PLUS || {});          /* weitere Werkzeuge aus website_data/stoff.js */
+const TOOL_SEC = window.TOOL_SEC || {};                 /* Werkzeug → Thema */
+const STOFF = window.STOFF || {};                       /* Inhalte der Themenseiten */
+const ALL_TASKS = TESTATE.flatMap(t => (t.blaetter || []).flatMap(b => b.aufgaben.map(a => { a.testat = t.n; return a; })));   /* Hausübungs-Aufgaben */
+const VU_TASKS = (window.VU_BLAETTER || []).flatMap(b => b.aufgaben.map(a => { a.vu = b.n; return a; }));                    /* Vortragsübungs-Aufgaben */
+const EVERY_TASK = ALL_TASKS.concat(VU_TASKS);
+const TASK_BY_ID = Object.fromEntries(EVERY_TASK.map(a => [a.id, a]));
+EVERY_TASK.forEach(a => {
+  a.short = a.vu ? `VÜ${a.vu} A${a.nr}` : `HÜ${a.hu} A${a.nr}`;
+  a.lab = a.vu ? `VÜ ${a.vu} · A${a.nr}` : `HÜ ${a.hu} · A${a.nr}`;
+  a.base = a.vu ? `#/vu/${a.vu}` : `#/testat/${a.testat}`;       /* Seite, auf der die Aufgabe steht */
   /* Werkzeuge, die nur an einem Schritt stehen, auch auf Aufgaben-Ebene führen (Werkzeugkasten, Mindmap, Suche) */
   a.teile.forEach(p => p.schritte.forEach(s => (s.w || []).forEach(k => { if(!a.tools.includes(k)) a.tools.push(k); })));
   a.tools = a.tools.filter(k => TOOLS[k] || (console.warn("Unbekanntes Werkzeug in", a.id, k), false));
-  if(!THEMEN.some(th => th.key === a.thema)) console.warn("Unbekanntes Thema in", a.id, a.thema);
+  if(!a.vu && !THEMEN.some(th => th.key === a.thema)) console.warn("Unbekanntes Thema in", a.id, a.thema);
 });
-const toolTestat = k => { const u = TOOL_USES[k]; return (u && u.length) ? TASK_BY_ID[u[0]].testat : 1; };
 const TOOL_USES = {};
-ALL_TASKS.forEach(a => a.tools.forEach(k => { (TOOL_USES[k] = TOOL_USES[k] || []).push(a.id); }));
+EVERY_TASK.forEach(a => a.tools.forEach(k => { (TOOL_USES[k] = TOOL_USES[k] || []).push(a.id); }));
+/* Wo steht die Karte eines Werkzeugs? Im Werkzeugkasten des Testats, sonst auf seiner Themenseite. */
+const toolHref = k => { const u = (TOOL_USES[k] || []).map(id => TASK_BY_ID[id]), h = u.find(a => !a.vu);
+  return h ? `#/testat/${h.testat}/w-${k}` : TOOL_SEC[k] ? `#/stoff/${TOOL_SEC[k]}/w-${k}` : u.length ? u[0].base : "#/"; };
 
 /* =========================================================================
    PRÜFSTAND (intern) — damit nichts doppelt geprüft wird. Regeln: website_data/WORKFLOW.md, Abschnitt „Prüfstand“.
-   Jede Inhalts-Einheit (Aufgabe "h1a2", Werkzeug "w:bernoulli") hat einen Hash über ihren Inhalt.
+   Jede Inhalts-Einheit (Hausübungs-Aufgabe "h1a2", Vortragsübungs-Aufgabe "v3a1", Werkzeug "w:bernoulli", Thema "s:B4") hat einen Hash über ihren Inhalt.
    VERIF[id] = [Hash bei letzter Prüfung, Hash bei letzter Generalprüfung]. Status ergibt sich automatisch:
      "g" generalgeprüft und seitdem unverändert · "v" verifiziert (nicht generalgeprüft) · "u" ungeprüft ODER seit der Prüfung geändert.
    Abgeleitete Ansichten (Kuchen, Merkzettel, Werkzeugkasten, Mindmap, Suche) erben den Status ihrer Einheiten und werden nie eigens geprüft.
    Konsole:  verifReport()            → was ist "u"? (nur das prüfen)
              verifStamp("v", [ids])   → neue VERIF-Zeile für geprüfte Einheiten (ohne ids: alle); "g" = Generalprüfung
    ========================================================================= */
-const VERIF_META = { v:"2026-12-01", g:"" };          /* Datum letzte Prüfung / letzte Generalprüfung */
+const VERIF_META = { v:"2026-12-02", g:"2026-12-02" };          /* Datum letzte Prüfung / letzte Generalprüfung */
 const VERIF = {
-  "h1a1":["cde881cc",""],"h1a2":["22208d1c",""],"h1a3":["db3cbdc5",""],"h1a4":["e82c232c",""],"h2a1":["8b685556",""],"h2a2":["13e9b325",""],"h2a3":["14a5b41d",""],"h2a4":["38ede59d",""],"h3a1":["89047519",""],"h3a2":["5d1a44dc",""],"h3a3":["d5ef87b3",""],"h3a4":["0da087c3",""],
-  "w:mengenops":["e5bca947",""],"w:koerper":["e4211797",""],"w:ninduktiv":["ba927bb6",""],"w:abbildung":["9f65d9b2",""],"w:bildurbild":["706cee23",""],"w:umkehr":["41e98b28",""],"w:abzaehlbar":["af1967eb",""],"w:supinf":["4b2576a0",""],"w:bem23":["f08c3fe0",""],"w:nminus1":["fd5333ad",""],"w:bernoulli":["c87a7300",""],"w:cantor":["1af661eb",""],"w:verkettung":["cbb8675e",""],"w:surjbild":["cbde126c",""],"w:archimedes":["6a600e41",""],"w:induktion":["5cc85f38",""],"w:induktionN0":["b48b70c8",""],"w:induktion2":["d9a17e05",""],"w:eindeutig":["c65aac12",""],"w:mengengleich":["5754ba70",""],"w:ringschluss":["65e81b01",""],"w:gegenbeispiel":["09c32026",""],"w:fallunterscheidung":["394268cd",""],"w:entwederoder":["a7a9f4b8",""],"w:testen":["8f6f92e8",""],"w:demorgan":["b0fb58a1",""],"w:abspalten":["1039204f",""],"w:ausklammern":["01f43a19",""],"w:ukette":["bb67a1ef",""],"w:umformen":["3f24e3db",""],"w:quaderg":["53e7b4dc",""],"w:mittel":["c0c445e9",""]
+  "h1a1":["cde881cc","cde881cc"],"h1a2":["04797a8b","04797a8b"],"h1a3":["db3cbdc5","db3cbdc5"],"h1a4":["e82c232c","e82c232c"],"h2a1":["8b685556","8b685556"],"h2a2":["13e9b325","13e9b325"],"h2a3":["14a5b41d","14a5b41d"],"h2a4":["38ede59d","38ede59d"],"h3a1":["89047519","89047519"],"h3a2":["68cb0da5","68cb0da5"],"h3a3":["d5ef87b3","d5ef87b3"],"h3a4":["4da6ae95","4da6ae95"],"h4a1":["d1ec2877","d1ec2877"],"h4a2":["16cb3446","16cb3446"],"h4a3":["f805252f","f805252f"],"h5a1":["90dbd044","90dbd044"],"h5a2":["c8de294c","c8de294c"],"h5a3":["85461a30","85461a30"],"h5a4":["4c2425b3","4c2425b3"],"h6a1":["6fc606c9","6fc606c9"],"h6a2":["2f4f100f","2f4f100f"],"h6a3":["96e8a5d8","96e8a5d8"],"h6a4":["67ae0023","67ae0023"],"h7a1":["0c78941e","0c78941e"],"h7a2":["0ea68f55","0ea68f55"],"h7a3":["aaea6d75","aaea6d75"],"h7a4":["6a82b076","6a82b076"],
+  "v1a1":["eafb3cdc","eafb3cdc"],"v1a2":["87569110","87569110"],"v2a1":["e8cdbd0c","e8cdbd0c"],"v2a2":["aabfc85e","aabfc85e"],"v2a3":["90a8b60a","90a8b60a"],"v2a4":["de19d5a4","de19d5a4"],"v3a1":["071431ff","071431ff"],"v3a2":["26776397","26776397"],"v3a3":["521b3034","521b3034"],"v4a1":["d60a783d","d60a783d"],"v4a2":["e52cae7e","e52cae7e"],"v4a3":["d3994f66","d3994f66"],"v4a4":["2c128ad8","2c128ad8"],"v5a1":["516f3909","516f3909"],"v5a2":["46ced02d","46ced02d"],"v6a1":["4ea9413e","4ea9413e"],"v7a1":["47e64547","47e64547"],"v7a2":["4765ff59","4765ff59"],"v7a3":["56f8d877","56f8d877"],"v7a4":["cb947bd9","cb947bd9"],
+  "w:mengenops":["e5bca947","e5bca947"],"w:koerper":["e24532e3","e24532e3"],"w:ninduktiv":["ba927bb6","ba927bb6"],"w:abbildung":["9f65d9b2","9f65d9b2"],"w:bildurbild":["706cee23","706cee23"],"w:umkehr":["41e98b28","41e98b28"],"w:abzaehlbar":["af1967eb","af1967eb"],"w:supinf":["4b2576a0","4b2576a0"],"w:bem23":["7a58b0d4","7a58b0d4"],"w:nminus1":["fd5333ad","fd5333ad"],"w:bernoulli":["3227376d","3227376d"],"w:cantor":["1af661eb","1af661eb"],"w:verkettung":["cbb8675e","cbb8675e"],"w:surjbild":["cbde126c","cbde126c"],"w:archimedes":["7f3d4276","7f3d4276"],"w:induktion":["5cc85f38","5cc85f38"],"w:induktionN0":["ad0c797b","ad0c797b"],"w:induktion2":["d9a17e05","d9a17e05"],"w:eindeutig":["c65aac12","c65aac12"],"w:mengengleich":["5754ba70","5754ba70"],"w:ringschluss":["65e81b01","65e81b01"],"w:gegenbeispiel":["09c32026","09c32026"],"w:fallunterscheidung":["394268cd","394268cd"],"w:entwederoder":["a7a9f4b8","a7a9f4b8"],"w:testen":["8f6f92e8","8f6f92e8"],"w:demorgan":["b0fb58a1","b0fb58a1"],"w:abspalten":["1039204f","1039204f"],"w:ausklammern":["01f43a19","01f43a19"],"w:ukette":["bb67a1ef","bb67a1ef"],"w:umformen":["3f24e3db","3f24e3db"],"w:quaderg":["53e7b4dc","53e7b4dc"],"w:mittel":["c0c445e9","c0c445e9"],"w:wahrheit":["57152d5f","57152d5f"],"w:ordnung":["403e272d","403e272d"],"w:summe":["e46afbe7","e46afbe7"],"w:binom":["5457d8d7","5457d8d7"],"w:intervallsch":["320f6c06","320f6c06"],"w:kompl":["f3c3934f","f3c3934f"],"w:konvdef":["0420b238","0420b238"],"w:teilfolge":["6fd444af","6fd444af"],"w:hp":["2457c291","2457c291"],"w:limsup":["7ae228ae","7ae228ae"],"w:bestdiv":["34391a51","34391a51"],"w:cauchy":["fde5f09c","fde5f09c"],"w:betrag":["5910cdd5","5910cdd5"],"w:potmono":["53041159","53041159"],"w:geosumme":["3bbbfdbb","3bbbfdbb"],"w:pascal":["9dcf1bc3","9dcf1bc3"],"w:binomsatz":["ee5d7eec","ee5d7eec"],"w:wohlordnung":["3aa05583","3aa05583"],"w:supchar":["dc16d696","dc16d696"],"w:maxsup":["1658ebe2","1658ebe2"],"w:supsumme":["ba405b1e","ba405b1e"],"w:dicht":["279b41a0","279b41a0"],"w:wurzel2":["e5e70c92","e5e70c92"],"w:komplbetrag":["886d3157","886d3157"],"w:konvbeschr":["9b2a21e1","9b2a21e1"],"w:indexshift":["1bc1cb2b","1bc1cb2b"],"w:grenzwertsaetze":["190b746d","190b746d"],"w:quetsch":["c6b3096d","c6b3096d"],"w:grenzmono":["b32d2b01","b32d2b01"],"w:monokonv":["6fdfe227","6fdfe227"],"w:bw":["ab47dee0","ab47dee0"],"w:widerspruch":["b1b9b9d2","b1b9b9d2"],"w:epswahl":["fb545ab7","fb545ab7"],"w:rekkonstr":["c2759489","c2759489"],"w:quantoren":["1e531419","1e531419"],"w:summenregeln":["cc7be576","cc7be576"],"w:pq":["874f5078","874f5078"],"w:faktor":["3c54cfc5","3c54cfc5"],
+  "s:A1":["797d341a","797d341a"],"s:A2":["d07407a9","d07407a9"],"s:A3":["cb2ad674","cb2ad674"],"s:A4":["c155d8d9","c155d8d9"],"s:A5":["8c384c1b","8c384c1b"],"s:B1":["2357ff7b","2357ff7b"],"s:B2":["81086277","81086277"],"s:B3":["f597b10c","f597b10c"],"s:B4":["fdcef54d","fdcef54d"],"s:B5":["41d951fb","41d951fb"],"s:B6":["507507f1","507507f1"],"s:B7":["177021d6","177021d6"],"s:C1":["0e389e67","0e389e67"],"s:C2":["9d72fb35","9d72fb35"],"s:C3":["534d58fc","534d58fc"],"s:C4":["c5e9e3aa","c5e9e3aa"],"s:C5":["31278530","31278530"],"s:C6":["7f140b66","7f140b66"]
 };
 function vhash(s){ let h = 0x811c9dc5; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, "0"); }
 const VUNITS = {};
-ALL_TASKS.forEach(a => { VUNITS[a.id] = vhash(JSON.stringify([a.t, a.u, a.p, a.geg, a.hinweis, a.kern, a.box, a.ergebnis, a.teile, a.fallen])); });
+EVERY_TASK.forEach(a => { VUNITS[a.id] = vhash(JSON.stringify([a.t, a.u, a.p, a.geg, a.hinweis, a.kern, a.box, a.ergebnis, a.teile, a.fallen])); });
 Object.entries(TOOLS).forEach(([k,x]) => { VUNITS["w:" + k] = vhash(JSON.stringify([x.typ, x.n, x.d])); });
+Object.entries(STOFF).forEach(([k,x]) => { VUNITS["s:" + k] = vhash(JSON.stringify(x)); });
 function vstatus(id){ const r = VERIF[id], h = VUNITS[id]; return !r ? "u" : r[1] === h ? "g" : r[0] === h ? "v" : "u"; }
 function verifReport(){ const c = { g:[], v:[], u:[] }; Object.keys(VUNITS).forEach(id => c[vstatus(id)].push(id)); return c; }
 function verifStamp(mode, ids){
@@ -1553,7 +1669,7 @@ for(const ch of SKRIPT){
     for(const su of (se.subs||[])){ su.ch = ch; su.parent = se; SK_FLAT.push(su); SK_BY_ID[su.id] = su; }
   }
 }
-function secTasks(id, deep){ return ALL_TASKS.filter(a => a.sec===id || (deep && a.sec.startsWith(id+"."))); }
+function secTasks(id){ return EVERY_TASK.filter(a => a.sec === id); }       /* Hausübungen UND Vortragsübungen zu einem Thema */
 
 /* =========================================================================
    ENGINE
@@ -1575,7 +1691,7 @@ function crumbs(items){
 }
 function taskLink(id){
   const a = TASK_BY_ID[id];
-  return `<a class="tl" href="#/testat/${a.testat}/a-${a.id}"><span class="tlb">HÜ ${a.hu} · A${a.nr}</span><span>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</span></a>`;
+  return `<a class="tl" href="${a.base}/a-${a.id}"><span class="tlb">${a.lab}</span><span>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</span></a>`;
 }
 
 /* ---------- Hausübungen: 4 feste Slots + explizit markierte Nachträge ----------
@@ -1674,33 +1790,33 @@ function RadialMap(svg, opts){
   };
 }
 function kapitelTree(){
-  return { label:"Analysis 1", sub:"Skript · 3 Kapitel", color:"var(--accent)",
+  return { label:"Analysis 1", sub:"Stoff · 3 Teile", color:"var(--accent)",
     children: SKRIPT.map(ch => ({
-      label:`Kap. ${ch.id} · ${ch.short}`, sub:`${ch.sections.length} Abschnitte`, color:ch.col,
+      label:`Teil ${ch.id} · ${ch.short}`, sub:`${ch.sections.length} Abschnitte`, color:ch.col,
       children: ch.sections.map(se => {
         const nt = secTasks(se.id, true).length;
-        const node = { label:`${se.id} ${se.title}`, color:ch.col, sub: nt ? `${nt} Aufg. · folgt` : "folgt" };
+        const node = { label:`${se.id} ${se.title}`, color:ch.col, sub: nt ? `${nt} Aufgaben` : (STOFF[se.id] ? "Stoff" : "folgt") };
         if(se.subs){
           node.sub = `${se.subs.length} Unterabschnitte` + (nt ? ` · ${nt} Aufg.` : "");
-          node.children = [{ label:`Abschnitt ${se.id} öffnen`, sub:"Übersicht →", color:ch.col, href:`#/skript/${se.id}` }]
+          node.children = [{ label:`Abschnitt ${se.id} öffnen`, sub:"Übersicht →", color:ch.col, href:`#/stoff/${se.id}` }]
             .concat(se.subs.map(su => {
               const k = secTasks(su.id).length;
-              return { label:`${su.id} ${su.title}`, sub: k ? `${k} Aufg. · folgt` : "folgt", color:ch.col, href:`#/skript/${su.id}` };
+              return { label:`${su.id} ${su.title}`, sub: k ? `${k} Aufg. · folgt` : "folgt", color:ch.col, href:`#/stoff/${su.id}` };
             }));
-        } else node.href = `#/skript/${se.id}`;
+        } else node.href = `#/stoff/${se.id}`;
         return node;
       })
     }))
   };
 }
 function typTree(){
-  return { label:"Werkzeuge nach Typ", sub:"bisher aus Testat 1", color:"var(--accent)",
+  return { label:"Werkzeuge nach Typ", sub:"Definitionen · Sätze · Techniken · Regeln", color:"var(--accent)",
     children: TYPEN.map(ty => {
       const items = Object.entries(TOOLS).filter(([,t]) => t.typ===ty.key);
       return { label:ty.label, sub:`${items.length} Werkzeuge`, color:ty.col,
         children: items.map(([k,t]) => {
           const u = TOOL_USES[k] || [];
-          return { label:t.n, color:ty.col, href:`#/testat/${toolTestat(k)}/w-${k}`,
+          return { label:t.n, color:ty.col, href:toolHref(k),
             sub: u.length<=2 ? u.map(id => TASK_BY_ID[id].short).join(" · ") : `${u.length} Aufgaben` };
         }) };
     })
@@ -1738,28 +1854,29 @@ const HGROUP = { logik:0, induktion:0, mengen:1, abzaehlbar:1, koerper:2, unglei
 function renderHome(){
   let h = `<section class="hero"><h1>Übersicht Analysis 1 <span class="sem">[W26/27]</span></h1>
     <p>Lienstromberg · Uni Stuttgart. Oben nach <b>Bereich</b> einsteigen, darunter <b>Hands-on-Themen</b>, <b>Mindmaps</b> und das
-    <b>Skript chronologisch</b>. Fertig ausgearbeitet ist bisher <a href="#/testat/1">Testat 1</a> — der Rest ist das Gerüst, das nach und nach gefüllt wird.</p></section>`;
+    <b>Stoff nach Themen</b>. Ausgearbeitet sind <a href="#/testat/1">Testat 1</a>, alle <a href="#/bereich/vortrag">Vortragsübungen</a> und der Stoff; <a href="#/testat/2">Testat 2</a> ist angelegt.
+    Aufgaben, Werkzeuge und Themen verweisen aufeinander.</p></section>`;
 
   h += `<h2 class="sechead">🎯 Nach Bereich</h2><div class="areas">` + BEREICHE.map(b =>
     `<a class="area ${b.cls}" href="#/bereich/${b.key}"><span class="badge">${b.badge}</span><span class="ai">${b.icon}</span>
       <span class="at">${b.title}</span><span class="as">${b.tag}</span></a>`).join("") + `</div>`;
 
   h += `<h2 class="sechead">⚡ Schnellzugriff — Hands-on-Themen</h2>
-    <p class="sub">Spickzettel zum Rechnen & Beweisen — noch Gerüst. Wo schon Aufgaben aus Testat 1 passen, sind sie verlinkt (Zahl rechts).</p>
+    <p class="sub">Einstieg nach Fertigkeit: jeweils Stoff, Werkzeuge und alle passenden Aufgaben aus Vortrags- und Hausübungen (Zahl rechts).</p>
     <div class="hleg">${HGROUPS.map(g => `<span><i style="--hc:${g[1]}"></i>${g[0]}</span>`).join("")}</div>
     <div class="htiles">` + HANDSON.map(t => {
-      const n = t.seen.length;
+      const n = t.secs.reduce((k, id) => k + secTasks(id).length, 0);
       return `<a class="htile" style="--hc:${HGROUPS[HGROUP[t.key] || 0][1]}" href="#/ref/${t.key}"><span class="hi">${t.icon}</span>
         <span class="hb"><span class="ht">${t.title}</span><small>${t.tag}</small></span>
         <span class="hs ${n?"has":""}">${n ? n+" Aufg." : "folgt"}</span></a>`;
     }).join("") + `</div>`;
 
   h += `<h2 class="sechead">🧠 Mindmaps</h2>
-    <p class="sub"><b>Nach Kapitel</b>: Skript-Struktur zum Durchklicken. <b>Nach Typ</b>: alle Werkzeuge (Definitionen, Sätze, Beweistechniken, Rechentricks) —
-    bisher aus Testat 1, wächst mit.</p>
+    <p class="sub"><b>Nach Thema</b>: die Stoffgliederung zum Durchklicken. <b>Nach Typ</b>: alle Werkzeuge (Definitionen, Sätze, Beweistechniken, Rechentricks) —
+    aus Testaten, Vortragsübungen und Stoff.</p>
     <div class="mapbox">
       <div class="mapbar">
-        <div class="seg" id="mmseg"><button data-m="kapitel">📚 Nach Kapitel</button><button data-m="typ">🧰 Nach Typ</button></div>
+        <div class="seg" id="mmseg"><button data-m="kapitel">📚 Nach Thema</button><button data-m="typ">🧰 Nach Typ</button></div>
         <button class="btn sm" id="mmback" disabled>← zurück</button>
         <span class="mmcrumb" id="mmcrumb"></span>
       </div>
@@ -1767,27 +1884,66 @@ function renderHome(){
       <div class="maphint">Ast anklicken: eine Ebene tiefer · Mitte anklicken: zurück · Blätter öffnen die zugehörige Seite</div>
     </div>`;
 
-  h += `<h2 class="sechead">📚 Skript chronologisch</h2>
-    <p class="sub">Gerüst nach dem Inhaltsverzeichnis (Stand 28.11.2026). Pro Abschnitt geplant: Kernidee · Definitionen & Sätze · in Worten · Beispiel · Klausur-Falle.
-    Grüne Zahl = passende, schon ausgearbeitete Aufgaben.</p>
+  h += `<h2 class="sechead">📚 Stoff nach Themen</h2>
+    <p class="sub">Eigene Gliederung des Stoffs in drei Teilen. Pro Thema: Kernidee · Definitionen & Sätze in Worten · Beispiele · typische Fallen · Werkzeuge.
+    Grüne Zahl = passende Aufgaben aus Vortrags- und Hausübungen.</p>
     <div class="chlist">` + SKRIPT.map(ch => {
       const row = (s, sub) => {
         const nt = secTasks(s.id).length;
-        return `<a class="secrow${sub?" sub":""}" href="#/skript/${s.id}"><span class="snum">${s.id}</span><span class="stt">${s.title}</span>`
-          + (nt ? `<span class="sx">📝 ${nt}</span>` : "") + `<span class="sst">folgt</span></a>`;
+        return `<a class="secrow${sub?" sub":""}" href="#/stoff/${s.id}"><span class="snum">${s.id}</span><span class="stt">${s.title}</span>`
+          + (nt ? `<span class="sx">📝 ${nt}</span>` : "") + (STOFF[s.id] ? "" : `<span class="sst">folgt</span>`) + `</a>`;
       };
       const rows = ch.sections.map(se => row(se,false) + (se.subs||[]).map(su => row(su,true)).join("")).join("");
       const cnt = ch.sections.reduce((k,se) => k + 1 + (se.subs ? se.subs.length : 0), 0);
       return `<details class="chblock" open style="--c:${ch.col}"><summary><span class="chnum">${ch.id}</span>
         <span class="cht">${ch.title}</span><span class="chc">${cnt} Abschnitte</span></summary><div class="secrows">${rows}</div></details>`;
-    }).join("") + `<div class="note">Weitere Kapitel werden ergänzt, sobald das Skript im Semester wächst.</div></div>`;
+    }).join("") + `<div class="note">Weitere Themen kommen dazu, sobald der Stoff im Semester wächst.</div></div>`;
 
   app.innerHTML = h;
   typeset(app);
   initMindmap();
 }
 
+function ueTestatLink(u){
+  const t = testatOfHue(u.n);
+  if(!t) return `<div class="todo">Noch keinem Testat zugeordnet</div>`;
+  return `<a class="go" href="#/testat/${t.n}/b-h${u.n}">${t.status === "fertig" ? "Ausarbeitung in " + t.title : "Gehört " + (t.vorlaeufig ? "voraussichtlich " : "") + "zu " + t.title} (${t.datum}) →</a>`;
+}
+
 /* ---------- Bereiche ---------- */
+function vuFiles(v, cls){                       /* Dateien einer Vortragsübung: Aufgaben · Lösung · Tafelbilder */
+  const cell = (f, nr, c, ic, lab) => f
+    ? `<a class="slot on ${c}" href="${fileHref(f)}" target="_blank" rel="noopener" title="${esc(f)}"><span class="sn">${nr}</span><span class="si">${ic}</span><span class="sl">${lab}</span></a>`
+    : `<span class="slot off" aria-disabled="true"><span class="sn">${nr}</span><span class="si">${ic}</span><span class="sl">${lab}</span><small>fehlt</small></span>`;
+  return `<div class="slots${cls ? " " + cls : ""}" style="grid-template-columns:repeat(2,minmax(0,1fr))">${cell(v.blatt,1,"s-aufgabe","📄","Aufgaben")}${cell(v.loesung,2,"s-aufschrieb","✅","Lösung")}</div>` +
+    ((v.tafel && v.tafel.length) ? `<div class="tafel"><span>Tafelbilder:</span>${v.tafel.map((p,i) => fileLink(p, String(i+1), "tf")).join("")}</div>` : "");
+}
+function renderVu(n){
+  const v = VT.find(x => String(x.n) === String(n));
+  if(!v){ renderBereich("vortrag"); return; }
+  const ts = VU_TASKS.filter(a => a.vu === v.n), i = VT.indexOf(v), prev = VT[i-1], next = VT[i+1];
+  let h = crumbs([["#/","Übersicht"],["#/bereich/vortrag","Vortragsübung"],[null,`VÜ ${v.n}`]]) +
+    `<div class="titlebar vt"><div class="ic">🗣️</div><h1>Vortragsübung ${v.n} <span class="h1sub">— ${v.themen.join(" · ")}</span></h1>${v.datum ? `<span class="pill">${v.datum}</span>` : ""}</div>
+     <p class="lead">Kompakt zum Einprägen: <b>Aufgabe</b> (sinngemäß wie auf dem Blatt) → <b>Idee</b> in einem Satz → <b>Schlüsselschritte</b> → <b>Merksatz</b>.
+       Der Weg folgt der Musterlösung der Modulbetreuenden; die vollständige Fassung ist hier verlinkt.</p>` + vuFiles(v, "vuf");
+  if(ts.length){
+    h += `<div class="tbar"><button class="btn" id="btnFold">▸ Alle Aufgaben aufklappen</button>
+        <div class="jump"><span class="jg"><b>VÜ ${v.n}</b>${ts.map(a => `<a href="${a.base}/a-${a.id}" title="${esc(a.t)}">A${a.nr}</a>`).join("")}</span></div></div>` +
+      ts.map(renderTask).join("");
+    const vc = { g:0, v:0, u:0 };
+    ts.forEach(a => { vc[vstatus(a.id)]++; });
+    h += `<p class="vfoot">Prüfstand der Aufgaben: ${vc.v} ✓ verifiziert · ${vc.g} ✓✓ generalgeprüft · ${vc.u} ? ungeprüft/geändert</p>`;
+  } else h += `<div class="note">Zu dieser Vortragsübung gibt es noch keine Ausarbeitung — Aufgabenblatt und Lösung sind oben verlinkt.</div>`;
+  h += `<div class="pn">${prev ? `<a href="#/vu/${prev.n}">← Vortragsübung ${prev.n}</a>` : "<span></span>"}${next ? `<a href="#/vu/${next.n}">Vortragsübung ${next.n} →</a>` : "<span></span>"}</div>`;
+  app.innerHTML = h;
+  typeset(app);
+  const fb = document.getElementById("btnFold");
+  if(fb) fb.addEventListener("click", () => {
+    const ds = [...document.querySelectorAll("details.task")], anyOpen = ds.some(d => d.open);
+    ds.forEach(d => { d.open = !anyOpen; });
+    fb.textContent = anyOpen ? "▸ Alle Aufgaben aufklappen" : "▾ Alle Aufgaben zuklappen";
+  });
+}
 function renderBereich(key){
   const b = BEREICHE.find(x => x.key===key);
   if(!b){ renderHome(); return; }
@@ -1795,15 +1951,13 @@ function renderBereich(key){
     `<div class="titlebar ${b.cls}"><div class="ic">${b.icon}</div><h1>${b.title}</h1></div>`;
   if(key==="vortrag"){
     h += `<p class="lead">Die Vortragsübungen wiederholen und vertiefen den Vorlesungsstoff — ihr Inhalt zählt zum Prüfungsstoff.
-      Hier liegt das Material je Termin; Ausarbeitungen folgen. <span class="pill">🚧 Gerüst</span></p><div class="matgrid">` +
+      Zu jedem Termin: Aufgabenblatt, Lösung der Modulbetreuenden und eine kompakte Ausarbeitung. Die Testate finden ebenfalls in der Vortragsübung statt.</p><div class="matgrid">` +
       VT.map(v => {
-        if(v.missing) return `<div class="matcard dim"><div class="mct">Vortragsübung ${v.n}</div>
-          <div class="none">Material liegt noch nicht im Ordner <code>Vortragsuebung/</code>.</div><div class="todo">🚧 folgt</div></div>`;
-        const tafel = v.tafel ? `<div class="tafel"><span>🖼 Tafelbilder:</span>${v.tafel.map((p,i) => fileLink(p, String(i+1), "tf")).join("")}</div>` : "";
-        return `<div class="matcard"><div class="mct">Vortragsübung ${v.n}<span class="date">${v.datum}</span></div>
+        const k = VU_TASKS.filter(a => a.vu === v.n).length;
+        return `<div class="matcard" id="vu-${v.n}"><div class="mct">Vortragsübung ${v.n}${v.datum ? `<span class="date">${v.datum}</span>` : ""}</div>
           <ul class="topics">${v.themen.map(t => `<li>${t}</li>`).join("")}</ul>
-          <div class="mcl">${v.files.map(([p,l]) => fileLink(p,l)).join("")}</div>${tafel}
-          <div class="todo">🚧 Ausarbeitung folgt</div></div>`;
+          ${vuFiles(v)}
+          ${k ? `<a class="go" href="#/vu/${v.n}">Zur Ausarbeitung (${k} Aufgabe${k > 1 ? "n" : ""}) →</a>` : `<div class="todo">Ausarbeitung folgt</div>`}</div>`;
       }).join("") + `</div>`;
   } else if(key==="uebung"){
     const nN = UE.reduce((k,u) => k + (u.nachtrag ? u.nachtrag.length : 0), 0);
@@ -1815,14 +1969,14 @@ function renderBereich(key){
       UE.map(u => `<div class="matcard" id="hu-${u.n}"><div class="mct">Hausübung ${u.n}${u.datum ? `<span class="date">Abgabe ${u.datum}</span>` : ""}${(u.nachtrag && u.nachtrag.length) ? `<span class="ntag">➕ Nachtrag</span>` : ""}</div>
         <ul class="topics">${u.themen.map(t => `<li>${t}</li>`).join("")}</ul>
         ${slotGrid(u)}
-        ${u.testat ? `<a class="go" href="#/testat/${u.testat}/b-h${u.n}">✅ Saubere Ausarbeitung in Testat ${u.testat} →</a>` : `<div class="todo">🚧 Ausarbeitung folgt</div>`}</div>`).join("") + `</div>`;
+        ${ueTestatLink(u)}</div>`).join("") + `</div>`;
   } else if(key==="testate"){
-    h += `<p class="lead">Pro Testat: alle Aufgaben des zugehörigen Materials sauber gelöst — mit den benutzten Werkzeugen, dem Plan in Worten und typischen Fallen.</p>
-      <div class="testgrid">` + TESTATE.map(t => t.status==="fertig"
-        ? `<a class="tbig ok" href="#/testat/${t.n}"><div class="tn">${t.title}</div><div class="ts">${t.sub}</div>
-            <div class="tstats"><span>${ALL_TASKS.length} Aufgaben</span><span>${Object.keys(TOOLS).length} Werkzeuge</span></div>
-            <div class="tgo">Zur Ausarbeitung →</div></a>`
-        : `<div class="tbig todo"><div class="tn">${t.title}</div><div class="ts">${t.sub}</div><div class="tgo">🚧 folgt</div></div>`).join("") + `</div>`;
+    h += `<p class="lead">Die Testate finden in der Vortragsübung statt und fragen genau die Aufgaben der zugehörigen Hausübungen ab.</p>
+      <div class="testgrid">` + TESTATE.map(t => t.blaetter
+        ? `<a class="tbig ok" href="#/testat/${t.n}"><div class="tn">${t.title}</div><div class="ts">${t.datum} · ${t.sub}</div>
+            <div class="tstats"><span>${testatTasks(t).length} Aufgaben</span><span>${t.status === "fertig" ? "ausgearbeitet" : "Aufgaben & Analyse — Lösungen folgen"}</span></div>
+            <div class="tgo">${t.status === "fertig" ? "Zur Ausarbeitung →" : "Zur Übersicht →"}</div></a>`
+        : `<div class="tbig todo"><div class="tn">${t.title}</div><div class="ts">${t.datum} · ${t.sub}</div><div class="tgo">folgt</div></div>`).join("") + `</div>`;
   } else {
     const blocks = [["📅","Termin & Infos","Datum, Ort, Hilfsmittel, Zulassung über die Testate"],
                     ["🗺️","Klausur-Fahrplan","Welche Themen wie oft drankommen · Lernreihenfolge"],
@@ -1851,6 +2005,7 @@ function renderWK(t){
       items.map(([k,x]) => `<div class="wkcard" id="w-${k}" style="--c:${ty.col}"><div class="wn">${x.n}</div><div class="wd">${x.d}</div>
         <div class="wu">${used(k).map(id => `<a href="#/testat/${t.n}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div></div>`).join("") + `</div>`;
   }).join("");
+  if(!total) return "";
   return `<details class="wk" id="wk"><summary>🧰 Werkzeugkasten ${t.title} — alle ${total} Werkzeuge auf einen Blick
     <small>nach Typ sortiert · mit Sprung zu den Aufgaben</small></summary><div class="wkbody">${groups}</div></details>`;
 }
@@ -1965,7 +2120,7 @@ function renderMerkzettel(t){
     return `<div class="mzt"><a class="mztn" href="#/testat/${t.n}/a-${a.id}">A${a.nr}</a><div class="mzc">
       <div class="mztt">${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</div>
       ${lead ? `<div class="mzlead">${lead}</div>` : ""}` +
-      a.teile.map(p => `<div class="mzl">${p.k ? `<span class="mzk">${p.k}</span>` : ""}<span class="mzx">${a.teile.length > 1 ? `<i class="mzpt">${p.t}:</i> ` : ""}${p.merk}</span></div>`).join("") +
+      a.teile.filter(p => p.merk).map(p => `<div class="mzl">${p.k ? `<span class="mzk">${p.k}</span>` : ""}<span class="mzx">${a.teile.length > 1 ? `<i class="mzpt">${p.t}:</i> ` : ""}${p.merk}</span></div>`).join("") + (a.teile.some(p => p.merk) ? "" : `<div class="mzl"><span class="tu">Ausarbeitung folgt</span></div>`) +
     `</div></div>`; }).join("") + `</div>`).join("");
   return `<details class="wk mz" id="mz"><summary>📝 Merkzettel — jede Aufgabe in wenigen Zeilen
     <small>Leitgedanke und Beweis-Skelett zum Wiederholen kurz vor dem Testat</small></summary><div class="wkbody mzbody">${blocks}</div></details>`;
@@ -2047,7 +2202,7 @@ function renderTeil(a, p){
         ${(s.w && s.w.length) ? `<div class="swz">${s.w.map(k => wchip(k, true)).join("")}</div>` : ""}</div>
       <div class="sb rvw"><div class="rvi">${vert(s.b)}</div></div></li>`).join("");
   return `<details class="teil" id="${teilId(a,p)}" open>
-    <summary><span class="tk">${p.k || "Lösung"}</span><h4>${p.t}</h4><span class="tp">${p.p} P</span></summary>
+    <summary><span class="tk">${p.k || "Lösung"}</span><h4>${p.t}</h4>${p.p != null ? `<span class="tp">${p.p} P</span>` : ""}</summary>
     <div class="teilb">
       ${p.idee ? `<div class="idee rv"><div class="il">Idee</div>${RV(p.idee)}</div>` : ""}
       ${(p.fig && FIGS[p.fig]) ? `<div class="rv">${RV(FIGS[p.fig]())}</div>` : ""}
@@ -2062,23 +2217,25 @@ function renderTask(a){
   const hint = x => x ? `<div class="hint"><b>Hinweis:</b> ${x}</div>` : "";
   let q = a.geg ? `<p class="geg">${a.geg}</p>` : "";
   q += a.teile.length > 1
-    ? `<ol class="qparts">${a.teile.map(p => `<li><a class="qk" href="#/testat/${a.testat}/${teilId(a,p)}" title="zur Lösung von ${esc(p.k)}">${p.k}</a>
-        <div class="qt">${p.auf}${hint(p.hinweis)}</div><span class="qp">${p.p} P</span></li>`).join("")}</ol>`
+    ? `<ol class="qparts">${a.teile.map(p => `<li><a class="qk" href="${a.base}/${teilId(a,p)}" title="zur Lösung von ${esc(p.k)}">${p.k}</a>
+        <div class="qt">${p.auf}${hint(p.hinweis)}</div>${p.p != null ? `<span class="qp">${p.p} P</span>` : ""}</li>`).join("")}</ol>`
     : `<div class="qt">${a.teile[0].auf}</div>${hint(a.teile[0].hinweis)}`;
   q += hint(a.hinweis);
-  return `<details class="task" id="a-${a.id}" data-thema="${a.thema}">
-    <summary class="task-h"><span class="tnum">HÜ ${a.hu} · A${a.nr}</span><h3>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</h3>
-      <button type="button" class="tthema" data-thema="${a.thema}" title="Nur Aufgaben zu diesem Thema zeigen"><i class="sw" style="background:var(--s${th.slot})"></i>${th.short || th.label}</button>
-      <span class="pts">${a.p} P</span>${vbadge(a.id)}</summary>
+  const solved = a.teile.some(p => p.schritte.length);
+  return `<details class="task" id="a-${a.id}" data-thema="${a.thema || ""}">
+    <summary class="task-h"><span class="tnum">${a.lab}</span><h3>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</h3>
+      ${a.thema ? `<button type="button" class="tthema" data-thema="${a.thema}" title="Nur Aufgaben zu diesem Thema zeigen"><i class="sw" style="background:var(--s${th.slot})"></i>${th.short || th.label}</button>` : ""}
+      ${a.p != null ? `<span class="pts">${a.p} P</span>` : ""}${vbadge(a.id)}</summary>
     <div class="taskb">
-      <div class="tctl"><button type="button" class="btn sm" data-act="recall">Abfrage-Modus</button><button type="button" class="btn sm" data-act="fold">Lösungen einklappen</button></div>
+      ${solved ? `<div class="tctl"><button type="button" class="btn sm" data-act="recall">Abfrage-Modus</button><button type="button" class="btn sm" data-act="fold">Lösungen einklappen</button></div>` : ""}
       <section class="tq"><div class="lbl">Aufgabe</div>${q}</section>
       ${a.box ? `<div class="mbox">${a.box}</div>` : ""}
       ${(a.fig && FIGS[a.fig]) ? `<div class="rv">${RV(FIGS[a.fig]())}</div>` : ""}
-      ${a.teile.map(p => renderTeil(a, p)).join("")}
+      ${solved ? a.teile.filter(p => p.schritte.length).map(p => renderTeil(a, p)).join("") : `<div class="todo">Lösung folgt — bisher steht hier nur die Aufgabe im Wortlaut des Blattes.</div>`}
       ${a.ergebnis ? `<div class="erg rv"><div class="lbl">Ergebnis auf einen Blick</div>${RV(a.ergebnis)}</div>` : ""}
       ${a.kern ? `<div class="kern"><div class="lbl">Kernidee</div>${a.kern}</div>` : ""}
-      <div class="fwz"><div class="lbl">Werkzeuge</div><div class="twz">${a.tools.map(k => wchip(k)).join("")}</div></div>
+      ${a.tools.length ? `<div class="fwz"><div class="lbl">Werkzeuge</div><div class="twz">${a.tools.map(k => wchip(k)).join("")}</div></div>` : ""}
+      ${SK_BY_ID[a.sec] ? `<div class="fsec"><span class="lbl">Stoff dazu</span><a href="#/stoff/${a.sec}">${a.sec} · ${SK_BY_ID[a.sec].title} →</a></div>` : ""}
       ${(a.fallen && a.fallen.length) ? `<div class="falle"><div class="lbl">Typische Fallen</div><ul>${a.fallen.map(f => `<li>${f}</li>`).join("")}</ul></div>` : ""}
       <div class="tend"><button type="button" class="btn sm" data-act="top">↑ nach oben</button></div>
     </div></details>`;
@@ -2108,16 +2265,17 @@ function renderTestat(n){
   TFILTER = null;
   let h = crumbs([["#/","Übersicht"],["#/bereich/testate","Testate"],[null,t.title]]);
   if(!t.blaetter){
-    h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title}</h1></div>
+    h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title}</h1><span class="pill">${t.datum} · in der Vortragsübung</span></div>
       <p class="lead">Noch kein Material. Sobald die Blätter zu ${t.title} im Ordner <code>Testate/</code> liegen, kommt hier dieselbe Ausarbeitung wie bei Testat 1 hin.</p>
       <div class="note">🚧 folgt — Aufbau wie <a href="#/testat/1">Testat 1</a>: Themen-Kuchen → pro Aufgabe Kernidee, nummerierte Schritte, Merksatz und Fallen.</div>`;
     app.innerHTML = h; typeset(app); return;
   }
   const st = themenStats(t);
-  h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title} <span class="h1sub">— ${t.sub}</span></h1></div>
+  h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title} <span class="h1sub">— ${t.sub}</span></h1><span class="pill">${t.datum} · in der Vortragsübung</span></div>
+    ${t.status === "fertig" ? "" : `<div class="note" style="margin-bottom:10px"><b>Vorläufig:</b> Der Umfang (${t.sub}) ist noch nicht bestätigt. Bisher stehen hier die Aufgaben im Wortlaut der Blätter und eine Einschätzung — die Lösungen folgen.</div>`}
     <p class="lead">Jede Aufgabe ist zum Einprägen aufbereitet: <b>📋 Aufgabe</b> im Wortlaut des Blattes → <b>💡 Idee</b> in einem Satz →
     <b>nummerierte Schritte</b> (links das Stichwort, rechts die Rechnung) → <b>🧠 Merksatz</b> → <b>⚠️ Fallen</b>.</p>` +
-    vizHtml(t, st) +
+    vizHtml(t, st) + (t.analyse ? `<section class="viz anl"><h2>Was wird wichtig? — Einschätzung</h2>${t.analyse}</section>` : "") +
     `<div class="tbar">
       <button class="btn" id="btnRecall" aria-pressed="false" title="Nur Aufgabe und Schritt-Stichwörter zeigen — Inhalte einzeln aufdecken">🧠 Abfrage-Modus</button>
       <button class="btn" id="btnFold">▸ Alle Aufgaben aufklappen</button>
@@ -2128,7 +2286,7 @@ function renderTestat(n){
     </div>
     <div class="recallhint" id="recallhint" hidden>🧠 <b>Abfrage-Modus:</b> Du siehst nur die Aufgabe und die Stichwörter der Schritte.
       Überlege dir erst selbst, was hingehört — dann das graue Feld antippen, um es aufzudecken.</div>
-    <div class="tfbar" id="tfbar" hidden></div>` + renderMerkzettel(t) + renderWK(t);
+    <div class="tfbar" id="tfbar" hidden></div>` + (testatTasks(t).some(a => a.teile.some(p => p.merk)) ? renderMerkzettel(t) : "") + renderWK(t);
   for(const b of t.blaetter){
     const u = UE.find(x => x.n===b.n);          /* Dateien kommen aus UE (eine einzige Quelle) */
     h += `<section class="blatt" id="b-${b.key}"><div class="blatthead"><h2><a href="#/bereich/uebung/hu-${b.n}" title="zur Hausübung ${b.n}">Hausübung ${b.n}</a></h2>
@@ -2160,7 +2318,7 @@ function renderTestat(n){
   });
   for(const [btn, id] of [["openMz","mz"],["openWk","wk"]]){
     document.getElementById(btn).addEventListener("click", () => {
-      const d = document.getElementById(id); d.open = true; d.scrollIntoView({block:"start"});
+      const d = document.getElementById(id); if(!d) return; d.open = true; d.scrollIntoView({block:"start"});
     });
   }
   document.querySelectorAll(".tthema").forEach(b => b.addEventListener("click", e => {
@@ -2178,7 +2336,7 @@ function scrollToAnchor(anchor){
   if(task && task.tagName === "DETAILS") task.open = true;     /* Aufgabe aufklappen */
   if(el.tagName === "DETAILS") el.open = true;
   el.scrollIntoView({block: anchor.startsWith("w-") ? "center" : "start"});   /* sofort springen: zuverlässiger als smooth */
-  const fl = (anchor.startsWith("w-") || anchor.startsWith("hu-")) ? el : (anchor.startsWith("a-") ? task : null);
+  const fl = (anchor.startsWith("w-") || anchor.startsWith("hu-") || anchor.startsWith("vu-")) ? el : (anchor.startsWith("a-") ? task : null);
   if(fl){ fl.classList.remove("flash"); void fl.offsetWidth; fl.classList.add("flash"); }
 }
 
@@ -2203,8 +2361,9 @@ function showToolPop(btn){
   const ty = TYPEN.find(y => y.key === x.typ);
   wpop.style.setProperty("--c", ty.col);
   wpop.innerHTML = `<div class="wpt">${ty.icon} ${ty.label}</div><div class="wpn">${x.n}</div><div class="wpd">${x.d}</div>
-    <div class="wpu"><span>benutzt in</span>${(TOOL_USES[k] || []).map(id =>
-      `<a href="#/testat/${TASK_BY_ID[id].testat}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div>`;
+    ${(TOOL_USES[k] || []).length ? `<div class="wpu"><span>benutzt in</span>${TOOL_USES[k].map(id =>
+      `<a href="${TASK_BY_ID[id].base}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div>` : ""}
+    ${SK_BY_ID[TOOL_SEC[k]] ? `<div class="wps"><a href="#/stoff/${TOOL_SEC[k]}">Thema ${TOOL_SEC[k]} · ${SK_BY_ID[TOOL_SEC[k]].title} →</a></div>` : ""}`;
   typeset(wpop);
   wpop.hidden = false;
   const r = btn.getBoundingClientRect(), pw = Math.min(380, window.innerWidth - 16);
@@ -2225,36 +2384,55 @@ document.addEventListener("keydown", e => { if(e.key === "Escape") hideToolPop()
 window.addEventListener("scroll", () => { if(!wpop.hidden) hideToolPop(); }, {passive:true});
 window.addEventListener("hashchange", hideToolPop);
 
-/* ---------- Hands-on-Seite (Gerüst) ---------- */
+/* ---------- Bausteine für Themen- und Hands-on-Seiten: alles ergibt sich aus sec (Aufgabe → Thema) und TOOL_SEC (Werkzeug → Thema) ---------- */
+const STY = { def:"Definition", satz:"Satz", technik:"Technik", rechnen:"Regel" };
+function taskBlocks(ts){
+  const vu = ts.filter(a => a.vu), hu = ts.filter(a => !a.vu);
+  return (vu.length ? `<div class="blockh">🗣️ Vortragsübungen dazu</div><div class="linkgrid">${vu.map(a => taskLink(a.id)).join("")}</div>` : "") +
+         (hu.length ? `<div class="blockh">📝 Hausübungen dazu</div><div class="linkgrid">${hu.map(a => taskLink(a.id)).join("")}</div>` : "");
+}
+
+/* ---------- Hands-on-Seite: Einstieg nach Fertigkeit ---------- */
 function renderRef(key){
   const t = HANDSON.find(x => x.key===key);
   if(!t){ renderHome(); return; }
+  const secs = t.secs.map(id => SK_BY_ID[id]).filter(Boolean);
+  const wz = Object.keys(TOOLS).filter(k => t.secs.includes(TOOL_SEC[k]));
   let h = crumbs([["#/","Übersicht"],[null,"Hands-on"],[null,t.title]]) +
     `<div class="titlebar"><div class="ic" style="font-size:16px;font-weight:800">${t.icon}</div><h1>${t.title}</h1></div>
      <p class="lead">${t.tag}</p>
-     <div class="note">🚧 <b>Spickzettel in Arbeit.</b> Geplant: Karten nach dem Muster <i>Regel/Formel → in Worten → Rechenbeispiel</i>.</div>
-     <div class="blockh">Geplante Karten</div>
-     <div class="plangrid">${t.plan.map(p => `<div class="ph"><span>${p}</span><small>folgt</small></div>`).join("")}</div>`;
-  if(t.seen.length) h += `<div class="blockh">✅ Schon ausgearbeitet — passende Aufgaben aus Testat 1</div>
-     <div class="linkgrid">${t.seen.map(taskLink).join("")}</div>`;
+     <div class="blockh">📚 Stoff dazu</div>
+     <div class="stf">${secs.map(s => `<a class="sti" href="#/stoff/${s.id}" style="--c:${s.ch.col}"><div class="stn"><span class="sty">${s.id}</span>${s.title}</div>
+       <div class="stb">${STOFF[s.id] ? STOFF[s.id].kern : "Ausarbeitung folgt."}</div></a>`).join("")}</div>`;
+  if(wz.length) h += `<div class="blockh">🧰 Werkzeuge — antippen für die Kurzerklärung</div><div class="twz">${wz.map(k => wchip(k)).join("")}</div>`;
+  h += taskBlocks(t.secs.flatMap(id => secTasks(id)));
   app.innerHTML = h;
   typeset(app);
 }
 
-/* ---------- Skript-Abschnitt (Gerüst) ---------- */
+/* ---------- Themenseite: Inhalt aus STOFF, dazu Werkzeuge und Aufgaben ---------- */
 function renderSkript(id){
   const s = SK_BY_ID[id];
   if(!s){ renderHome(); return; }
-  const ch = s.ch, i = SK_FLAT.indexOf(s), prev = SK_FLAT[i-1], next = SK_FLAT[i+1];
-  let h = crumbs([["#/","Übersicht"],[null,`Kap. ${ch.id} · ${ch.short}`],[null,s.id]]) +
-    `<div class="titlebar sk" style="--c:${ch.col}"><div class="ic">${s.id}</div><h1>${s.title}</h1></div>
-     <p class="lead">Kapitel ${ch.id}: ${ch.title}${s.parent ? ` · Abschnitt ${s.parent.id} ${s.parent.title}` : ""}</p>`;
-  if(s.subs) h += `<div class="subnav">${s.subs.map(su => `<a href="#/skript/${su.id}">${su.id} ${su.title}</a>`).join("")}</div>`;
-  h += `<div class="skel">${[["💡","Kernidee"],["📐","Definitionen & Sätze"],["🗣️","In Worten"],["✏️","Beispiel"],["⚠️","Klausur-Falle"]]
-        .map(([ic,l]) => `<div class="skf"><div class="skl">${ic} ${l}</div><div class="skp">folgt</div></div>`).join("")}</div>`;
-  const ts = secTasks(s.id, true);
-  if(ts.length) h += `<div class="blockh">📝 Passende Aufgaben (ausgearbeitet in Testat 1)</div><div class="linkgrid">${ts.map(a => taskLink(a.id)).join("")}</div>`;
-  h += `<div class="pn">${prev ? `<a href="#/skript/${prev.id}">← ${prev.id} ${prev.title}</a>` : "<span></span>"}${next ? `<a href="#/skript/${next.id}">${next.id} ${next.title} →</a>` : "<span></span>"}</div>`;
+  const ch = s.ch, i = SK_FLAT.indexOf(s), prev = SK_FLAT[i-1], next = SK_FLAT[i+1], x = STOFF[id];
+  let h = crumbs([["#/","Übersicht"],[null,`Teil ${ch.id} · ${ch.short}`],[null,s.id]]) +
+    `<div class="titlebar sk" style="--c:${ch.col}"><div class="ic">${s.id}</div><h1>${s.title}</h1>${x ? vbadge("s:" + id) : ""}</div>
+     <p class="lead">Teil ${ch.id}: ${ch.title}</p>`;
+  if(x){
+    h += `<div class="kern skern"><div class="lbl">Kernidee</div>${x.kern}</div>
+      <div class="blockh">📐 Definitionen, Sätze und Techniken</div>
+      <div class="stf">${x.items.map(it => `<div class="sti" style="--c:${TYPCOL[it.y] || "var(--accent)"}"><div class="stn"><span class="sty">${STY[it.y] || ""}</span>${it.n}</div>
+        <div class="stb">${it.b}</div>${it.w ? `<div class="stw"><b>In Worten:</b> ${it.w}</div>` : ""}</div>`).join("")}</div>`;
+    if(x.bsp && x.bsp.length) h += `<div class="blockh">✏️ Beispiele</div><div class="stf one">${x.bsp.map(b =>
+      `<div class="sti bsp"><div class="stn">${b.t}</div><div class="stb">${b.b}</div></div>`).join("")}</div>`;
+    if(x.fallen && x.fallen.length) h += `<div class="falle"><div class="lbl">Typische Fallen</div><ul>${x.fallen.map(f => `<li>${f}</li>`).join("")}</ul></div>`;
+  } else h += `<div class="note">Zu diesem Thema gibt es noch keine Ausarbeitung.</div>`;
+  const wz = Object.keys(TOOLS).filter(k => TOOL_SEC[k] === id);
+  if(wz.length) h += `<div class="blockh">🧰 Werkzeuge zu diesem Thema</div><div class="wkgrid">${wz.map(k => { const t = TOOLS[k];
+      return `<div class="wkcard" id="w-${k}" style="--c:${TYPCOL[t.typ]}"><div class="wn">${t.n}</div><div class="wd">${t.d}</div>
+        <div class="wu">${(TOOL_USES[k] || []).map(u => `<a href="${TASK_BY_ID[u].base}/a-${u}">${TASK_BY_ID[u].short}</a>`).join("")}</div></div>`; }).join("")}</div>`;
+  h += taskBlocks(secTasks(id));
+  h += `<div class="pn">${prev ? `<a href="#/stoff/${prev.id}">← ${prev.id} ${prev.title}</a>` : "<span></span>"}${next ? `<a href="#/stoff/${next.id}">${next.id} ${next.title} →</a>` : "<span></span>"}</div>`;
   app.innerHTML = h;
   typeset(app);
 }
@@ -2290,7 +2468,22 @@ const DESIGN_NOTES = [
   { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Design-Notizen auf der Website",
     x:"Notizen immer auch auf der Seite festhalten, erreichbar über ein kleines Feld in der Kopfzeile." },
   { d:"2026-12-01", s:"erledigt", e:"2026-12-01", t:"Hinweis oben auf der Seite",
-    x:"Von KI erstellt, nur zur privaten Nutzung, kein eigenes geistiges Eigentum, kein Anspruch auf Richtigkeit." }
+    x:"Von KI erstellt, nur zur privaten Nutzung, kein eigenes geistiges Eigentum, kein Anspruch auf Richtigkeit." },
+  /* --- To-dos vom 2026-12-02 (Reihenfolge = Abarbeitung; erst auf Ansage) --- */
+  { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 1: Neues Material einbinden und verlinken",
+    x:"Übungsblatt 7 ist neu. Alle Vortragsübungen samt Lösungen sind hochgeladen, die Ordnerstruktur hat sich geändert. Der Ordner „Vortragsuebung_Material“ behält sein Schema und wächst, sobald die Modulbetreuenden mehr hochladen — Einbindung so bauen, dass neue Dateien ohne Umbau dazukommen." },
+  { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 2: Testat-Termine vermerken",
+    x:"Testat 1: 20.11.2026 · Testat 2: 18.12.2026 · Testat 3: 29.01.2027 — jeweils in der Vortragsübung." },
+  { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 3: Testat 2 anlegen (anpassbar)",
+    x:"Umfang voraussichtlich Blatt 4 bis 7, aber noch nicht fest — die Zuordnung der Blätter muss leicht änderbar sein. Dazu eine Analyse, was für Testat 2 wichtig wird (zusammen mit den Vortragsübungen)." },
+  { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 3a: Eigene Themenstruktur statt Skript-Gliederung (vor To-do 4)",
+    x:"Entscheidung des Nutzers: Der Stoff des Skripts darf als Quelle dienen, aber nur inhaltlich. Alle Themen abdecken, die Anordnung selbst und möglichst sinnvoll wählen, eigene Formulierungen. Keine direkten Verweise auf das Skript (keine Kapitel- oder Satznummern von dort); die bisherige Kapitelstruktur und die Referenzen entsprechend umbauen. Dazu ein Hinweis: „Der Inhalt orientiert sich am Modul Analysis 1 an der Universität Stuttgart.“ Vortragsübungen und Übungsblätter bleiben unverändert, wie sie sind." },
+  { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 4: Skript und Vortragsübungen ausarbeiten",
+    x:"Wenn alles zusammengetragen und verlinkt ist: Skript und Vortragsübungen wirklich ausarbeiten, damit kein Gerüst mehr bleibt. So aufbauen, dass neue Vortragsübungen, Blätter und Vorlesungsmaterial gut ergänzt werden können." },
+  { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 5: Themen querverweisen",
+    x:"Verweise zwischen den Bereichen, z. B. wenn eine Aufgabe eines Übungsblatts ein Lemma aus dem Skript braucht." },
+  { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 6: Generalüberprüfung",
+    x:"Wenn To-do 1 bis 5 erledigt sind: einmal alles generalprüfen und im Prüfstand als ✓✓ stempeln." }
 ];
 function renderNotizen(){
   const grp = [["offen","Offen — noch umzusetzen","var(--s2)"],["behalten","Behalten — gefällt, nicht ändern","var(--te)"],["erledigt","Erledigt","var(--muted)"]];
@@ -2312,14 +2505,16 @@ function route(){
   const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
   const p = hash.split("/");
   let view = hash || "home", anchor = null;
-  /* Seiten mit Sprungmarken: #/testat/1/a-h1a2 · #/testat/1/w-<werkzeug> · #/bereich/uebung/hu-4 */
-  if(p[0]==="testat" || p[0]==="bereich"){ view = p[0] + "/" + (p[1]||""); anchor = p[2] || null; }
+  /* Seiten mit Sprungmarken: #/testat/1/a-h1a2 · #/testat/1/w-<werkzeug> · #/bereich/uebung/hu-4 · #/vu/3/a-v3a1 · #/stoff/B4/w-supchar */
+  if(["testat","bereich","vu","stoff"].includes(p[0])){ view = p[0] + "/" + (p[1]||""); anchor = p[2] || null; }
   if(view===VIEW && anchor){ scrollToAnchor(anchor); return; }
   VIEW = view;
+  app.classList.remove("recall");
   if(p[0]==="bereich") renderBereich(p[1]);
+  else if(p[0]==="vu") renderVu(p[1]);
   else if(p[0]==="testat") renderTestat(p[1]);
   else if(p[0]==="ref") renderRef(p[1]);
-  else if(p[0]==="skript") renderSkript(p[1]);
+  else if(p[0]==="stoff") renderSkript(p[1]);
   else if(p[0]==="notizen") renderNotizen();
   else renderHome();
   if(anchor) setTimeout(() => scrollToAnchor(anchor), 30); else window.scrollTo(0,0);
@@ -2336,15 +2531,17 @@ ALL_TASKS.forEach(a => {
   SEARCH_IX.push({ label:`HÜ ${a.hu} A${a.nr} · ${a.t}${a.u ? " — " + a.u : ""}`, tag:`Testat ${a.testat} · Aufgabe${th ? " · " + th.label : ""}`,
     href:`#/testat/${a.testat}/a-${a.id}`, extra: a.tools.map(k => TOOLS[k].n).join(" ") });
 });
-Object.entries(TOOLS).forEach(([k,t]) => SEARCH_IX.push({ label:t.n, tag:`Werkzeug · Testat ${toolTestat(k)}`, href:`#/testat/${toolTestat(k)}/w-${k}` }));
+Object.entries(TOOLS).forEach(([k,t]) => SEARCH_IX.push({ label:t.n, tag:"Werkzeug" + (SK_BY_ID[TOOL_SEC[k]] ? " · " + SK_BY_ID[TOOL_SEC[k]].title : ""), href:toolHref(k) }));
+VU_TASKS.forEach(a => SEARCH_IX.push({ label:`VÜ ${a.vu} A${a.nr} · ${a.t}${a.u ? " — " + a.u : ""}`, tag:"Vortragsübung · Aufgabe" + (SK_BY_ID[a.sec] ? " · " + SK_BY_ID[a.sec].title : ""),
+  href:`${a.base}/a-${a.id}`, extra: a.tools.map(k => TOOLS[k].n).join(" ") }));
 HANDSON.forEach(t => SEARCH_IX.push({ label:t.title, tag:"Hands-on · " + t.tag, href:`#/ref/${t.key}` }));
-SK_FLAT.forEach(s => SEARCH_IX.push({ label:`${s.id} ${s.title}`, tag:`Skript · Kap. ${s.ch.id}`, href:`#/skript/${s.id}` }));
+SK_FLAT.forEach(s => SEARCH_IX.push({ label:`${s.id} ${s.title}`, tag:`Stoff · Teil ${s.ch.id}`, href:`#/stoff/${s.id}` }));
 UE.forEach(u => {
   SEARCH_IX.push({ label:`Hausübung ${u.n}`, tag:"Übung · " + u.themen.join(" · "), href:`#/bereich/uebung/hu-${u.n}` });
   (u.nachtrag || []).forEach(x => SEARCH_IX.push({ label:`Nachtrag HÜ ${u.n} · Aufgabe ${x.aufgabe}`,
     tag:"Übung · Nachtrag" + (x.zu ? " · " + x.zu : ""), href:`#/bereich/uebung/hu-${u.n}` }));
 });
-VT.filter(v => !v.missing).forEach(v => SEARCH_IX.push({ label:`Vortragsübung ${v.n}`, tag:"Vortragsübung · " + v.themen.join(" · "), href:`#/bereich/vortrag` }));
+VT.forEach(v => SEARCH_IX.push({ label:`Vortragsübung ${v.n}`, tag:"Vortragsübung · " + v.themen.join(" · "), href:`#/vu/${v.n}` }));
 
 const si = document.getElementById("search"), res = document.getElementById("results");
 let selIdx = -1;
