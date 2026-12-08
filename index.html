@@ -573,7 +573,6 @@ svg.mm{max-height:640px}
 .mzpt{font-style:italic}
 .mztt{font-size:14.5px} .mzl{font-size:14px}
 @media (max-width:640px){ .st{grid-template-columns:1fr} .taskb{padding:12px 12px 14px} .teilb{padding:12px 12px 14px} }
-.anl ul{margin:6px 0 0; padding-left:20px} .anl li{margin:7px 0}
 .titlebar .pill{font-size:12.5px}
 
 /* ---------- Stoff-Seiten, Hands-on-Übersichten, Vortragsübungs-Seiten ---------- */
@@ -1622,18 +1621,7 @@ const BLAETTER = T1_BLAETTER.concat(HU_4_7);
     a.teile.forEach(p => { const y = (x.teile || {})[p.k]; if(y) Object.assign(p, y); }); })); })();
 const TESTATE = [
   { n:1, title:"Testat 1", datum:"20.11.2026", hue:[1,2,3], status:"fertig" },
-  { n:2, title:"Testat 2", datum:"18.12.2026", hue:[4,5,6,7], vorlaeufig:true, status:"fertig",
-    analyse:String.raw`<ul>
-      <li><b>Folgen sind der Schwerpunkt — 90 von 150 Punkten.</b> Konvergenz mit der \(\varepsilon\)-\(n_0\)-Definition nachweisen (HÜ 5 A4),
-        Standardgrenzwerte \(\sqrt[n]{a}\to1\) und \(\frac{a^n}{n!}\to0\), Rechnen mit Nullfolgen, monotone und beschränkte Folgen (Heron II),
-        Häufungspunkte bestimmen bzw. Aussagen dazu beweisen oder widerlegen, Regeln für \(\limsup\) und \(\liminf\), bestimmte Divergenz,
-        eine rekursive Folge als Cauchy-Folge.</li>
-      <li><b>Komplexe Zahlen — 30 Punkte.</b> Mengen in der Zahlenebene skizzieren, eine biquadratische Gleichung lösen, die Assoziativität nachrechnen.</li>
-      <li><b>Aus dem ersten Teil kehrt wieder:</b> Induktion (HÜ 4 A1 a und g, A3), AM-GM, Bernoulli und Archimedes (HÜ 4 A1 b und h), Supremum und Infimum (HÜ 4 A2).</li>
-      <li><b>Passende Vortragsübungen:</b> <a href="#/bereich/vortrag/vu-4">VÜ 4</a> (Suprema, Intervallschachtelung) zu HÜ 4 ·
-        <a href="#/bereich/vortrag/vu-5">VÜ 5</a> (komplexe Zahlen) zu HÜ 5 · <a href="#/bereich/vortrag/vu-6">VÜ 6</a> (Konvergenz und Divergenz) zu HÜ 5 A4 und HÜ 6 ·
-        <a href="#/bereich/vortrag/vu-7">VÜ 7</a> (Häufungspunkte, lim inf / lim sup, bestimmte Divergenz) zu HÜ 6 A4 und HÜ 7.</li>
-    </ul>` },
+  { n:2, title:"Testat 2", datum:"18.12.2026", hue:[4,5,6,7], vorlaeufig:true, status:"fertig" },
   { n:3, title:"Testat 3", datum:"29.01.2027", hue:[], status:"folgt" }
 ];
 TESTATE.forEach(t => {
@@ -2382,7 +2370,7 @@ function renderTestat(n){
     ${t.vorlaeufig ? `<div class="note" style="margin-bottom:10px"><b>Vorläufig:</b> Der Umfang (${t.sub}) ist noch nicht bestätigt.${t.status === "fertig" ? "" : " Bisher stehen hier die Aufgaben im Wortlaut der Blätter und eine Einschätzung — die Lösungen folgen."}</div>` : ""}
     <p class="lead">Jede Aufgabe ist zum Einprägen aufbereitet: <b>📋 Aufgabe</b> im Wortlaut des Blattes → <b>💡 Idee</b> in einem Satz →
     <b>nummerierte Schritte</b> (links das Stichwort, rechts die Rechnung) → <b>🧠 Merksatz</b> → <b>⚠️ Fallen</b>.</p>` +
-    vizHtml(t, st) + (t.analyse ? `<section class="viz anl"><h2>Was wird wichtig? — Einschätzung</h2>${t.analyse}</section>` : "") +
+    vizHtml(t, st) +
     `<div class="tbar">
       <button class="btn" id="btnRecall" aria-pressed="false" title="Nur Aufgabe und Schritt-Stichwörter zeigen — Inhalte einzeln aufdecken">🧠 Abfrage-Modus</button>
       <button class="btn" id="btnFold">▸ Alle Aufgaben aufklappen</button>
