@@ -577,7 +577,7 @@ svg.mm{max-height:640px}
 .titlebar .pill{font-size:12.5px}
 
 /* ---------- Stoff-Seiten, Hands-on-Übersichten, Vortragsübungs-Seiten ---------- */
-.stf{display:grid; grid-template-columns:repeat(auto-fit,minmax(400px,1fr)); gap:10px}
+.stf{display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:10px}
 .stf.one{grid-template-columns:1fr}
 .sti{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--c,var(--accent)); padding:10px 14px 11px; min-width:0}
 .sti.bsp{--c:var(--s3)}
@@ -600,13 +600,48 @@ table.wt{border-collapse:collapse; margin:4px 0}
 .vfig{max-width:100%; height:auto; display:block; margin:4px 0}
 .vuf{max-width:520px; margin:0 0 12px}
 .vuf + .tafel{margin:0 0 12px}
+
+/* ---------- Bilder aus dem Bild-Baukasten (website_data/figuren.js) ---------- */
+.fg{margin:8px 0 2px; max-width:100%; overflow-x:auto; overflow-y:hidden}
+.fg svg{display:block; max-width:100%; height:auto}
+.fg text{fill:currentColor; font-size:12px}
+.fg text.mu{fill-opacity:.72; font-size:11.5px}
+.fg text.fb{font-weight:700; paint-order:stroke; stroke:var(--panel); stroke-width:3.5px; stroke-linejoin:round}
+.fg figcaption{font-size:.92em; color:var(--muted); margin-top:5px}
+.fgerr{color:#b91c1c; font-size:12px; border:1px dashed #b91c1c; padding:4px 8px}
+.wt .hv{background:color-mix(in srgb, var(--s1) 14%, var(--panel)); font-weight:700}
+/* ---------- Stoff-Bausteine: Bild und Beispiel zum Aufklappen ---------- */
+.sti{scroll-margin-top:92px}
+.sti.flash{animation:flash 1.6s ease-out}
+.mbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+.mbtn{font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; color:var(--accent); background:var(--bg); border:1px solid var(--line); padding:2px 10px}
+.mbtn::before{content:"▸ "} .mbtn[aria-expanded="true"]::before{content:"▾ "}
+.mbtn[aria-expanded="true"]{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 9%, var(--panel))}
+.mpan{margin-top:8px; padding:8px 10px; background:var(--bg); border:1px solid var(--line); overflow-x:auto; overflow-y:hidden}
+.mpan .katex-display{margin:.45em 0}
+.mall{margin:-4px 0 10px}
+.sti .wu{margin-top:8px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; font-size:11.5px; color:var(--muted)}
+.sti .wu a,.wkcard .wu a.deep{font-size:11px; font-weight:700; text-decoration:none; border:1px solid var(--line); padding:0 6px; background:var(--panel)}
+.wkcard .wu a.deep{border-color:var(--c); margin-left:auto}
+/* ---------- Puzzleteile je Teilaufgabe ---------- */
+details.pz{margin-top:6px}
+details.pz > summary{cursor:pointer; list-style:none; display:inline-flex; gap:6px; align-items:baseline; font-size:12.5px; font-weight:700; color:var(--accent)}
+details.pz > summary::-webkit-details-marker{display:none}
+details.pz > summary::before{content:"▸"} details.pz[open] > summary::before{content:"▾"}
+details.pz > summary span{font-weight:600; color:var(--muted)}
+.pzl{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 2px}
+.hul{display:flex; flex-wrap:wrap; gap:8px 22px; align-items:baseline; margin:10px 0 14px}
+.hul .fsec{margin:0}
+.secchip{border:1px solid var(--line); padding:1px 9px; background:var(--panel)}
 </style>
 <link rel="stylesheet" href="website_data/katex/katex.min.css">
 <script src="website_data/katex/katex.min.js"></script>
 <script src="website_data/katex/auto-render.min.js"></script>
 <script src="website_data/material.js"></script>
+<script src="website_data/figuren.js"></script>
 <script src="website_data/stoff.js"></script>
 <script src="website_data/vu.js"></script>
+<script src="website_data/hu47.js"></script>
 </head>
 <body>
 <header>
@@ -657,9 +692,9 @@ const BEREICHE = [
   { key:"vortrag", title:"Vortragsübung", icon:"🗣️", cls:"vt", badge:"ausgearbeitet",
     tag:"VÜ 1–7 · Plan, Schlüsselschritte, Merksätze · Blätter & Lösungen" },
   { key:"uebung",  title:"Übung",         icon:"📝", cls:"ue", badge:"7 Blätter",
-    tag:"Hausübungen 1–7 · Aufgabe · Abgabe · Testat-Aufschrieb · Feedback" },
-  { key:"testate", title:"Testate",       icon:"✅", cls:"te", badge:"1 / 3 fertig",
-    tag:"20.11. · 18.12. · 29.01. — Testat 1 ausgearbeitet, Testat 2 angelegt" },
+    tag:"Hausübungen · je Blatt: Aufgaben, Puzzleteile, Lösungen, Dateien" },
+  { key:"testate", title:"Testate",       icon:"✅", cls:"te", badge:"2 / 3 ausgearbeitet",
+    tag:"20.11. · 18.12. · 29.01. — Testat 1 und 2 ausgearbeitet" },
   { key:"klausur", title:"Klausur",       icon:"🎓", cls:"kl", badge:"folgt",
     tag:"Fahrplan, Altklausuren & Merkliste" }
 ];
@@ -688,7 +723,8 @@ const UE_INFO = {
 };
 const UE = MAT.ue.map(m => { const i = UE_INFO[m.n] || {};
   return { n:m.n, datum:i.datum || "", themen:i.themen || [], notes:i.notes || {},
-    slots:{ aufgabe:m.aufgabe || null, abgabe:m.abgabe || null, aufschrieb:m.aufschrieb || null, feedback:m.feedback || null },
+    slots:{ aufgabe:m.aufgabe || null, abgabe:m.abgabe || null, aufschrieb:m.aufschrieb || null, feedback:(Array.isArray(m.feedback) ? m.feedback[0] : m.feedback) || null },
+    fb:Array.isArray(m.feedback) ? m.feedback : [], tafel:m.tafel || [],
     nachtrag:(m.nachtrag || []).map(x => ({ aufgabe:x.aufgabe, zu:"", text:"", file:x.file })) }; });
 
 /* =========================================================================
@@ -1467,7 +1503,7 @@ const T1_BLAETTER = [
   ]}
 ];
 
-/* ---------- HAUSÜBUNGEN 4–7: bisher nur die Aufgaben im Wortlaut der Blätter (Lösungen folgen) ----------
+/* ---------- HAUSÜBUNGEN 4–7: hier die Aufgaben im Wortlaut der Blätter; die Lösungen stehen in website_data/hu47.js ----------
    Gleiches Schema wie T1_BLAETTER. Teile ohne Schritte (schritte:[]) zeigen „Lösung folgt“. */
 const HU_4_7 = [
 { n:4, key:"h4", themen:"Intervallschachtelung · Infimum & Supremum · Monotonie der Potenzen",
@@ -1579,9 +1615,14 @@ const HU_4_7 = [
    hue = zugehörige Hausübungen. Das ist die EINZIGE Stelle, an der der Umfang eines Testats steht — zum Ändern nur diese Liste anpassen;
    Kuchendiagramm, Aufgabenliste, Merkzettel und die Verweise auf der Übungsseite folgen automatisch. */
 const BLAETTER = T1_BLAETTER.concat(HU_4_7);
+/* Lösungen aus website_data/hu47.js (window.HU_SOL[id]) einsetzen: Felder der Aufgabe + je Teil (Schlüssel = k) t, pz, idee, schritte, fazit, merk */
+(function(){ const S = window.HU_SOL || {};
+  BLAETTER.forEach(b => b.aufgaben.forEach(a => { const x = S[a.id]; if(!x) return;
+    ["tools","kern","box","ergebnis","fallen","fig"].forEach(f => { if(x[f] != null) a[f] = x[f]; });
+    a.teile.forEach(p => { const y = (x.teile || {})[p.k]; if(y) Object.assign(p, y); }); })); })();
 const TESTATE = [
   { n:1, title:"Testat 1", datum:"20.11.2026", hue:[1,2,3], status:"fertig" },
-  { n:2, title:"Testat 2", datum:"18.12.2026", hue:[4,5,6,7], vorlaeufig:true, status:"angelegt",
+  { n:2, title:"Testat 2", datum:"18.12.2026", hue:[4,5,6,7], vorlaeufig:true, status:"fertig",
     analyse:String.raw`<ul>
       <li><b>Folgen sind der Schwerpunkt — 90 von 150 Punkten.</b> Konvergenz mit der \(\varepsilon\)-\(n_0\)-Definition nachweisen (HÜ 5 A4),
         Standardgrenzwerte \(\sqrt[n]{a}\to1\) und \(\frac{a^n}{n!}\to0\), Rechnen mit Nullfolgen, monotone und beschränkte Folgen (Heron II),
@@ -1609,24 +1650,25 @@ function testatOfHue(n){ return TESTATE.find(x => x.hue.includes(n)) || null; }
 Object.assign(TOOLS, window.TOOLS_PLUS || {});          /* weitere Werkzeuge aus website_data/stoff.js */
 const TOOL_SEC = window.TOOL_SEC || {};                 /* Werkzeug → Thema */
 const STOFF = window.STOFF || {};                       /* Inhalte der Themenseiten */
-const ALL_TASKS = TESTATE.flatMap(t => (t.blaetter || []).flatMap(b => b.aufgaben.map(a => { a.testat = t.n; return a; })));   /* Hausübungs-Aufgaben */
+const ALL_TASKS = BLAETTER.flatMap(b => b.aufgaben.map(a => { const t = testatOfHue(b.n); a.testat = t ? t.n : null; return a; }));   /* Hausübungs-Aufgaben aller Blätter */
 const VU_TASKS = (window.VU_BLAETTER || []).flatMap(b => b.aufgaben.map(a => { a.vu = b.n; return a; }));                    /* Vortragsübungs-Aufgaben */
 const EVERY_TASK = ALL_TASKS.concat(VU_TASKS);
 const TASK_BY_ID = Object.fromEntries(EVERY_TASK.map(a => [a.id, a]));
 EVERY_TASK.forEach(a => {
   a.short = a.vu ? `VÜ${a.vu} A${a.nr}` : `HÜ${a.hu} A${a.nr}`;
   a.lab = a.vu ? `VÜ ${a.vu} · A${a.nr}` : `HÜ ${a.hu} · A${a.nr}`;
-  a.base = a.vu ? `#/vu/${a.vu}` : `#/testat/${a.testat}`;       /* Seite, auf der die Aufgabe steht */
+  a.base = a.vu ? `#/vu/${a.vu}` : a.testat ? `#/testat/${a.testat}` : `#/hu/${a.hu}`;       /* Seite, auf der die Aufgabe steht */
   /* Werkzeuge, die nur an einem Schritt stehen, auch auf Aufgaben-Ebene führen (Werkzeugkasten, Mindmap, Suche) */
-  a.teile.forEach(p => p.schritte.forEach(s => (s.w || []).forEach(k => { if(!a.tools.includes(k)) a.tools.push(k); })));
+  a.teile.forEach(p => (p.pz || []).concat(p.schritte.flatMap(s => s.w || [])).forEach(k => { if(!a.tools.includes(k)) a.tools.push(k); }));
   a.tools = a.tools.filter(k => TOOLS[k] || (console.warn("Unbekanntes Werkzeug in", a.id, k), false));
   if(!a.vu && !THEMEN.some(th => th.key === a.thema)) console.warn("Unbekanntes Thema in", a.id, a.thema);
 });
 const TOOL_USES = {};
 EVERY_TASK.forEach(a => a.tools.forEach(k => { (TOOL_USES[k] = TOOL_USES[k] || []).push(a.id); }));
-/* Wo steht die Karte eines Werkzeugs? Im Werkzeugkasten des Testats, sonst auf seiner Themenseite. */
-const toolHref = k => { const u = (TOOL_USES[k] || []).map(id => TASK_BY_ID[id]), h = u.find(a => !a.vu);
-  return h ? `#/testat/${h.testat}/w-${k}` : TOOL_SEC[k] ? `#/stoff/${TOOL_SEC[k]}/w-${k}` : u.length ? u[0].base : "#/"; };
+/* Ausführliche Erklärung eines Puzzleteils: seine Karte auf der Themenseite (mit Bild und Beispiel) */
+const pieceHref = k => `#/stoff/${TOOL_SEC[k]}/p-${k}`;
+const toolHref = k => { const u = (TOOL_USES[k] || []).map(id => TASK_BY_ID[id]);
+  return TOOL_SEC[k] ? pieceHref(k) : u.length ? u[0].base : "#/"; };
 
 /* =========================================================================
    PRÜFSTAND (intern) — damit nichts doppelt geprüft wird. Regeln: website_data/WORKFLOW.md, Abschnitt „Prüfstand“.
@@ -1637,16 +1679,17 @@ const toolHref = k => { const u = (TOOL_USES[k] || []).map(id => TASK_BY_ID[id])
    Konsole:  verifReport()            → was ist "u"? (nur das prüfen)
              verifStamp("v", [ids])   → neue VERIF-Zeile für geprüfte Einheiten (ohne ids: alle); "g" = Generalprüfung
    ========================================================================= */
-const VERIF_META = { v:"2026-12-02", g:"2026-12-02" };          /* Datum letzte Prüfung / letzte Generalprüfung */
+const VERIF_META = { v:"2026-12-08", g:"2026-12-02" };          /* Datum letzte Prüfung / letzte Generalprüfung */
 const VERIF = {
-  "h1a1":["cde881cc","cde881cc"],"h1a2":["04797a8b","04797a8b"],"h1a3":["db3cbdc5","db3cbdc5"],"h1a4":["e82c232c","e82c232c"],"h2a1":["8b685556","8b685556"],"h2a2":["13e9b325","13e9b325"],"h2a3":["14a5b41d","14a5b41d"],"h2a4":["38ede59d","38ede59d"],"h3a1":["89047519","89047519"],"h3a2":["68cb0da5","68cb0da5"],"h3a3":["d5ef87b3","d5ef87b3"],"h3a4":["4da6ae95","4da6ae95"],"h4a1":["d1ec2877","d1ec2877"],"h4a2":["16cb3446","16cb3446"],"h4a3":["f805252f","f805252f"],"h5a1":["90dbd044","90dbd044"],"h5a2":["c8de294c","c8de294c"],"h5a3":["85461a30","85461a30"],"h5a4":["4c2425b3","4c2425b3"],"h6a1":["6fc606c9","6fc606c9"],"h6a2":["2f4f100f","2f4f100f"],"h6a3":["96e8a5d8","96e8a5d8"],"h6a4":["67ae0023","67ae0023"],"h7a1":["0c78941e","0c78941e"],"h7a2":["0ea68f55","0ea68f55"],"h7a3":["aaea6d75","aaea6d75"],"h7a4":["6a82b076","6a82b076"],
+  "h1a1":["cde881cc","cde881cc"],"h1a2":["04797a8b","04797a8b"],"h1a3":["db3cbdc5","db3cbdc5"],"h1a4":["e82c232c","e82c232c"],"h2a1":["8b685556","8b685556"],"h2a2":["13e9b325","13e9b325"],"h2a3":["14a5b41d","14a5b41d"],"h2a4":["38ede59d","38ede59d"],"h3a1":["89047519","89047519"],"h3a2":["68cb0da5","68cb0da5"],"h3a3":["d5ef87b3","d5ef87b3"],"h3a4":["4da6ae95","4da6ae95"],"h4a1":["0a9beb2f","d1ec2877"],"h4a2":["48f62cea","16cb3446"],"h4a3":["6f4e4577","f805252f"],"h5a1":["7135ce0c","90dbd044"],"h5a2":["df34a107","c8de294c"],"h5a3":["fd689c24","85461a30"],"h5a4":["62fb3f54","4c2425b3"],"h6a1":["19085d1a","6fc606c9"],"h6a2":["eff722ce","2f4f100f"],"h6a3":["f47563e5","96e8a5d8"],"h6a4":["e587bc09","67ae0023"],"h7a1":["a34ae2d2","0c78941e"],"h7a2":["61fe0a8b","0ea68f55"],"h7a3":["53253b8a","aaea6d75"],"h7a4":["d661306b","6a82b076"],
   "v1a1":["eafb3cdc","eafb3cdc"],"v1a2":["87569110","87569110"],"v2a1":["e8cdbd0c","e8cdbd0c"],"v2a2":["aabfc85e","aabfc85e"],"v2a3":["90a8b60a","90a8b60a"],"v2a4":["de19d5a4","de19d5a4"],"v3a1":["071431ff","071431ff"],"v3a2":["26776397","26776397"],"v3a3":["521b3034","521b3034"],"v4a1":["d60a783d","d60a783d"],"v4a2":["e52cae7e","e52cae7e"],"v4a3":["d3994f66","d3994f66"],"v4a4":["2c128ad8","2c128ad8"],"v5a1":["516f3909","516f3909"],"v5a2":["46ced02d","46ced02d"],"v6a1":["4ea9413e","4ea9413e"],"v7a1":["47e64547","47e64547"],"v7a2":["4765ff59","4765ff59"],"v7a3":["56f8d877","56f8d877"],"v7a4":["cb947bd9","cb947bd9"],
   "w:mengenops":["e5bca947","e5bca947"],"w:koerper":["e24532e3","e24532e3"],"w:ninduktiv":["ba927bb6","ba927bb6"],"w:abbildung":["9f65d9b2","9f65d9b2"],"w:bildurbild":["706cee23","706cee23"],"w:umkehr":["41e98b28","41e98b28"],"w:abzaehlbar":["af1967eb","af1967eb"],"w:supinf":["4b2576a0","4b2576a0"],"w:bem23":["7a58b0d4","7a58b0d4"],"w:nminus1":["fd5333ad","fd5333ad"],"w:bernoulli":["3227376d","3227376d"],"w:cantor":["1af661eb","1af661eb"],"w:verkettung":["cbb8675e","cbb8675e"],"w:surjbild":["cbde126c","cbde126c"],"w:archimedes":["7f3d4276","7f3d4276"],"w:induktion":["5cc85f38","5cc85f38"],"w:induktionN0":["ad0c797b","ad0c797b"],"w:induktion2":["d9a17e05","d9a17e05"],"w:eindeutig":["c65aac12","c65aac12"],"w:mengengleich":["5754ba70","5754ba70"],"w:ringschluss":["65e81b01","65e81b01"],"w:gegenbeispiel":["09c32026","09c32026"],"w:fallunterscheidung":["394268cd","394268cd"],"w:entwederoder":["a7a9f4b8","a7a9f4b8"],"w:testen":["8f6f92e8","8f6f92e8"],"w:demorgan":["b0fb58a1","b0fb58a1"],"w:abspalten":["1039204f","1039204f"],"w:ausklammern":["01f43a19","01f43a19"],"w:ukette":["bb67a1ef","bb67a1ef"],"w:umformen":["3f24e3db","3f24e3db"],"w:quaderg":["53e7b4dc","53e7b4dc"],"w:mittel":["c0c445e9","c0c445e9"],"w:wahrheit":["57152d5f","57152d5f"],"w:ordnung":["403e272d","403e272d"],"w:summe":["e46afbe7","e46afbe7"],"w:binom":["5457d8d7","5457d8d7"],"w:intervallsch":["320f6c06","320f6c06"],"w:kompl":["f3c3934f","f3c3934f"],"w:konvdef":["0420b238","0420b238"],"w:teilfolge":["6fd444af","6fd444af"],"w:hp":["2457c291","2457c291"],"w:limsup":["7ae228ae","7ae228ae"],"w:bestdiv":["34391a51","34391a51"],"w:cauchy":["fde5f09c","fde5f09c"],"w:betrag":["5910cdd5","5910cdd5"],"w:potmono":["53041159","53041159"],"w:geosumme":["3bbbfdbb","3bbbfdbb"],"w:pascal":["9dcf1bc3","9dcf1bc3"],"w:binomsatz":["ee5d7eec","ee5d7eec"],"w:wohlordnung":["3aa05583","3aa05583"],"w:supchar":["dc16d696","dc16d696"],"w:maxsup":["1658ebe2","1658ebe2"],"w:supsumme":["ba405b1e","ba405b1e"],"w:dicht":["279b41a0","279b41a0"],"w:wurzel2":["e5e70c92","e5e70c92"],"w:komplbetrag":["886d3157","886d3157"],"w:konvbeschr":["9b2a21e1","9b2a21e1"],"w:indexshift":["1bc1cb2b","1bc1cb2b"],"w:grenzwertsaetze":["190b746d","190b746d"],"w:quetsch":["c6b3096d","c6b3096d"],"w:grenzmono":["b32d2b01","b32d2b01"],"w:monokonv":["6fdfe227","6fdfe227"],"w:bw":["ab47dee0","ab47dee0"],"w:widerspruch":["b1b9b9d2","b1b9b9d2"],"w:epswahl":["fb545ab7","fb545ab7"],"w:rekkonstr":["c2759489","c2759489"],"w:quantoren":["1e531419","1e531419"],"w:summenregeln":["cc7be576","cc7be576"],"w:pq":["874f5078","874f5078"],"w:faktor":["3c54cfc5","3c54cfc5"],
-  "s:A1":["797d341a","797d341a"],"s:A2":["d07407a9","d07407a9"],"s:A3":["cb2ad674","cb2ad674"],"s:A4":["c155d8d9","c155d8d9"],"s:A5":["8c384c1b","8c384c1b"],"s:B1":["2357ff7b","2357ff7b"],"s:B2":["81086277","81086277"],"s:B3":["f597b10c","f597b10c"],"s:B4":["fdcef54d","fdcef54d"],"s:B5":["41d951fb","41d951fb"],"s:B6":["507507f1","507507f1"],"s:B7":["177021d6","177021d6"],"s:C1":["0e389e67","0e389e67"],"s:C2":["9d72fb35","9d72fb35"],"s:C3":["534d58fc","534d58fc"],"s:C4":["c5e9e3aa","c5e9e3aa"],"s:C5":["31278530","31278530"],"s:C6":["7f140b66","7f140b66"]
+  "s:A1":["a606ff78","797d341a"],"s:A2":["2d0384e5","d07407a9"],"s:A3":["7b56b47e","cb2ad674"],"s:A4":["cd315a3f","c155d8d9"],"s:A5":["f0b93ee3","8c384c1b"],"s:B1":["de0f34ca","2357ff7b"],"s:B2":["36656ca3","81086277"],"s:B3":["feab48f6","f597b10c"],"s:B4":["71d84051","fdcef54d"],"s:B5":["38c184ac","41d951fb"],"s:B6":["b23fba3b","507507f1"],"s:B7":["f1aae011","177021d6"],"s:C1":["6b485652","0e389e67"],"s:C2":["d5c3848e","9d72fb35"],"s:C3":["a2f3c676","534d58fc"],"s:C4":["cb16f69f","c5e9e3aa"],"s:C5":["40b039ad","31278530"],"s:C6":["a11bfefa","7f140b66"],
+  "w:amgm":["29430519",""],"w:kwurzel":["e35e4bef",""],"w:gaussebene":["c77c2823",""],"w:kreisc":["c8efd616",""],"w:komplmult":["3910ff0d",""],"w:substitution":["bb2a2d1f",""]
 };
 function vhash(s){ let h = 0x811c9dc5; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, "0"); }
 const VUNITS = {};
-EVERY_TASK.forEach(a => { VUNITS[a.id] = vhash(JSON.stringify([a.t, a.u, a.p, a.geg, a.hinweis, a.kern, a.box, a.ergebnis, a.teile, a.fallen])); });
+EVERY_TASK.forEach(a => { VUNITS[a.id] = vhash(JSON.stringify([a.t, a.u, a.p, a.geg, a.hinweis, a.kern, a.box, a.ergebnis, a.teile, a.fallen], (k, v) => k === "pz" ? undefined : v)); });   /* pz (Puzzleteile) ist Wegweiser, kein Inhalt */
 Object.entries(TOOLS).forEach(([k,x]) => { VUNITS["w:" + k] = vhash(JSON.stringify([x.typ, x.n, x.d])); });
 Object.entries(STOFF).forEach(([k,x]) => { VUNITS["s:" + k] = vhash(JSON.stringify(x)); });
 function vstatus(id){ const r = VERIF[id], h = VUNITS[id]; return !r ? "u" : r[1] === h ? "g" : r[0] === h ? "v" : "u"; }
@@ -1713,7 +1756,8 @@ function slotGrid(u, mini){
   const nt = (u.nachtrag || []).map(x =>
     `<a class="nachtrag" href="${fileHref(x.file)}" target="_blank" rel="noopener" title="${esc(x.file)}">
       <span class="ntb">➕ NACHTRAG</span><span><b>zu Aufgabe ${x.aufgabe}${x.zu ? ` (${x.zu})` : ""}</b>${x.text ? ` — ${x.text}` : ""}</span></a>`).join("");
-  return `<div class="slots${mini ? " mini" : ""}">${cells}</div>${nt}`;
+  const pages = (lab, list, min) => (list && list.length >= min) ? `<div class="tafel"><span>${lab}:</span>${list.map((p,i) => fileLink(p, String(i+1), "tf")).join("")}</div>` : "";
+  return `<div class="slots${mini ? " mini" : ""}">${cells}</div>${pages("Tutor-Feedback, Seiten", u.fb, 2)}${pages("Tafelaufschrieb (Lösung aus der Übung)", u.tafel, 1)}${nt}`;
 }
 
 /* ---------- Mindmap: radialer Drill-down (eigener schlanker SVG-Renderer) ---------- */
@@ -1907,7 +1951,7 @@ function renderHome(){
 function ueTestatLink(u){
   const t = testatOfHue(u.n);
   if(!t) return `<div class="todo">Noch keinem Testat zugeordnet</div>`;
-  return `<a class="go" href="#/testat/${t.n}/b-h${u.n}">${t.status === "fertig" ? "Ausarbeitung in " + t.title : "Gehört " + (t.vorlaeufig ? "voraussichtlich " : "") + "zu " + t.title} (${t.datum}) →</a>`;
+  return `<a class="go" href="#/testat/${t.n}/b-h${u.n}">${t.status === "fertig" ? (t.vorlaeufig ? "Voraussichtlich in " : "Ausarbeitung in ") + t.title : "Gehört " + (t.vorlaeufig ? "voraussichtlich " : "") + "zu " + t.title} (${t.datum}) →</a>`;
 }
 
 /* ---------- Bereiche ---------- */
@@ -1922,6 +1966,7 @@ function renderVu(n){
   const v = VT.find(x => String(x.n) === String(n));
   if(!v){ renderBereich("vortrag"); return; }
   const ts = VU_TASKS.filter(a => a.vu === v.n), i = VT.indexOf(v), prev = VT[i-1], next = VT[i+1];
+  PAGE_BASE = `#/vu/${v.n}`;
   let h = crumbs([["#/","Übersicht"],["#/bereich/vortrag","Vortragsübung"],[null,`VÜ ${v.n}`]]) +
     `<div class="titlebar vt"><div class="ic">🗣️</div><h1>Vortragsübung ${v.n} <span class="h1sub">— ${v.themen.join(" · ")}</span></h1>${v.datum ? `<span class="pill">${v.datum}</span>` : ""}</div>
      <p class="lead">Kompakt zum Einprägen: <b>Aufgabe</b> (sinngemäß wie auf dem Blatt) → <b>Idee</b> in einem Satz → <b>Schlüsselschritte</b> → <b>Merksatz</b>.
@@ -1962,13 +2007,14 @@ function renderBereich(key){
   } else if(key==="uebung"){
     const nN = UE.reduce((k,u) => k + (u.nachtrag ? u.nachtrag.length : 0), 0);
     h += `<p class="lead">Die wöchentlichen Hausübungen — pro Blatt immer dieselben vier Plätze. Grau heißt: Datei gibt es (noch) nicht.
-      Hausübung 1–3 sind als Testat 1 komplett ausgearbeitet.</p>
+      Jedes Blatt hat eine eigene Seite mit Aufgaben, Puzzleteilen, Werkzeugkasten und Lösungen.</p>
       <div class="slotlegend">${UE_SLOTS.map(s => `<span><b>${s.nr}</b> ${s.icon} ${s.label}</span>`).join("")}
         <span><span class="ntag">➕ Nachtrag</span> nachgereicht/ergänzt${nN ? ` (${nN}×)` : ""}</span></div>
       <div class="matgrid">` +
       UE.map(u => `<div class="matcard" id="hu-${u.n}"><div class="mct">Hausübung ${u.n}${u.datum ? `<span class="date">Abgabe ${u.datum}</span>` : ""}${(u.nachtrag && u.nachtrag.length) ? `<span class="ntag">➕ Nachtrag</span>` : ""}</div>
         <ul class="topics">${u.themen.map(t => `<li>${t}</li>`).join("")}</ul>
         ${slotGrid(u)}
+        <a class="go" href="#/hu/${u.n}">Aufgaben, Puzzleteile & Lösungen →</a>
         ${ueTestatLink(u)}</div>`).join("") + `</div>`;
   } else if(key==="testate"){
     h += `<p class="lead">Die Testate finden in der Vortragsübung statt und fragen genau die Aufgaben der zugehörigen Hausübungen ab.</p>
@@ -1989,12 +2035,61 @@ function renderBereich(key){
   typeset(app);
 }
 
+/* ---------- Seite je Hausübung: wie die Testat-Seite, aber für EIN Blatt — ohne Kuchendiagramm und Merkzettel ---------- */
+function wireTaskPage(){
+  const rb = document.getElementById("btnRecall"), rh = document.getElementById("recallhint"), fb = document.getElementById("btnFold"), ow = document.getElementById("openWk");
+  if(rb) rb.addEventListener("click", () => {
+    const on = app.classList.toggle("recall");
+    rb.setAttribute("aria-pressed", String(on));
+    rb.textContent = on ? "👀 Abfrage-Modus beenden" : "🧠 Abfrage-Modus";
+    if(rh) rh.hidden = !on;
+    if(on) document.querySelectorAll("details.task, details.teil").forEach(d => { d.open = true; });
+    document.querySelectorAll(".rv.shown").forEach(x => x.classList.remove("shown"));
+  });
+  if(fb) fb.addEventListener("click", () => {
+    const ds = [...document.querySelectorAll("details.task")], anyOpen = ds.some(d => d.open);
+    ds.forEach(d => { d.open = !anyOpen; });
+    fb.textContent = anyOpen ? "▸ Alle Aufgaben aufklappen" : "▾ Alle Aufgaben zuklappen";
+  });
+  if(ow) ow.addEventListener("click", () => { const d = document.getElementById("wk"); if(!d) return; d.open = true; d.scrollIntoView({block:"start"}); });
+}
+function renderHu(n){
+  const b = BLAETTER.find(x => String(x.n) === String(n)), u = UE.find(x => String(x.n) === String(n));
+  if(!b && !u){ renderBereich("uebung"); return; }
+  const nr = Number(n), ts = b ? b.aufgaben : [], solved = ts.some(a => a.teile.some(p => p.schritte.length));
+  const secs = [...new Set(ts.map(a => a.sec))].map(id => SK_BY_ID[id]).filter(Boolean);
+  const nums = [...new Set(BLAETTER.map(x => x.n).concat(UE.map(x => x.n)))].sort((x, y) => x - y), i = nums.indexOf(nr), prev = nums[i-1], next = nums[i+1];
+  PAGE_BASE = `#/hu/${nr}`;
+  let h = crumbs([["#/","Übersicht"],["#/bereich/uebung","Übung"],[null,`Hausübung ${nr}`]]) +
+    `<div class="titlebar ue"><div class="ic">📝</div><h1>Hausübung ${nr}${b ? ` <span class="h1sub">— ${b.themen}</span>` : ""}</h1>${u && u.datum ? `<span class="pill">Abgabe ${u.datum}</span>` : ""}</div>
+     <p class="lead">Die Aufgaben stehen im Wortlaut des Blattes. Unter jeder Teilaufgabe: <b>🧩 Puzzleteile</b> — erst nur die Namen der Bausteine, die man braucht.
+       Antippen zeigt die Kurzerklärung; von dort geht es zur ausführlichen Erklärung mit Bild und Beispiel. ${solved ? "Darunter liegt die Lösung zum Aufklappen." : "Die Lösungen folgen."}</p>` +
+    (u ? `<div class="blattfiles">${slotGrid(u)}</div>` : "") +
+    `<div class="hul">${u ? ueTestatLink(u) : ""}${secs.length ? `<span class="fsec"><span class="lbl">Stoff dazu</span>${secs.map(s => `<a class="secchip" href="#/stoff/${s.id}">${s.id} · ${s.title}</a>`).join("")}</span>` : ""}</div>`;
+  if(ts.length){
+    h += `<div class="tbar">${solved ? `<button class="btn" id="btnRecall" aria-pressed="false" title="Nur Aufgabe und Schritt-Stichwörter zeigen — Inhalte einzeln aufdecken">🧠 Abfrage-Modus</button>` : ""}
+        <button class="btn" id="btnFold">▸ Alle Aufgaben aufklappen</button>
+        <button class="btn" id="openWk">🧰 Werkzeugkasten</button>
+        <div class="jump"><span class="jg"><b>HÜ ${nr}</b>${ts.map(a => `<a href="#/hu/${nr}/a-${a.id}" title="${esc(a.t + (a.u ? " — " + a.u : ""))}">A${a.nr}</a>`).join("")}</span></div></div>
+      <div class="recallhint" id="recallhint" hidden>🧠 <b>Abfrage-Modus:</b> Du siehst nur die Aufgabe und die Stichwörter der Schritte.
+        Überlege dir erst selbst, was hingehört — dann das graue Feld antippen, um es aufzudecken.</div>` +
+      renderWK(ts, `Hausübung ${nr}`, `#/hu/${nr}`) + ts.map(renderTask).join("");
+    const vc = { g:0, v:0, u:0 };
+    ts.forEach(a => { vc[vstatus(a.id)]++; });
+    h += `<p class="vfoot">Prüfstand der Aufgaben: ${vc.v} ✓ verifiziert · ${vc.g} ✓✓ generalgeprüft · ${vc.u} ? ungeprüft/geändert</p>`;
+  } else h += `<div class="note">Zu diesem Blatt sind die Aufgaben noch nicht eingepflegt — die Dateien stehen oben, soweit vorhanden.</div>`;
+  h += `<div class="pn">${prev != null ? `<a href="#/hu/${prev}">← Hausübung ${prev}</a>` : "<span></span>"}${next != null ? `<a href="#/hu/${next}">Hausübung ${next} →</a>` : "<span></span>"}</div>`;
+  app.innerHTML = h;
+  typeset(app);
+  wireTaskPage();
+}
+
 /* ---------- Testat-Seite ---------- */
 function testatTasks(t){ return (t.blaetter || []).flatMap(b => b.aufgaben); }
 
-/* Werkzeugkasten: nur die Werkzeuge, die in diesem Testat vorkommen */
-function renderWK(t){
-  const ids = new Set(testatTasks(t).map(a => a.id));
+/* Werkzeugkasten: nur die Puzzleteile, die in diesen Aufgaben vorkommen (ganzes Testat oder eine einzelne Hausübung) */
+function renderWK(tasks, title, base){
+  const ids = new Set(tasks.map(a => a.id));
   const used = k => (TOOL_USES[k] || []).filter(id => ids.has(id));
   let total = 0;
   const groups = TYPEN.map(ty => {
@@ -2003,11 +2098,11 @@ function renderWK(t){
     if(!items.length) return "";
     return `<div class="wkh" style="--c:${ty.col}">${ty.icon} ${ty.label} <span>${items.length}</span></div><div class="wkgrid">` +
       items.map(([k,x]) => `<div class="wkcard" id="w-${k}" style="--c:${ty.col}"><div class="wn">${x.n}</div><div class="wd">${x.d}</div>
-        <div class="wu">${used(k).map(id => `<a href="#/testat/${t.n}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div></div>`).join("") + `</div>`;
+        <div class="wu">${used(k).map(id => `<a href="${base}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}${TOOL_SEC[k] ? `<a class="deep" href="${pieceHref(k)}">Bild & Beispiel →</a>` : ""}</div></div>`).join("") + `</div>`;
   }).join("");
   if(!total) return "";
-  return `<details class="wk" id="wk"><summary>🧰 Werkzeugkasten ${t.title} — alle ${total} Werkzeuge auf einen Blick
-    <small>nach Typ sortiert · mit Sprung zu den Aufgaben</small></summary><div class="wkbody">${groups}</div></details>`;
+  return `<details class="wk" id="wk"><summary>🧰 Werkzeugkasten ${title} — alle ${total} Puzzleteile auf einen Blick
+    <small>nach Typ sortiert · mit Sprung zu den Aufgaben und zur ausführlichen Erklärung</small></summary><div class="wkbody">${groups}</div></details>`;
 }
 
 /* ---------- Themen-Kuchendiagramm (Anteile nach Punkten) ---------- */
@@ -2134,6 +2229,17 @@ const FIGS = {
   sup:    () => `<div class="figbox">${supSvg()}<div class="figcap">` +
     String.raw`Die Punkte \(1-\frac1n\) drängen sich bei \(1\), erreichen es aber nie. Alles ab \(1\) ist obere Schranke.` + `</div></div>`
 };
+let PAGE_BASE = null;                 /* Seite, die gerade Aufgaben zeigt (#/testat/1, #/hu/4, #/vu/3) — für Sprungmarken innerhalb der Seite */
+/* Puzzleteile eines Teils: ausdrücklich (pz) oder aus den Werkzeugen seiner Schritte */
+function partPieces(a, p){
+  if(p.pz && p.pz.length) return p.pz.filter(k => TOOLS[k]);
+  const s = []; (p.schritte || []).forEach(x => (x.w || []).forEach(k => { if(TOOLS[k] && !s.includes(k)) s.push(k); }));
+  return s.length ? s : (a.teile.length === 1 ? a.tools : []);
+}
+function pzHtml(a, p){
+  const ks = partPieces(a, p);
+  return ks.length ? `<details class="pz"><summary>🧩 Puzzleteile zeigen <span>(${ks.length})</span></summary><div class="pzl">${ks.map(k => wchip(k)).join("")}</div></details>` : "";
+}
 const RV = inner => `<div class="rvw"><div class="rvi">${inner}</div></div>`;      /* im Abfrage-Modus verdeckbar */
 function wchip(k, small){
   const x = TOOLS[k];
@@ -2217,9 +2323,9 @@ function renderTask(a){
   const hint = x => x ? `<div class="hint"><b>Hinweis:</b> ${x}</div>` : "";
   let q = a.geg ? `<p class="geg">${a.geg}</p>` : "";
   q += a.teile.length > 1
-    ? `<ol class="qparts">${a.teile.map(p => `<li><a class="qk" href="${a.base}/${teilId(a,p)}" title="zur Lösung von ${esc(p.k)}">${p.k}</a>
-        <div class="qt">${p.auf}${hint(p.hinweis)}</div>${p.p != null ? `<span class="qp">${p.p} P</span>` : ""}</li>`).join("")}</ol>`
-    : `<div class="qt">${a.teile[0].auf}</div>${hint(a.teile[0].hinweis)}`;
+    ? `<ol class="qparts">${a.teile.map(p => `<li><a class="qk" href="${PAGE_BASE || a.base}/${teilId(a,p)}" title="zur Lösung von ${esc(p.k)}">${p.k}</a>
+        <div class="qt">${p.auf}${hint(p.hinweis)}${pzHtml(a, p)}</div>${p.p != null ? `<span class="qp">${p.p} P</span>` : ""}</li>`).join("")}</ol>`
+    : `<div class="qt">${a.teile[0].auf}</div>${hint(a.teile[0].hinweis)}${pzHtml(a, a.teile[0])}`;
   q += hint(a.hinweis);
   const solved = a.teile.some(p => p.schritte.length);
   return `<details class="task" id="a-${a.id}" data-thema="${a.thema || ""}">
@@ -2263,6 +2369,7 @@ function renderTestat(n){
   if(!t){ renderBereich("testate"); return; }
   app.classList.remove("recall");
   TFILTER = null;
+  PAGE_BASE = `#/testat/${t.n}`;
   let h = crumbs([["#/","Übersicht"],["#/bereich/testate","Testate"],[null,t.title]]);
   if(!t.blaetter){
     h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title}</h1><span class="pill">${t.datum} · in der Vortragsübung</span></div>
@@ -2272,7 +2379,7 @@ function renderTestat(n){
   }
   const st = themenStats(t);
   h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title} <span class="h1sub">— ${t.sub}</span></h1><span class="pill">${t.datum} · in der Vortragsübung</span></div>
-    ${t.status === "fertig" ? "" : `<div class="note" style="margin-bottom:10px"><b>Vorläufig:</b> Der Umfang (${t.sub}) ist noch nicht bestätigt. Bisher stehen hier die Aufgaben im Wortlaut der Blätter und eine Einschätzung — die Lösungen folgen.</div>`}
+    ${t.vorlaeufig ? `<div class="note" style="margin-bottom:10px"><b>Vorläufig:</b> Der Umfang (${t.sub}) ist noch nicht bestätigt.${t.status === "fertig" ? "" : " Bisher stehen hier die Aufgaben im Wortlaut der Blätter und eine Einschätzung — die Lösungen folgen."}</div>` : ""}
     <p class="lead">Jede Aufgabe ist zum Einprägen aufbereitet: <b>📋 Aufgabe</b> im Wortlaut des Blattes → <b>💡 Idee</b> in einem Satz →
     <b>nummerierte Schritte</b> (links das Stichwort, rechts die Rechnung) → <b>🧠 Merksatz</b> → <b>⚠️ Fallen</b>.</p>` +
     vizHtml(t, st) + (t.analyse ? `<section class="viz anl"><h2>Was wird wichtig? — Einschätzung</h2>${t.analyse}</section>` : "") +
@@ -2286,10 +2393,10 @@ function renderTestat(n){
     </div>
     <div class="recallhint" id="recallhint" hidden>🧠 <b>Abfrage-Modus:</b> Du siehst nur die Aufgabe und die Stichwörter der Schritte.
       Überlege dir erst selbst, was hingehört — dann das graue Feld antippen, um es aufzudecken.</div>
-    <div class="tfbar" id="tfbar" hidden></div>` + (testatTasks(t).some(a => a.teile.some(p => p.merk)) ? renderMerkzettel(t) : "") + renderWK(t);
+    <div class="tfbar" id="tfbar" hidden></div>` + (testatTasks(t).some(a => a.teile.some(p => p.merk)) ? renderMerkzettel(t) : "") + renderWK(testatTasks(t), t.title, `#/testat/${t.n}`);
   for(const b of t.blaetter){
     const u = UE.find(x => x.n===b.n);          /* Dateien kommen aus UE (eine einzige Quelle) */
-    h += `<section class="blatt" id="b-${b.key}"><div class="blatthead"><h2><a href="#/bereich/uebung/hu-${b.n}" title="zur Hausübung ${b.n}">Hausübung ${b.n}</a></h2>
+    h += `<section class="blatt" id="b-${b.key}"><div class="blatthead"><h2><a href="#/hu/${b.n}" title="zur Seite der Hausübung ${b.n}">Hausübung ${b.n}</a></h2>
       <span class="bt">${b.themen}</span></div>${u ? `<div class="blattfiles">${slotGrid(u, true)}</div>` : ""}` +
       b.aufgaben.map(renderTask).join("") + `</section>`;
   }
@@ -2330,6 +2437,14 @@ function renderTestat(n){
 function scrollToAnchor(anchor){
   const el = document.getElementById(anchor);
   if(!el) return;
+  if(anchor.startsWith("p-")){                                 /* Puzzleteil auf der Themenseite: Karte samt Bild und Beispiel aufklappen */
+    const card = el.closest(".sti") || el;
+    card.querySelectorAll(".mpan").forEach(p => { p.hidden = false; });
+    card.querySelectorAll(".mbtn").forEach(b => b.setAttribute("aria-expanded", "true"));
+    card.scrollIntoView({block:"start"});
+    card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    return;
+  }
   if(anchor.startsWith("w-")){ const wk = document.getElementById("wk"); if(wk) wk.open = true; }
   const task = el.closest(".task");
   if(task && task.hidden) setThemaFilter(null);                /* Ziel ist weggefiltert → Filter aufheben */
@@ -2363,7 +2478,7 @@ function showToolPop(btn){
   wpop.innerHTML = `<div class="wpt">${ty.icon} ${ty.label}</div><div class="wpn">${x.n}</div><div class="wpd">${x.d}</div>
     ${(TOOL_USES[k] || []).length ? `<div class="wpu"><span>benutzt in</span>${TOOL_USES[k].map(id =>
       `<a href="${TASK_BY_ID[id].base}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div>` : ""}
-    ${SK_BY_ID[TOOL_SEC[k]] ? `<div class="wps"><a href="#/stoff/${TOOL_SEC[k]}">Thema ${TOOL_SEC[k]} · ${SK_BY_ID[TOOL_SEC[k]].title} →</a></div>` : ""}`;
+    ${SK_BY_ID[TOOL_SEC[k]] ? `<div class="wps"><a href="${pieceHref(k)}">Ausführlich mit Bild und Beispiel → <span style="font-weight:400">(${TOOL_SEC[k]} · ${SK_BY_ID[TOOL_SEC[k]].title})</span></a></div>` : ""}`;
   typeset(wpop);
   wpop.hidden = false;
   const r = btn.getBoundingClientRect(), pw = Math.min(380, window.innerWidth - 16);
@@ -2410,31 +2525,55 @@ function renderRef(key){
   typeset(app);
 }
 
-/* ---------- Themenseite: Inhalt aus STOFF, dazu Werkzeuge und Aufgaben ---------- */
+/* ---------- Themenseite: Bausteine (= Puzzleteile) mit Bild und Beispiel zum Aufklappen ----------
+   Baustein it: { y, n, b, w?, tk?:[Werkzeug-Schlüssel, die dieser Baustein erklärt], viz?:Bild-Beschreibung für FIG(), ex?:einfaches Beispiel }.
+   Sprungmarke je Schlüssel: #/stoff/<Thema>/p-<Schlüssel>. Werkzeuge des Themas ohne eigenen Baustein bekommen automatisch eine Karte. */
+function stoffCard(it){
+  const keys = (it.tk || []).filter(k => TOOLS[k]), uses = [...new Set(keys.flatMap(k => TOOL_USES[k] || []))];
+  const more = (it.viz ? `<button type="button" class="mbtn" data-more="v" aria-expanded="false">🖼 Bild</button>` : "") +
+               (it.ex ? `<button type="button" class="mbtn" data-more="e" aria-expanded="false">✏️ Beispiel</button>` : "");
+  return `<div class="sti"${keys.length ? ` id="p-${keys[0]}"` : ""} style="--c:${TYPCOL[it.y] || "var(--accent)"}">${keys.slice(1).map(k => `<i id="p-${k}"></i>`).join("")}
+    <div class="stn"><span class="sty">${STY[it.y] || ""}</span>${it.n}</div>
+    <div class="stb">${it.b}</div>${it.w ? `<div class="stw"><b>In Worten:</b> ${it.w}</div>` : ""}
+    ${more ? `<div class="mbar">${more}</div>` : ""}
+    ${it.viz ? `<div class="mpan" data-p="v" hidden>${FIG(it.viz)}</div>` : ""}${it.ex ? `<div class="mpan" data-p="e" hidden>${it.ex}</div>` : ""}
+    ${uses.length ? `<div class="wu"><span>kommt vor in</span>${uses.map(u => `<a href="${TASK_BY_ID[u].base}/a-${u}">${TASK_BY_ID[u].short}</a>`).join("")}</div>` : ""}</div>`;
+}
+app.addEventListener("click", e => {                      /* Bild / Beispiel einer Karte auf- und zuklappen */
+  const b = e.target.closest(".mbtn");
+  if(!b) return;
+  const p = b.closest(".sti").querySelector(`.mpan[data-p="${b.dataset.more}"]`);
+  if(!p) return;
+  p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden));
+});
 function renderSkript(id){
   const s = SK_BY_ID[id];
   if(!s){ renderHome(); return; }
   const ch = s.ch, i = SK_FLAT.indexOf(s), prev = SK_FLAT[i-1], next = SK_FLAT[i+1], x = STOFF[id];
+  const items = x ? x.items : [], covered = new Set(items.flatMap(it => it.tk || []));
+  const all = items.concat(Object.keys(TOOLS).filter(k => TOOL_SEC[k] === id && !covered.has(k)).map(k => ({ y:TOOLS[k].typ, n:TOOLS[k].n, b:TOOLS[k].d, tk:[k] })));
   let h = crumbs([["#/","Übersicht"],[null,`Teil ${ch.id} · ${ch.short}`],[null,s.id]]) +
     `<div class="titlebar sk" style="--c:${ch.col}"><div class="ic">${s.id}</div><h1>${s.title}</h1>${x ? vbadge("s:" + id) : ""}</div>
      <p class="lead">Teil ${ch.id}: ${ch.title}</p>`;
-  if(x){
-    h += `<div class="kern skern"><div class="lbl">Kernidee</div>${x.kern}</div>
-      <div class="blockh">📐 Definitionen, Sätze und Techniken</div>
-      <div class="stf">${x.items.map(it => `<div class="sti" style="--c:${TYPCOL[it.y] || "var(--accent)"}"><div class="stn"><span class="sty">${STY[it.y] || ""}</span>${it.n}</div>
-        <div class="stb">${it.b}</div>${it.w ? `<div class="stw"><b>In Worten:</b> ${it.w}</div>` : ""}</div>`).join("")}</div>`;
-    if(x.bsp && x.bsp.length) h += `<div class="blockh">✏️ Beispiele</div><div class="stf one">${x.bsp.map(b =>
+  if(x) h += `<div class="kern skern"><div class="lbl">Kernidee</div>${x.kern}</div>`;
+  else h += `<div class="note">Zu diesem Thema gibt es noch keine Ausarbeitung.</div>`;
+  if(all.length) h += `<div class="blockh">🧩 Bausteine — Definitionen, Sätze, Techniken</div>
+      ${all.some(it => it.viz || it.ex) ? `<div class="mall"><button type="button" class="btn sm" id="moreAll">Alle Bilder & Beispiele aufklappen</button></div>` : ""}
+      <div class="stf">${all.map(stoffCard).join("")}</div>`;
+  if(x && x.bsp && x.bsp.length) h += `<div class="blockh">✏️ Durchgerechnete Beispiele</div><div class="stf one">${x.bsp.map(b =>
       `<div class="sti bsp"><div class="stn">${b.t}</div><div class="stb">${b.b}</div></div>`).join("")}</div>`;
-    if(x.fallen && x.fallen.length) h += `<div class="falle"><div class="lbl">Typische Fallen</div><ul>${x.fallen.map(f => `<li>${f}</li>`).join("")}</ul></div>`;
-  } else h += `<div class="note">Zu diesem Thema gibt es noch keine Ausarbeitung.</div>`;
-  const wz = Object.keys(TOOLS).filter(k => TOOL_SEC[k] === id);
-  if(wz.length) h += `<div class="blockh">🧰 Werkzeuge zu diesem Thema</div><div class="wkgrid">${wz.map(k => { const t = TOOLS[k];
-      return `<div class="wkcard" id="w-${k}" style="--c:${TYPCOL[t.typ]}"><div class="wn">${t.n}</div><div class="wd">${t.d}</div>
-        <div class="wu">${(TOOL_USES[k] || []).map(u => `<a href="${TASK_BY_ID[u].base}/a-${u}">${TASK_BY_ID[u].short}</a>`).join("")}</div></div>`; }).join("")}</div>`;
+  if(x && x.fallen && x.fallen.length) h += `<div class="falle"><div class="lbl">Typische Fallen</div><ul>${x.fallen.map(f => `<li>${f}</li>`).join("")}</ul></div>`;
   h += taskBlocks(secTasks(id));
   h += `<div class="pn">${prev ? `<a href="#/stoff/${prev.id}">← ${prev.id} ${prev.title}</a>` : "<span></span>"}${next ? `<a href="#/stoff/${next.id}">${next.id} ${next.title} →</a>` : "<span></span>"}</div>`;
   app.innerHTML = h;
   typeset(app);
+  const ma = document.getElementById("moreAll");
+  if(ma) ma.addEventListener("click", () => {
+    const ps = [...app.querySelectorAll(".mpan")], open = ps.some(p => p.hidden);
+    ps.forEach(p => { p.hidden = !open; });
+    app.querySelectorAll(".mbtn").forEach(b => b.setAttribute("aria-expanded", String(open)));
+    ma.textContent = open ? "Alle Bilder & Beispiele zuklappen" : "Alle Bilder & Beispiele aufklappen";
+  });
 }
 
 /* ---------- Design-Notizen ----------
@@ -2483,7 +2622,15 @@ const DESIGN_NOTES = [
   { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 5: Themen querverweisen",
     x:"Verweise zwischen den Bereichen, z. B. wenn eine Aufgabe eines Übungsblatts ein Lemma aus dem Skript braucht." },
   { d:"2026-12-02", s:"erledigt", e:"2026-12-02", t:"To-do 6: Generalüberprüfung",
-    x:"Wenn To-do 1 bis 5 erledigt sind: einmal alles generalprüfen und im Prüfstand als ✓✓ stempeln." }
+    x:"Wenn To-do 1 bis 5 erledigt sind: einmal alles generalprüfen und im Prüfstand als ✓✓ stempeln." },
+  { d:"2026-12-07", s:"erledigt", e:"2026-12-08", t:"Puzzleteile: Hilfe in drei Stufen",
+    x:"Aufgaben sollen auch ungelöst nutzbar sein. Unter jeder Teilaufgabe ein Aufklapper „Puzzleteile“, der zuerst nur die Namen der nötigen Bausteine zeigt; Antippen gibt die Kurzerklärung; von dort Link zur ausführlichen Erklärung im Stoff." },
+  { d:"2026-12-07", s:"erledigt", e:"2026-12-08", t:"Seite je Hausübung",
+    x:"Im Bereich Übung von jeder Hausübung auf eine eigene Seite springen — aufgebaut wie die Testat-Seite, aber nur für dieses Blatt und ohne Kuchendiagramm und Merkzettel; mit Werkzeugkasten und „Stoff dazu“." },
+  { d:"2026-12-07", s:"erledigt", e:"2026-12-08", t:"Stoff: Bild und einfaches Beispiel zum Aufklappen",
+    x:"Jeder Baustein im Stoff bekommt, wo sinnvoll, ein leicht verständliches Bild und ein möglichst einfaches Beispiel — beides zugeklappt, damit die Seite übersichtlich bleibt. Beispiele mathematisch vorstellbar (kleine Zahlen, kleine Mengen), keine Alltags-Analogien. Übersicht und Verständlichkeit haben Vorrang." },
+  { d:"2026-12-07", s:"erledigt", e:"2026-12-08", t:"Ordner für 13 Abgaben",
+    x:"In Uebung_Abgaben für HA_01 bis HA_13 je die Unterordner Feedback_NN_Abgabe und Loesung_Tafelaufschrieb_NN_Abgabe. Inhalte werden verlinkt, aber (noch) nicht ausgewertet." }
 ];
 function renderNotizen(){
   const grp = [["offen","Offen — noch umzusetzen","var(--s2)"],["behalten","Behalten — gefällt, nicht ändern","var(--te)"],["erledigt","Erledigt","var(--muted)"]];
@@ -2506,11 +2653,13 @@ function route(){
   const p = hash.split("/");
   let view = hash || "home", anchor = null;
   /* Seiten mit Sprungmarken: #/testat/1/a-h1a2 · #/testat/1/w-<werkzeug> · #/bereich/uebung/hu-4 · #/vu/3/a-v3a1 · #/stoff/B4/w-supchar */
-  if(["testat","bereich","vu","stoff"].includes(p[0])){ view = p[0] + "/" + (p[1]||""); anchor = p[2] || null; }
+  if(["testat","bereich","vu","stoff","hu"].includes(p[0])){ view = p[0] + "/" + (p[1]||""); anchor = p[2] || null; }
   if(view===VIEW && anchor){ scrollToAnchor(anchor); return; }
   VIEW = view;
   app.classList.remove("recall");
+  PAGE_BASE = null;
   if(p[0]==="bereich") renderBereich(p[1]);
+  else if(p[0]==="hu") renderHu(p[1]);
   else if(p[0]==="vu") renderVu(p[1]);
   else if(p[0]==="testat") renderTestat(p[1]);
   else if(p[0]==="ref") renderRef(p[1]);
@@ -2537,7 +2686,7 @@ VU_TASKS.forEach(a => SEARCH_IX.push({ label:`VÜ ${a.vu} A${a.nr} · ${a.t}${a.
 HANDSON.forEach(t => SEARCH_IX.push({ label:t.title, tag:"Hands-on · " + t.tag, href:`#/ref/${t.key}` }));
 SK_FLAT.forEach(s => SEARCH_IX.push({ label:`${s.id} ${s.title}`, tag:`Stoff · Teil ${s.ch.id}`, href:`#/stoff/${s.id}` }));
 UE.forEach(u => {
-  SEARCH_IX.push({ label:`Hausübung ${u.n}`, tag:"Übung · " + u.themen.join(" · "), href:`#/bereich/uebung/hu-${u.n}` });
+  SEARCH_IX.push({ label:`Hausübung ${u.n}`, tag:"Übung · " + u.themen.join(" · "), href:`#/hu/${u.n}` });
   (u.nachtrag || []).forEach(x => SEARCH_IX.push({ label:`Nachtrag HÜ ${u.n} · Aufgabe ${x.aufgabe}`,
     tag:"Übung · Nachtrag" + (x.zu ? " · " + x.zu : ""), href:`#/bereich/uebung/hu-${u.n}` }));
 });

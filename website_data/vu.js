@@ -167,7 +167,7 @@ window.VU_BLAETTER = [
           { h:"k = 0", tag:"IS", b:R`\(\binom{n+1}0=1\in\mathbb N\).` },
           { h:"k ≥ 1", tag:"IS", w:["pascal"], b:R`\(\binom{n+1}k=\binom nk+\binom n{k-1}\) ist nach IV die Summe zweier natürlicher Zahlen, also natürlich.` }
         ] },
-      { k:"(c)", t:"Teilmengen zählen",
+      { k:"(c)", t:"Teilmengen zählen", pz:["binom","pascal"],
         auf:R`Überzeugen Sie sich davon, dass \(\binom nk\) die Anzahl der \(k\)-elementigen Teilmengen einer \(n\)-elementigen Menge beschreibt.`,
         idee:R`Die Anzahl der Teilmengen erfüllt dieselbe Rekursion wie das Pascalsche Dreieck — mit denselben Startwerten.`,
         schritte:[
@@ -185,7 +185,7 @@ window.VU_BLAETTER = [
         schritte:[
           { h:"Einsetzen", w:["binomsatz"], b:R`\[2^n=(1+1)^n=\sum_{k=0}^{n}\binom nk1^k\,1^{n-k}=\sum_{k=0}^{n}\binom nk\]` }
         ] },
-      { k:"(b)", t:"Deutung",
+      { k:"(b)", t:"Deutung", pz:["binom","binomsatz"],
         auf:R`Überlegen Sie sich, wie dies im Zusammenhang zu Aufgabe 1 (c) steht.`,
         idee:R`Beide Seiten zählen dasselbe: alle Teilmengen einer \(n\)-elementigen Menge.`,
         schritte:[
@@ -204,7 +204,7 @@ window.VU_BLAETTER = [
         schritte:[
           { h:"Urbild konstruieren", w:["abbildung"], b:R`Sei \(c\in C\). Weil \(f\) surjektiv ist, gibt es \(b\in B\) mit \(f(b)=c\). Weil \(g\) surjektiv ist, gibt es \(a\in A\) mit \(g(a)=b\). Also \((f\circ g)(a)=f(g(a))=f(b)=c\).` }
         ] },
-      { k:"(b)", t:"injektiv",
+      { k:"(b)", t:"injektiv", pz:["abbildung"],
         auf:R`Wenn \(f\) und \(g\) injektiv sind, dann ist auch \(f\circ g\) injektiv.`,
         idee:R`Von außen nach innen schälen: erst \(f\) weg, dann \(g\).`,
         schritte:[
@@ -442,7 +442,7 @@ window.VU_BLAETTER = [
           { h:"sup A ≤ s", b:R`\(s\) ist eine obere Schranke, \(\sup A\) die kleinste.` },
           { h:"s ≤ sup A", w:["grenzmono"], b:R`\(a_n\le\sup A\) für alle \(n\), also \(s=\lim a_n\le\sup A\).` }
         ] },
-      { k:"(b)", t:"Infimum",
+      { k:"(b)", t:"Infimum", pz:["supchar","grenzmono"],
         auf:R`Überlegen Sie sich, wie die entsprechenden Aussagen für inf lauten.`,
         idee:R`Spiegeln.`,
         schritte:[
