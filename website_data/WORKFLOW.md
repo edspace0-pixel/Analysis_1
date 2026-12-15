@@ -36,7 +36,8 @@ Verwendet wird nur der Inhalt, siehe Skript-Verfahren in Abschnitt 5.
 |---|---|
 | Dateien (Blatt, Lösung, Abgabe, Feedback, Tafelbild, Testat-Aufschrieb) | `py -I -X utf8 website_data/material_scan.py` → schreibt `material.js`, Links erscheinen von selbst (`--gliederung` zeigt Aufgabentitel/Punkte) |
 | Neue Vortragsübung | Themen in `VT_INFO` (index.html) + Aufgaben in `website_data/vu.js` anhängen (`sec` = Thema, `tools`) |
-| Neue Hausübung | Themen/Abgabe in `UE_INFO`; Aufgaben wie `HU_4_7` in index.html (Wortlaut, `schritte:[]`, je Teil möglichst gleich `pz`); Lösung als Block `window.HU_SOL[id]` in `website_data/hu47.js` (oder neue Datei gleicher Bauart + `<script>`). Seite `#/hu/<n>` entsteht von selbst |
+| Neue Hausübung | Themen/Abgabe in `UE_INFO`; Aufgaben wie `HU_4_7` in index.html (Wortlaut, `schritte:[]`, je Teil möglichst gleich `pz`); Lösung als Block `window.HU_SOL[id]` in `website_data/hu47.js` (Hausübung 4–7) bzw. `website_data/hu811.js` (Hausübung 8–11; Aufgaben in `HU_8_11`). Seite `#/hu/<n>` entsteht von selbst |
+| Korrigierte Abgabe oder geschriebenes Testat (Fotos) | Fotos **in Seitenreihenfolge** umbenennen (`fbNN_sMM.jpg`, `pruNN_sMM.jpg`, Tafelbilder `taNN_sMM.jpg` — siehe Abschnitt 4), Scan laufen lassen. Auswertung als Block `blaetter["hu<n>"]` bzw. `["t<n>"]` in `website_data/feedback.js` anhängen, bei `regeln` die `belege` und `aufg` ergänzen. Seite `#/fehler`, die Blöcke „Aus deiner Korrektur“ an den Aufgaben und die Checkliste auf der Seite des nächsten Testats folgen von selbst |
 | Umfang eines Testats ändert sich | nur `TESTATE[n].hue` anpassen — Kuchen, Merkzettel, Werkzeugkasten, Links folgen |
 | Neuer Stoff | Abschnitt in `SKRIPT` (index.html) + Eintrag in `STOFF` (`website_data/stoff.js`); neue Werkzeuge in `TOOLS_PLUS` + `TOOL_SEC` |
 Querverweise entstehen **nur** aus zwei Angaben: `sec` an jeder Aufgabe (Aufgabe → Thema) und `TOOL_SEC` (Werkzeug → Thema).
@@ -49,7 +50,9 @@ Themenseite, Hands-on-Seite, Werkzeug-Popover, Suche und Mindmap leiten alles We
 Nichts ist standardmäßig aufgeklappt. Beispiele: klein, konkret, mathematisch vorstellbar — keine Alltags-Analogien. Bild nur, wenn es etwas zeigt.
 Bilder sind Daten (`viz:{ t:"strahl", … }`), gezeichnet vom Bild-Baukasten `website_data/figuren.js` (alle Typen und Felder im Kopfkommentar dort).
 Ordner je Abgabe: `Uebung_Abgaben/HA_NN/Feedback_NN_Abgabe/` und `…/Loesung_Tafelaufschrieb_NN_Abgabe/` (für 01–13 angelegt, leere mit `.gitkeep`);
-der Scan verlinkt ihre Seiten, leere Blätter erscheinen nicht. Inhalte von Feedback und Tafelaufschrieb sind **noch nicht ausgewertet**.
+der Scan verlinkt ihre Seiten, leere Blätter erscheinen nicht. Ausgewertet (Stand 2026-12-15): Feedback Hausübung 1–5 und das
+geschriebene Testat 1 → `feedback.js`; Musterlösung und Tafelaufschrieb zu Blatt 6 und 7 → in die Lösungen in `hu47.js` eingearbeitet.
+Es gibt **11 Hausübungen** (die Ordner HA_12 und HA_13 sind leer und werden nicht gebraucht).
 
 ### Token-Sparregeln (verbindlich, in dieser Reihenfolge anwenden)
 1. **Lesen:** Nur diese Datei (Abschnitt 0) + gezielt per Suche die Stelle, die geändert wird. Nie die ganze index.html lesen,
@@ -69,18 +72,35 @@ Einzige Quelle: Konstante `DESIGN_NOTES` in index.html (Seite `#/notizen`, Knopf
 Neue Wünsche dort anhängen (`s:"offen"`), **erst auf Ansage umsetzen**, danach `s:"erledigt"` + Datum `e`. `s:"behalten"` = nicht ändern.
 Reine Layout-Änderungen ändern den Prüfstand nicht — Inhalt dabei nicht anfassen.
 
-### Stand der Prüfung (2026-12-08)
-141 Einheiten: **102 ✓✓ generalgeprüft** (Generalprüfung 2026-12-02: Hausübung 1–3, Vortragsübungen 1–7, 70 Werkzeuge)
-und **39 ✓ verifiziert** (neu am 2026-12-08, noch nicht generalgeprüft): 15 Lösungen Hausübung 4–7, 18 Themen im neuen
-Baustein-Schema, 6 neue Werkzeuge. Verfahren für Neues (Workflow, je Einheit eine Datei): schreiben → unabhängige Gegenprüfung
-(Mathematik; Bild/Format) → berechtigte Befunde einarbeiten; danach im Browser maschinell geprüft (Syntax, alle Teile vorhanden,
-alle Schlüssel bekannt, 0 Formelfehler, alle 150 Bilder rendern, keine überlappenden Beschriftungen).
-Einschränkung: Bei 8 der 15 Lösungen fiel die zweite Prüfung „Blatt/Form“ wegen eines Nutzungslimits aus — dort deckt nur die
-Mathematik-Prüfung und der Browser-Check ab. Bei der nächsten Generalprüfung mit erledigen.
+### Stand der Prüfung (2026-12-15)
+165 Einheiten (31 Hausübungs-Aufgaben, 20 Vortragsübungs-Aufgaben, 87 Werkzeuge, 20 Themen, 7 Korrektur-Einheiten `f:…`);
+`verifReport()` meldet **0 × „?“**, 101 × ✓✓, 64 × ✓.
+- **✓✓ generalgeprüft** (Generalprüfung 2026-12-02): Hausübung 1–3, Vortragsübungen 1–7, 69 Werkzeuge.
+- **✓ verifiziert:** Lösungen Hausübung 4–8, alle 20 Themen, 18 Werkzeuge (6 vom 2026-12-08, 11 zu Reihen, `w:bernoulli`),
+  die 7 Korrektur-Einheiten.
+- **Prüfung vom 2026-12-15, Hausübung 4–7 (= Testat 2):** je Blatt ein Prüfer (Wortlaut gegen das Blatt, jede Teilaufgabe selbst
+  gerechnet, Abgleich mit Musterlösung und Tafelaufschrieb) und eine unabhängige Gegenprüfung der Befunde samt Stichprobe; Blatt 7
+  wurde zweimal unabhängig geprüft (zwei Prüfer, zwei Gegenprüfer). Ergebnis: **kein Rechen- oder Logikfehler**; eingearbeitet
+  wurden rund 60 Formfragen (Aussage A(n) benennen, IV ausschreiben, Stelle der IV markieren, Schlusssatz der Induktion,
+  Voraussetzung eines zitierten Satzes nennen, Definition statt Charakterisierung, Kurzweg der Tafel) und neue Fallen aus den
+  eigenen Korrekturen. Damit ist auch die am 2026-12-08 ausgefallene Prüfung „Blatt/Form“ nachgeholt.
+  Ein widerlegter Befund (h7a4: „ℝ ist vollständig: Jede reelle Cauchy-Folge konvergiert“) blieb unverändert.
+- **Hausübung 8 und Teil D (Reihen):** je ein unabhängiger Prüfer (alles selbst gerechnet, Zahlenbeispiele mit Brüchen); 16 Befunde
+  eingearbeitet, darunter ein echter Fehler (Majoranten-Aussage ohne Betrag in der Kernidee von D2). Keine Gegenprüfung der Befunde
+  — sie wurden beim Einarbeiten einzeln nachgerechnet. Mit dem Skript nicht abgleichbar (es endet vor Cauchy-Folgen und Reihen).
+- **Korrektur-Einheiten** (`f:hu1` … `f:hu5`, `f:t1`, `f:regeln`): aus den Fotos gelesen; ein zweites Mal gegengelesen wurden
+  Hausübung 2, Hausübung 5 und Testat 1 ganz, bei Hausübung 1, 3 und 4 die Seiten mit den Abzügen. Punkte Testat 1, Aufgabe 3,
+  unsicher gelesen (steht so auf der Seite).
+- **Lehre aus diesem Lauf:** Der Browser-Check muss neben `.katex-error` auch **rot gesetzte unbekannte Befehle** zählen
+  (`.katex [style*="cc0000"]`) — KaTeX meldet einen unbekannten Befehl nicht als Fehler-Element. So blieb ein `\tox` (aus
+  `\to(x^*)` nach Suchen-und-Ersetzen) zunächst unbemerkt; gefunden hat ihn die Gegenprüfung. Beim Ersetzen von Symbolen prüfen,
+  ob davor ein Befehl ohne Leerzeichen endet.
 `pz` (Puzzleteile) zählt nicht zum Inhalts-Hash — es ist Wegweiser wie `tools` und `sec`.
 Für eine Generalprüfung: Ausschnitte mit einem kleinen Skript in Textdateien legen (Werkzeuge + Aufgaben + Blatt-Auszug),
 damit die Prüfer nicht die ganze index.html lesen. Agenten ggf. auf einem anderen Modell laufen lassen (`model:'opus'`),
-wenn das Kontingent des Hauptmodells knapp ist — zwei Läufe sind am Limit abgebrochen.
+wenn das Kontingent des Hauptmodells knapp ist — mehrere Läufe sind am Limit abgebrochen. Ergebnisse abgebrochener Läufe stehen
+im `journal.jsonl` des Laufs und lassen sich von dort retten. Befunde als `alt → neu` liefern lassen (alt = eindeutiger Ausschnitt)
+und mit einem Skript einsetzen, das bei Nichttreffer nichts schreibt; einzelne Stempel: Hash aus `VUNITS[id]` in `VERIF` eintragen.
 
 Interaktive, **offline** lauffähige Lern-Übersicht als eine Datei: `../index.html`
 (liegt direkt im Ordner `00_Analysis_1`, damit sie die PDFs in `Testate/`, `Uebung_Abgaben/`,
@@ -93,19 +113,29 @@ Stil und Technik wie die Analysis-2- und LAG-2-Seiten (KaTeX lokal, Hash-Routing
    Werkzeuge und alle passenden Aufgaben ihrer Themen (`HANDSON[].secs`)
 3. **Mindmaps** — radialer Drill-down (Renderer `RadialMap`): *Nach Thema* (Stoffgliederung) und
    *Nach Typ* (Werkzeuge: Definitionen · Sätze · Beweistechniken · Rechentricks)
-4. **Stoff nach Themen** — eigene Gliederung in drei Teilen A/B/C mit 18 Themen (`#/stoff/<id>`, z. B. `#/stoff/B4`)
+4. **Stoff nach Themen** — eigene Gliederung in vier Teilen A–D mit 20 Themen (`#/stoff/<id>`, z. B. `#/stoff/B4`)
 
-## 2. Stand (2026-12-08)
-- **Testat 1** (`#/testat/1`, 20.11.2026) = Hausübung 1–3: 12 Aufgaben ausgearbeitet.
-- **Testat 2** (`#/testat/2`, 18.12.2026) = voraussichtlich Hausübung 4–7 (`vorlaeufig:true`): 15 Aufgaben ausgearbeitet
-  (36 Teilaufgaben, 150 Schritte; `hu47.js`). **Testat 3:** 29.01.2027, Umfang offen.
-- **Seite je Hausübung** (`#/hu/<n>`, 1–7): Dateien, „Stoff dazu“, Werkzeugkasten, Aufgaben mit Puzzleteilen und Lösungen —
-  ohne Kuchen und Merkzettel. Erreichbar von jeder Karte im Bereich Übung und von der Testat-Seite.
+Über den Kacheln steht eine Zeile „Als Nächstes“ (nächstes Testat mit Datum, Link zur Fehleranalyse); in der Kopfzeile der Knopf
+„🖍️ Korrektur“ (`#/fehler`).
+
+## 2. Stand (2026-12-15)
+- **Testat 1** (`#/testat/1`, 20.11.2026) = Hausübung 1–3: 12 Aufgaben ausgearbeitet; oben „Ergebnis & Korrektur“ aus dem
+  geschriebenen Testat (28/40; Fotos `pru01_s01…s04`).
+- **Testat 2** (`#/testat/2`, 18.12.2026) = Hausübung 4–7 (**bestätigt**, kein `vorlaeufig` mehr): 15 Aufgaben ausgearbeitet
+  (`hu47.js`), am 2026-12-15 gegen Blatt, Musterlösung (Blatt 4 Aufgabe 2, Blatt 6, Blatt 7) und Tafelaufschrieb (Blatt 6, 7) geprüft.
+  Oben die „Checkliste aus deinen Korrekturen“ (11 Regeln).
+- **Testat 3** (`#/testat/3`, 29.01.2027) = Hausübung 8–11 (`TESTATE[2].hue`); bisher nur Hausübung 8 (4 Aufgaben, `hu811.js`).
+- **Fehleranalyse** (`#/fehler`): Korrekturen von Hausübung 1–5 und Testat 1 ausgewertet — 58 Befunde, 11 Regeln, Punkte je Blatt.
+  An jeder betroffenen Aufgabe steht der Block „Aus deiner Korrektur“.
+- **Seite je Hausübung** (`#/hu/<n>`, 1–8): Dateien, „Stoff dazu“, Werkzeugkasten, Aufgaben mit Puzzleteilen und Lösungen.
 - **Vortragsübungen 1–7** (`#/vu/<n>`): 20 Aufgaben kompakt ausgearbeitet; Blatt, Lösung, Tafelbilder verlinkt.
-- **Stoff** (`#/stoff/<id>`): 18 Themen, 178 Bausteine, davon 150 mit Bild und alle mit Beispiel; 76 Werkzeuge (= Puzzleteile).
-- **Übung/Dateien:** HÜ 1–7 mit 4 Slots; Feedback-Seiten (HA_01) und Tafelaufschrieb (HA_06) verlinkt, nicht ausgewertet.
+- **Stoff** (`#/stoff/<id>`): 20 Themen (neu Teil D: Reihen, D1 und D2), 190 Bausteine, davon 152 mit Bild und alle mit Beispiel;
+  87 Werkzeuge (= Puzzleteile).
+- **Übung/Dateien:** HÜ 1–8 mit 4 Slots; Feedback-Fotos HÜ 1–5, Tafelaufschrieb HÜ 6 und 7, Musterlösung HÜ 6 und 7 verlinkt.
   HÜ 6: Abgabedatum auf dem Blatt widersprüchlich → kein Datum eingetragen.
-- **Noch leer:** Klausur-Bereich (kein Material), Testat 3, Hausübung 8–13 (Ordner vorbereitet).
+- **Noch leer:** Klausur-Bereich (kein Material), Hausübung 9–11.
+- **Offene Sachfragen:** Der Aufschrieb von Testat 1 nennt in der Fußzeile den 02.12.2026, die Seite führt den 20.11.2026 (nicht
+  geändert — Nutzer fragen). Punkte von Testat 1, Aufgabe 3, sind auf dem Foto schwer zu lesen (5 oder 8; eingetragen 5 → 28/40).
 
 ## 3. Testat-Seite (Nutzer-Vorgabe: übersichtlich, strukturiert, zum Auswendiglernen)
 Leitgedanke: **Im Testat wird genau das abgefragt, was in den Hausübungen dran war.** Deshalb ist jede Aufgabe zum
@@ -150,20 +180,23 @@ Schritt = { h (Stichwort, 2–5 Wörter), tag? ("IA"|"IV"|"IS"|"Existenz"|"Einde
 - 2 px Lücke in Flächenfarbe zwischen den Stücken (kein Rahmen); Prozent-Beschriftung nur auf Stücken ab 12 %;
   Text trägt nie die Stückfarbe; Tooltip auf Hover und Tastatur-Fokus; Reihenfolge: größtes Stück zuerst, ab 12 Uhr im Uhrzeigersinn.
 
-## 4. Übrige Daten (index.html + drei Datendateien in `website_data/`)
+## 4. Übrige Daten (index.html + Datendateien in `website_data/`)
 | Wo | Konstante | Inhalt |
 |---|---|---|
 | `material.js` (erzeugt) | `window.MATERIAL` | Dateipfade aller Vortragsübungen/Hausübungen — nie von Hand ändern, `material_scan.py` laufen lassen |
-| `stoff.js` | `TOOLS_PLUS`, `TOOL_SEC`, `STOFF[id]` | 44 weitere Werkzeuge · Zuordnung Werkzeug → Thema (alle 76) · je Thema ein Block mit Bausteinen `{ y, n, tk?, b, w?, viz?, ex? }` |
+| `stoff.js` | `TOOLS_PLUS`, `TOOL_SEC`, `STOFF[id]` | 55 weitere Werkzeuge · Zuordnung Werkzeug → Thema (alle 87) · je Thema ein Block mit Bausteinen `{ y, n, tk?, b, w?, viz?, ex? }`; Teil D (Reihen) steht am Dateiende |
 | `vu.js` | `VU_BLAETTER` | Aufgaben der Vortragsübungen (Testat-Schema ohne Punkte/`thema`; `k` je Aufgabe mit verschiedenen Buchstaben) |
 | `hu47.js` | `window.HU_SOL` | Lösungen Hausübung 4–7: je Aufgabe `tools, kern, ergebnis?, fallen` und je Teil (Schlüssel = `k`) `t, pz, idee, schritte, fazit?, merk` — wird beim Laden in `BLAETTER` eingesetzt |
+| `hu811.js` | `window.HU_SOL` | Lösungen Hausübung 8–11 (bisher nur 8), gleiche Bauart wie `hu47.js` |
+| `feedback.js` | `window.FEEDBACK` | ausgewertete Korrekturen: `kat` (Fehlerarten), `regeln[{k, t, kat, kurz, warum, falsch, richtig, belege, aufg}]`, `blaetter["hu<n>" / "t<n>"]` mit `gesamt, kurz, fazit, punkte[{a, e, m, kurz}], lehren, staerken, befunde[{id, s (Foto-Seite), a (Aufgaben-ID), ta? (Aufgabe im Testat), teil, art, kat, zitat, stelle, diagnose, richtig, abzug, regel, sicher}]`. `art`: `fehler` / `hinweis` = Anmerkung des Korrektors · `eigen` = nicht angestrichen, beim Nachrechnen aufgefallen · `lob`. Wird von Hand gepflegt (Schreibregeln wie `stoff.js`) |
 | `figuren.js` | `FIG(spec)` | Bild-Baukasten: strahl · folge · graph · ebene · pfeile · venn · tabelle · kette · pascal · cantor · svg |
 | index.html | `BEREICHE` | die 4 Kacheln oben |
 | index.html | `VT_INFO`, `VT` · `UE_INFO`, `UE`, `UE_SLOTS` | Themen/Termine je Vortragsübung bzw. Hausübung; Dateien kommen aus `MATERIAL`; Renderer `vuFiles(v)`, `slotGrid(u, mini)` |
 | index.html | `HANDSON` | Hands-on-Kacheln mit `secs` (Themen) — Inhalt der Seite wird abgeleitet |
 | index.html | `SKRIPT` | eigene Stoffgliederung: Teile A/B/C → Themen (`id`, `title`) |
 | index.html | `TOOLS`, `TYPEN` | 32 Werkzeuge aus Testat 1: `{typ, n (Name), d (Ein-Satz-Erklärung)}` |
-| index.html | `T1_BLAETTER`, `HU_4_7`, `TESTATE` | Hausübungs-Aufgaben; `TESTATE[n].hue` legt den Umfang eines Testats fest |
+| index.html | `T1_BLAETTER`, `HU_4_7`, `HU_8_11`, `TESTATE` | Hausübungs-Aufgaben; `TESTATE[n].hue` legt den Umfang eines Testats fest |
+| index.html | `FB`, `fbCard`, `fbTask`, `fbSheet`, `fbCheck`, `fbMini`, `renderFehler` | Korrektur-Ansichten: Befund-Karte · Block an der Aufgabe · Zusammenfassung je Blatt · Checkliste fürs nächste Testat · Seite `#/fehler` (Sprungmarken `fb-<Befund>`, `r-<Regel>`). Prüfstand-Einheiten `f:<Blatt>` und `f:regeln` |
 | index.html | `ALL_TASKS`, `VU_TASKS`, `EVERY_TASK`, `TOOL_USES`, `toolHref`, `secTasks` | abgeleitet: Aufgabenlisten, Werkzeug → Aufgaben, Thema → Aufgaben |
 
 Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<id>`) · `renderRef` (`#/ref/<key>`) — alle nutzen
@@ -175,7 +208,7 @@ Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<i
 | 1 📄 Aufgabe | `slots.aufgabe` | `Uebung_Abgaben/HA_xx/Hausübungxx.pdf` (offizielles Blatt) |
 | 2 📤 Abgabe | `slots.abgabe` | `Uebung_Abgaben/HA_xx/Hausuebung_xx_Abgabe.pdf` |
 | 3 ✍️ Testat-Aufschrieb | `slots.aufschrieb` | `Testate/Testat_xx/…` (falls vorhanden) |
-| 4 🧑‍🏫 Tutor-Feedback | `slots.feedback` | korrigierte Abgabe als PDF (sobald vorhanden) |
+| 4 🖍️ Tutor-Feedback | `slots.feedback` | korrigierte Abgabe: PDF oder Fotos `Feedback_NN_Abgabe/fbNN_sMM.jpg` |
 
 - Fehlt eine Datei → `null` → grauer, nicht klickbarer Platzhalter („fehlt“ / „noch keiner“ / „noch keins“).
 - `notes.<slot>` = kleiner Hinweis unter dem Slot (z. B. HÜ 1: Testat-Aufschrieb = identische Datei wie die Abgabe).
@@ -183,6 +216,10 @@ Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<i
   und orange Zeile „➕ NACHTRAG zu Aufgabe n“ unter den Slots — auch auf der Testat-Seite.
 - Die Testat-Seite liest die Dateien pro Blatt ebenfalls aus `UE` (eine Quelle).
 - Sprungmarken: `#/bereich/uebung/hu-<n>`. Neue Datei einhängen = Pfad im passenden Slot eintragen.
+- **Dateinamen für Fotos** (NN = Blatt bzw. Testat, MM = Seite, beide zweistellig, in Seitenreihenfolge):
+  `Uebung_Abgaben/HA_NN/Feedback_NN_Abgabe/fbNN_sMM.jpg` (Korrektur) · `…/Loesung_Tafelaufschrieb_NN_Abgabe/taNN_sMM.jpg`
+  (Tafelaufschrieb; eine Musterlösung als PDF liegt im selben Ordner) · `Testate/Testat_NN/PRU_Testat_NN/pruNN_sMM.jpg`
+  (geschriebenes Testat mit Korrektur). Reihenfolge am Inhalt prüfen (Aufgabe 1 zuerst), nicht am Aufnahmedatum.
 
 ## 5. Regeln / Fallstricke
 - Text-/Formelfelder als `String.raw` mit Backticks; darin **keine Backticks** und kein Dollar-Zeichen vor `{`.
@@ -210,6 +247,11 @@ Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<i
   ℕ → X; Ordnung über positive Elemente K⁺; Vollständigkeit als Trennungseigenschaft; sup = kleinste obere Schranke (sonst ∞);
   Bernoulli für a > −1; Häufungspunkt einer Folge = unendlich viele Indizes in jeder ε-Umgebung; lim a_n = ∞ mit a_n > K;
   lim sup = lim sup{a_k : k ≥ n}.
+- **Persönliche Daten:** Die Feedback- und Testat-Fotos zeigen Namen und Matrikelnummern (auch die eines zweiten Studenten).
+  Nichts davon in Texte der Seite, in `feedback.js`, in Dateinamen oder in Ausgaben übernehmen.
+- **Korrektur-Texte:** Was der Korrektor geschrieben hat (`zitat`), getrennt halten von eigener Deutung (`diagnose`) und von
+  Stellen, die nicht angestrichen waren (`art:"eigen"`). Unsicher Gelesenes mit `sicher:false` kennzeichnen statt glätten.
+- **Emoji:** keine zusammengesetzten Emoji (mit Verbindungszeichen U+200D) — Windows 10 zeigt sie als zwei Zeichen.
 - **Git:** Der Ordner ist ein Git-Repo des Nutzers. Nicht committen, nichts am Repo-Zustand ändern, außer es wird ausdrücklich verlangt.
 
 ## 6. Verifikation (so geprüft)
@@ -261,9 +303,19 @@ Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.cla
   Hinweis fürs Testen über den lokalen Server: Der Browser hält die Datendateien im Cache — nach Änderungen an `website_data/*.js`
   einmal `fetch(datei, {cache:'reload'})` oder Hard-Reload, sonst sieht man alte Daten.
 
+- **2026-12-14/15 — Phase 11 (Korrekturen auswerten, Testat 2 absichern, Hausübung 8):** Feedback-Fotos Hausübung 2–5, Testat 1
+  und Tafelaufschrieb Blatt 7 umbenannt (`fbNN_sMM`, `pruNN_sMM`, `taNN_sMM`), Scan kennt Musterlösung und geschriebenes Testat.
+  Neue Datei `feedback.js` (58 Befunde, 11 Regeln), Seite `#/fehler`, Block „Aus deiner Korrektur“ an den Aufgaben, „Ergebnis &
+  Korrektur“ auf der Seite von Testat 1, Checkliste auf der Seite von Testat 2, Zeile „Als Nächstes“ auf der Startseite.
+  Testat 2 bestätigt (Hausübung 4–7), Testat 3 = Hausübung 8–11. Hausübung 8 (`HU_8_11`, `hu811.js`), Stoff Teil D (Reihen: D1, D2,
+  11 Werkzeuge). Lösungen Hausübung 4–7 geprüft und nachgeschärft (siehe „Stand der Prüfung“); in h6a3 heißt der Grenzwert jetzt
+  wie auf dem Blatt \(x_*\). Feedback-Slot-Symbol 🖍️ statt eines zusammengesetzten Emoji.
+
 ## 8. Nächste Schritte (Vorschlag)
-1. Feedback (HA_01) und Tafelaufschriebe (HA_06) auswerten, sobald gewünscht — z. B. Abweichungen zu den Lösungen und typische Abzüge.
-2. Umfang von Testat 2 bestätigen (`vorlaeufig` entfernen); Hausübung 8 ff. und Testat 3 einpflegen, sobald Blätter da sind.
-3. Generalprüfung der 39 neuen Einheiten (✓ → ✓✓), dabei die ausgefallene Blatt/Form-Prüfung nachholen.
-4. Neue Skript-Seiten (`skript_stand.py`) in `STOFF` einarbeiten; C6 (Cauchy-Folgen) mit dem Skript abgleichen.
+1. Hausübung 9–11 einpflegen, sobald die Blätter da sind (`HU_8_11`, `hu811.js`, `UE_INFO`); neue Korrekturen (Hausübung 6 ff.,
+   Testat 2) wie in Abschnitt 0 beschrieben auswerten.
+2. Auf Ansage Generalprüfung (✓ → ✓✓) für Hausübung 4–8, Teil D und die Korrektur-Einheiten; Hausübung 8 und Teil D dabei mit dem
+   Skript abgleichen, sobald es Cauchy-Folgen und Reihen enthält.
+3. Datum von Testat 1 klären (Seite: 20.11.2026, Aufschrieb: 02.12.2026) und die Punktzahl von Aufgabe 3 nachtragen.
+4. Neue Skript-Seiten (`skript_stand.py`) in `STOFF` einarbeiten; C6 (Cauchy-Folgen) und Teil D mit dem Skript abgleichen.
 5. Klausurbereich füllen, sobald Material da ist.

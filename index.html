@@ -632,6 +632,93 @@ details.pz > summary span{font-weight:600; color:var(--muted)}
 .hul{display:flex; flex-wrap:wrap; gap:8px 22px; align-items:baseline; margin:10px 0 14px}
 .hul .fsec{margin:0}
 .secchip{border:1px solid var(--line); padding:1px 9px; background:var(--panel)}
+
+/* ---------- Korrektur & Fehleranalyse (Daten: website_data/feedback.js) ----------
+   Eine Farbe für alles, was vom Korrektor kommt (--fbc); „So gehört es hin“ trägt das Grün der Fazit-Felder. */
+:root{ --ch4:#b45309; --fbc:#c2410c }
+[data-theme="dark"]{ --ch4:#fbbf24; --fbc:#fb923c }
+.fbpts{font-size:11.5px; font-weight:700; color:var(--fbc); border:1px solid var(--fbc); padding:0 7px; white-space:nowrap}
+details.fbt{margin-top:16px; border-left:3px solid var(--fbc); background:color-mix(in srgb, var(--fbc) 6%, var(--panel))}
+details.fbt > summary{cursor:pointer; list-style:none; padding:10px 16px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline}
+details.fbt > summary::-webkit-details-marker{display:none}
+details.fbt > summary::before{content:"\25B8"; color:var(--muted); font-size:13px; width:12px}
+details.fbt[open] > summary::before{content:"\25BE"}
+details.fbt > summary .fbtt{font-weight:800}
+details.fbt > summary span + span{color:var(--muted); font-size:.92em}
+.fbl{padding:2px 16px 14px; display:grid; gap:10px}
+.fbl0{padding:6px 0 0}
+.fbb{--c:var(--fbc); background:var(--panel); border:1px solid var(--line); padding:10px 14px; scroll-margin-top:90px; min-width:0}
+.fbb.flash,.fbrule.flash{animation:flash 1.6s ease-out}
+.fbh{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:12.5px; margin-bottom:6px}
+.fbpg{font-weight:700; text-decoration:none; border:1px solid var(--line); padding:0 7px; background:var(--bg); white-space:nowrap}
+a.fbpg:hover{border-color:var(--fbc)}
+.fbsrc{color:var(--muted)}
+.fbk{font-weight:800; letter-spacing:.4px; text-transform:uppercase; font-size:10.5px; color:#fff; background:var(--fbc); padding:1px 7px; white-space:nowrap}
+[data-theme="dark"] .fbk{color:#0f141b}
+.fb-lob .fbk{background:var(--te)} .fb-hinweis .fbk,.fb-eigen .fbk{background:var(--muted)}
+.fb-eigen{border-style:dashed}
+.fbok{font-size:11.5px; font-weight:700; color:var(--te); border:1px solid var(--te); padding:0 7px}
+.fbab{font-size:11.5px; font-weight:700; color:var(--fbc); margin-left:auto}
+.fbq,.fbr{display:grid; grid-template-columns:128px minmax(0,1fr); gap:2px 14px; padding:6px 0; border-top:1px dashed var(--line)}
+.fbq .lbl,.fbr .lbl{margin:4px 0 0}
+.fbq .fbz{font-style:italic}
+.fbq small{color:var(--muted)}
+.fbr > div{overflow-x:auto; overflow-y:hidden; padding-bottom:1px}
+.fbr .katex-display,.frx .katex-display{margin:.45em 0}
+.fbgood{background:color-mix(in srgb, var(--te) 7%, var(--panel)); border-top:0; border-left:3px solid var(--te); padding:8px 12px; margin-top:6px}
+.fbrl{margin-top:8px; font-size:12.5px}
+.fbrl a,.fbmore a,.fbmini{font-weight:700; text-decoration:none}
+.fbrl a:hover,.fbmore a:hover,.fbmini:hover{text-decoration:underline}
+.fbmini{font-size:13px; color:var(--fbc)}
+.fbs{border-left:4px solid var(--fbc)}
+.fbfz{margin:10px 0 8px}
+.fbmore{margin:12px 0 0; font-size:.92em; color:var(--muted)}
+.fbtw{overflow-x:auto}
+.fbpt{border-collapse:collapse; margin:10px 0; width:100%; max-width:1100px}
+.fbpt th,.fbpt td{padding:6px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.fbpt th{font-size:10.5px; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); font-weight:800}
+.fbpt .num{white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums}
+.fbpt tbody tr:last-child td{border-bottom:0}
+.fbpt a{text-decoration:none; font-weight:700}
+.fbcols{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:10px 30px; margin-top:6px}
+.fbcols ul{margin:2px 0 0; padding-left:19px}
+.fbcols li{margin:4px 0}
+.fbchk{margin:8px 0 0; padding-left:26px}
+.fbchk li{margin:0; padding:8px 0; border-top:1px solid var(--line)}
+.fbchk li:first-child{border-top:0}
+.fbcr{font-weight:800; text-decoration:none; color:var(--ink)}
+.fbcr:hover{text-decoration:underline}
+.fbck{color:var(--muted); font-size:.95em}
+.fbs .wu,.fbrule .wu{margin-top:6px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; font-size:11.5px; color:var(--muted)}
+.fbs .wu a,.fbrule .wu a{font-size:11px; font-weight:700; text-decoration:none; border:1px solid var(--line); padding:0 6px; background:var(--panel)}
+.fbs .wu a:hover,.fbrule .wu a:hover{border-color:var(--fbc)}
+/* Seite #/fehler */
+.fbbars{display:grid; gap:7px; max-width:760px}
+.fbbar{display:grid; grid-template-columns:minmax(120px,210px) minmax(0,1fr) 34px; gap:12px; align-items:center; font-size:.95em}
+.fbtrack{display:block; height:12px; background:var(--bg); border:1px solid var(--line)}
+.fbtrack i{display:block; height:100%; background:var(--s1)}
+.fbbar b{text-align:right; font-variant-numeric:tabular-nums}
+.fbbar:hover .fbtrack i{filter:brightness(1.14)}
+.fbrules{display:grid; gap:12px}
+.fbrule{--c:var(--fbc); background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--fbc); padding:12px 16px 13px; scroll-margin-top:90px; min-width:0}
+.frh{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:baseline}
+.frh h3{margin:0; font-size:1.06em; flex:1 1 320px}
+.frn{display:inline-grid; place-items:center; min-width:26px; height:26px; border:1.5px solid var(--ink); font-weight:800; font-size:13px}
+.frw{margin:6px 0 8px; color:var(--muted)}
+.frx{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:10px}
+.frbad,.frgood{padding:8px 12px; border-left:3px solid var(--fbc); background:color-mix(in srgb, var(--fbc) 6%, var(--panel)); overflow-x:auto; overflow-y:hidden; min-width:0}
+.frgood{border-left-color:var(--te); background:color-mix(in srgb, var(--te) 7%, var(--panel))}
+.fbg{font-size:12px; font-weight:700; color:var(--fbc); border:1px solid var(--fbc); padding:0 7px}
+/* Startseite: nächstes Testat + Einstieg in die Fehleranalyse */
+.nowrow{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin:0 0 6px}
+.now{display:flex; gap:12px; align-items:center; padding:12px 16px; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--nc,var(--te)); text-decoration:none; color:var(--ink); box-shadow:var(--shadow)}
+.now:hover{border-color:var(--nc,var(--te))}
+.now .ni{font-size:22px}
+.now b{display:block}
+.now small{color:var(--muted); font-size:.88em}
+.now .ng{margin-left:auto; font-weight:800; color:var(--nc,var(--te))}
+.tafel a{padding:0 5px}
+@media (max-width:640px){ .fbq,.fbr{grid-template-columns:1fr; gap:0} .fbbar{grid-template-columns:110px minmax(0,1fr) 28px} }
 </style>
 <link rel="stylesheet" href="website_data/katex/katex.min.css">
 <script src="website_data/katex/katex.min.js"></script>
@@ -641,6 +728,8 @@ details.pz > summary span{font-weight:600; color:var(--muted)}
 <script src="website_data/stoff.js"></script>
 <script src="website_data/vu.js"></script>
 <script src="website_data/hu47.js"></script>
+<script src="website_data/hu811.js"></script>
+<script src="website_data/feedback.js"></script>
 </head>
 <body>
 <header>
@@ -657,6 +746,7 @@ details.pz > summary span{font-weight:600; color:var(--muted)}
       <input id="search" type="text" placeholder="Aufgabe, Werkzeug, Thema …" autocomplete="off">
       <div class="results" id="results"></div>
     </div>
+    <a class="btn hbtn" href="#/fehler" title="Fehleranalyse: was dem Korrektor wichtig ist">🖍️<span> Korrektur</span></a>
     <a class="btn hbtn" href="#/notizen" title="Design-Notizen: offene Layout-Wünsche">📝<span> Notizen</span></a>
     <button class="btn" id="theme" title="Hell/Dunkel umschalten">🌙</button>
   </div>
@@ -668,7 +758,7 @@ details.pz > summary span{font-weight:600; color:var(--muted)}
 
 <footer>
   Übersicht <b>Analysis 1</b> (Lienstromberg · WS 2026/27, Uni Stuttgart) · Formeln offline via KaTeX ·
-  fertig: Testat 1 — alles andere ist Gerüst und wird nach und nach gefüllt.
+  ausgearbeitet: Testat 1 und 2, Vortragsübungen 1–7, Stoff und Fehleranalyse — Testat 3 wächst mit den Hausübungen 8–11.
 </footer>
 <button class="totop" id="totop" title="nach oben">↑</button>
 
@@ -690,10 +780,10 @@ function fileLink(rel, label, cls){
 const BEREICHE = [
   { key:"vortrag", title:"Vortragsübung", icon:"🗣️", cls:"vt", badge:"ausgearbeitet",
     tag:"VÜ 1–7 · Plan, Schlüsselschritte, Merksätze · Blätter & Lösungen" },
-  { key:"uebung",  title:"Übung",         icon:"📝", cls:"ue", badge:"7 Blätter",
-    tag:"Hausübungen · je Blatt: Aufgaben, Puzzleteile, Lösungen, Dateien" },
-  { key:"testate", title:"Testate",       icon:"✅", cls:"te", badge:"2 / 3 ausgearbeitet",
-    tag:"20.11. · 18.12. · 29.01. — Testat 1 und 2 ausgearbeitet" },
+  { key:"uebung",  title:"Übung",         icon:"📝", cls:"ue", badge:"Blätter",
+    tag:"Hausübungen · je Blatt: Aufgaben, Puzzleteile, Lösungen, Korrektur" },
+  { key:"testate", title:"Testate",       icon:"✅", cls:"te", badge:"Testat 2 am 18.12.",
+    tag:"20.11. · 18.12. · 29.01. — Testat 1 und 2 ausgearbeitet, Testat 3 wächst" },
   { key:"klausur", title:"Klausur",       icon:"🎓", cls:"kl", badge:"folgt",
     tag:"Fahrplan, Altklausuren & Merkliste" }
 ];
@@ -718,12 +808,13 @@ const UE_INFO = {
   4:{ datum:"18.11.2026", themen:["Intervallschachtelung, Heron-Verfahren","Infimum & Supremum","Monotonie der Potenzen (Induktion)"] },
   5:{ datum:"25.11.2026", themen:["Komplexe Zahlen: Mengen skizzieren","Komplexe Gleichung z⁴ + 6z² = −5","Assoziativität der Multiplikation in ℂ","Konvergenz von Folgen per Definition"] },
   6:{ datum:"", themen:["Grenzwert und Konvergenz: ⁿ√a → 1, aⁿ/n! → 0","Nullfolgen","Monotone Konvergenz, Heron-Verfahren II","Häufungspunkte"] },
-  7:{ datum:"09.12.2026", themen:["Häufungspunkte","Bestimmt divergente Folgen","Limes inferior und Limes superior","Cauchy-Folgen"] }
+  7:{ datum:"09.12.2026", themen:["Häufungspunkte","Bestimmt divergente Folgen","Limes inferior und Limes superior","Cauchy-Folgen"] },
+  8:{ datum:"16.12.2026", themen:["Majorantenkriterium: zwei Reihen","Teleskop-Reihen","Cauchy-Folgen: Kontraktionsbedingung","Monoton fallende Glieder: n·aₙ → 0"] }
 };
 const UE = MAT.ue.map(m => { const i = UE_INFO[m.n] || {};
   return { n:m.n, datum:i.datum || "", themen:i.themen || [], notes:i.notes || {},
     slots:{ aufgabe:m.aufgabe || null, abgabe:m.abgabe || null, aufschrieb:m.aufschrieb || null, feedback:(Array.isArray(m.feedback) ? m.feedback[0] : m.feedback) || null },
-    fb:Array.isArray(m.feedback) ? m.feedback : [], tafel:m.tafel || [],
+    fb:Array.isArray(m.feedback) ? m.feedback : [], tafel:m.tafel || [], loesung:m.loesung || [],
     nachtrag:(m.nachtrag || []).map(x => ({ aufgabe:x.aufgabe, zu:"", text:"", file:x.file })) }; });
 
 /* =========================================================================
@@ -739,13 +830,14 @@ const HANDSON = [   /* secs = Themen aus SKRIPT; Stoff, Werkzeuge und Aufgaben d
   { key:"abzaehlbar", icon:"|ℕ|", title:"Abzählbarkeit", tag:"Cantor · ℕ×ℕ · ℚ abzählbar, ℝ nicht", secs:["B6"] },
   { key:"supinf", icon:"sup", title:"Supremum & Infimum", tag:"Schranken · Archimedes · Intervallschachtelung", secs:["B4","B5"] },
   { key:"komplex", icon:"ℂ", title:"Komplexe Zahlen", tag:"Rechnen · Betrag · Mengen skizzieren · Einheitswurzeln", secs:["B7"] },
-  { key:"folgen", icon:"lim", title:"Folgen & Grenzwerte", tag:"ε-N · Grenzwertsätze · Teilfolgen · lim sup · Cauchy", secs:["C1","C2","C3","C4","C5","C6"] }
+  { key:"folgen", icon:"lim", title:"Folgen & Grenzwerte", tag:"ε-N · Grenzwertsätze · Teilfolgen · lim sup · Cauchy", secs:["C1","C2","C3","C4","C5","C6"] },
+  { key:"reihen", icon:"Σ∞", title:"Reihen", tag:"Partialsummen · Teleskop · Majorante & Minorante · Cauchy-Kriterium", secs:["D1","D2"] }
 ];
 
 /* =========================================================================
    DATEN 3 — STOFFGLIEDERUNG (Inhalte der Themen: website_data/stoff.js)
    ========================================================================= */
-const SKRIPT = [   /* EIGENE Gliederung des Stoffs in drei Teilen — bewusst nicht die Gliederung einer Vorlage. Neue Themen einfach anhängen. */
+const SKRIPT = [   /* EIGENE Gliederung des Stoffs in vier Teilen — bewusst nicht die Gliederung einer Vorlage. Neue Themen einfach anhängen. */
   { id:"A", short:"Sprache & Werkzeuge", title:"Sprache und Werkzeuge der Mathematik", col:"var(--ch1)", sections:[
     { id:"A1", title:"Aussagen, Quantoren und Beweisarten" },
     { id:"A2", title:"Mengen" },
@@ -766,7 +858,10 @@ const SKRIPT = [   /* EIGENE Gliederung des Stoffs in drei Teilen — bewusst ni
     { id:"C3", title:"Monotone Folgen" },
     { id:"C4", title:"Teilfolgen und Häufungspunkte" },
     { id:"C5", title:"Limes superior, Limes inferior und bestimmte Divergenz" },
-    { id:"C6", title:"Cauchy-Folgen" } ]}
+    { id:"C6", title:"Cauchy-Folgen" } ]},
+  { id:"D", short:"Reihen", title:"Reihen", col:"var(--ch4)", sections:[
+    { id:"D1", title:"Reihen: Partialsummen, Teleskopsummen und Cauchy-Kriterium" },
+    { id:"D2", title:"Vergleichskriterien: Majorante und Minorante" } ]}
 ];
 
 /* =========================================================================
@@ -805,7 +900,7 @@ const TOOLS = {
   nminus1:{ typ:"satz", n:String.raw`n ≠ 0 ⇒ n − 1 ∈ ℕ`,
     d:String.raw`HÜ 1, A3 (b). Folgerung: Zwischen \(0\) und \(1\) liegt keine natürliche Zahl.` },
   bernoulli:{ typ:"satz", n:String.raw`Bernoulli-Ungleichung`,
-    d:String.raw`\((1+a)^m\ge 1+m\,a\) für \(a\ge-1\), \(m\in\mathbb N\). Macht aus einer Potenz eine lineare Untergrenze.` },
+    d:String.raw`\((1+a)^m\ge 1+m\,a\) für \(a>-1\), \(m\in\mathbb N\). Macht aus einer Potenz eine lineare Untergrenze.` },
   cantor:{ typ:"satz", n:String.raw`ℕ × ℕ ist abzählbar (Cantor)`,
     d:String.raw`Paare diagonalweise durchlaufen: \((0,0),(0,1),(1,0),(0,2),(1,1),(2,0),\dots\) — jedes Paar kommt dran.` },
   verkettung:{ typ:"satz", n:String.raw`Verkettung erhält surjektiv/injektiv`,
@@ -946,6 +1041,7 @@ const THEMEN = [   /* Reihenfolge zählt: bei Punktgleichstand im Kuchen. Ein Sl
   { key:"haeufung",    slot:4, label:"Häufungspunkte · lim inf · lim sup", short:"Häufungspunkte" },
   { key:"intervall",   slot:5, label:"Intervallschachtelung & Wurzeln", short:"Intervallschachtelung" },
   { key:"cauchy",      slot:7, label:"Bestimmte Divergenz & Cauchy-Folgen", short:"Divergenz & Cauchy" },
+  { key:"reihen",      slot:8, label:"Reihen: Vergleichskriterien & Teleskopsummen", short:"Reihen" },
   { key:"induktion",   slot:1, label:"Vollständige Induktion" }
 ];
 
@@ -1573,8 +1669,8 @@ const HU_4_7 = [
     hinweis:String.raw`Bemerkung des Blattes: Für \(k=2\) ist das die babylonische bzw. Heronsche Methode zur Wurzelbestimmung aus Hausübung 4.`,
     teile:[
       { k:"(a)", t:"", p:3, auf:String.raw`Zeigen Sie, dass \(x_n\ge\sqrt[k]{a}>0\) für alle \(n\in\mathbb N\) gilt.`, idee:"", schritte:[], merk:"" },
-      { k:"(b)", t:"", p:4, auf:String.raw`Zeigen Sie, dass der Grenzwert \(x^*=\lim_{n\to\infty}x_n\) existiert.`, idee:"", schritte:[], merk:"" },
-      { k:"(c)", t:"", p:3, auf:String.raw`Zeigen Sie, dass schon \(x^*=\sqrt[k]{a}\) gelten muss.`, idee:"", schritte:[], merk:"" }
+      { k:"(b)", t:"", p:4, auf:String.raw`Zeigen Sie, dass der Grenzwert \(x_*=\lim_{n\to\infty}x_n\) existiert.`, idee:"", schritte:[], merk:"" },
+      { k:"(c)", t:"", p:3, auf:String.raw`Zeigen Sie, dass schon \(x_*=\sqrt[k]{a}\) gelten muss.`, idee:"", schritte:[], merk:"" }
     ], fallen:[] },
   { id:"h6a4", hu:6, nr:4, t:"Häufungspunkte", u:"alle Häufungspunkte bestimmen", p:10, thema:"haeufung", sec:"C4", tools:[],
     geg:String.raw`Bestimmen Sie die Menge aller Häufungspunkte der Folgen`,
@@ -1606,27 +1702,62 @@ const HU_4_7 = [
       { k:"(b)", t:"", p:5, auf:String.raw`\(\displaystyle\limsup_{n\to\infty}(a_n+b_n)\le\limsup_{n\to\infty}a_n+\limsup_{n\to\infty}b_n\)`, idee:"", schritte:[], merk:"" }
     ], fallen:[] },
   { id:"h7a4", hu:7, nr:4, t:"Cauchy-Folgen", u:"rekursive Folge, Grenzwert bestimmen", p:10, thema:"cauchy", sec:"C6", tools:[],
-    teile:[ { k:"", t:"", p:10, auf:String.raw`Beweisen Sie, dass die Folge \[a_1:=1,\qquad a_{n+1}:=\frac{2+a_n}{1+a_n}\] eine Cauchy-Folge ist, folgern Sie daraus die Konvergenz der rekursiv definierten Folge und bestimmen Sie ihren Grenzwert.`, idee:"", schritte:[], merk:"" } ], fallen:[] }
+    teile:[ { k:"", t:"", p:10, auf:String.raw`Beweisen Sie, dass die Folge \[a_1:=1,\qquad a_{n+1}:=\frac{2+a_n}{1+a_n}\] eine Cauchy-Folge ist, die Konvergenz der rekursiv definierten Folge und bestimmen Sie ihren Grenzwert.`, idee:"", schritte:[], merk:"" } ], fallen:[] }
+  ]}
+];
+
+/* ---------- HAUSÜBUNG 8–11 (Stoff für Testat 3): Aufgaben im Wortlaut der Blätter; Lösungen in website_data/hu811.js ---------- */
+const HU_8_11 = [
+{ n:8, key:"h8", themen:"Majorantenkriterium · Teleskop-Reihen · Cauchy-Folgen",
+  aufgaben:[
+  { id:"h8a1", hu:8, nr:1, t:"Majorantenkriterium", u:"zwei Reihen auf Konvergenz untersuchen", p:10, thema:"reihen", sec:"D2", tools:[],
+    geg:String.raw`Untersuchen Sie folgende Reihen auf Konvergenz:`,
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`\(\displaystyle\sum_{k=1}^{\infty}\frac1{k\sqrt{k^2+1}}\)`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`\(\displaystyle\sum_{n=1}^{\infty}\frac1{\sqrt[n]{n!}}\)`,
+        hinweis:String.raw`Zeigen Sie, dass \(n!\le n^n\) für alle \(n\ge1\) gilt.`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h8a2", hu:8, nr:2, t:"Teleskop-Reihe", u:"konvergent? Grenzwert bestimmen", p:10, thema:"reihen", sec:"D1", tools:[],
+    geg:String.raw`Sind die folgenden Reihen konvergent? Wenn ja, bestimmen Sie ihren Grenzwert.`,
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`\(\displaystyle\sum_{k=1}^{\infty}\big(\sqrt k-\sqrt{k-1}\big)\)`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`\(\displaystyle\sum_{k=1}^{\infty}\frac{2k+1}{k^2(k+1)^2}\)`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h8a3", hu:8, nr:3, t:"Cauchy-Folgen", u:"Kontraktionsbedingung · zwei Beispiele", p:10, thema:"cauchy", sec:"C6", tools:[],
+    teile:[
+      { k:"(a)", t:"", p:5, auf:String.raw`Zu der reellen Folge \(a_n\) gebe es ein \(q\in\mathbb R\), \(0 < q < 1\), mit
+        \[|a_{n+1}-a_n|\le q\,|a_n-a_{n-1}|\quad\text{für alle }n\in\mathbb N.\]
+        Man zeige, dass die Folge \(a_n\) eine Cauchy-Folge ist und deshalb konvergiert.`, idee:"", schritte:[], merk:"" },
+      { k:"(b)", t:"", p:5, auf:String.raw`Man ermittle eine konvergente Folge \(a_n\) mit \(\displaystyle\lim_{n\to\infty}\frac{|a_{n+1}-a_n|}{|a_n-a_{n-1}|}=1\),
+        und eine divergente Folge \(b_n\) mit \(|b_{n+1}-b_n| < |b_n-b_{n-1}|\) für alle \(n\in\mathbb N\).`, idee:"", schritte:[], merk:"" }
+    ], fallen:[] },
+  { id:"h8a4", hu:8, nr:4, t:"Cauchy-Folgen", u:"monoton fallende Glieder: n·aₙ → 0", p:10, thema:"reihen", sec:"D1", tools:[],
+    teile:[ { k:"", t:"", p:10, auf:String.raw`Es sei \(a:\mathbb N\to[0,\infty)\) monoton fallend und \(\sum_{k=0}^{\infty}a_k\) sei konvergent. Zeigen Sie:
+        \[\lim_{n\to\infty}n\cdot a_n=0\]
+        Bleibt diese Aussage ohne die Voraussetzung, dass \(a\) monoton fallend ist, gültig?`,
+        hinweis:String.raw`Zeigen Sie für \(n=2k\) zunächst \(\displaystyle n\cdot a_n\le2\sum_{j=k+1}^{2k}a_j\) und eine analoge Aussage für ungerade \(n\).`, idee:"", schritte:[], merk:"" } ], fallen:[] }
   ]}
 ];
 
 /* ---------- TESTATE ----------
    hue = zugehörige Hausübungen. Das ist die EINZIGE Stelle, an der der Umfang eines Testats steht — zum Ändern nur diese Liste anpassen;
    Kuchendiagramm, Aufgabenliste, Merkzettel und die Verweise auf der Übungsseite folgen automatisch. */
-const BLAETTER = T1_BLAETTER.concat(HU_4_7);
-/* Lösungen aus website_data/hu47.js (window.HU_SOL[id]) einsetzen: Felder der Aufgabe + je Teil (Schlüssel = k) t, pz, idee, schritte, fazit, merk */
+const BLAETTER = T1_BLAETTER.concat(HU_4_7, HU_8_11);
+/* Lösungen aus website_data/hu47.js und hu811.js (window.HU_SOL[id]) einsetzen: Felder der Aufgabe + je Teil (Schlüssel = k) t, pz, idee, schritte, fazit, merk */
 (function(){ const S = window.HU_SOL || {};
   BLAETTER.forEach(b => b.aufgaben.forEach(a => { const x = S[a.id]; if(!x) return;
     ["tools","kern","box","ergebnis","fallen","fig"].forEach(f => { if(x[f] != null) a[f] = x[f]; });
     a.teile.forEach(p => { const y = (x.teile || {})[p.k]; if(y) Object.assign(p, y); }); })); })();
 const TESTATE = [
   { n:1, title:"Testat 1", datum:"20.11.2026", hue:[1,2,3], status:"fertig" },
-  { n:2, title:"Testat 2", datum:"18.12.2026", hue:[4,5,6,7], vorlaeufig:true, status:"fertig" },
-  { n:3, title:"Testat 3", datum:"29.01.2027", hue:[], status:"folgt" }
+  { n:2, title:"Testat 2", datum:"18.12.2026", hue:[4,5,6,7], status:"fertig" },
+  { n:3, title:"Testat 3", datum:"29.01.2027", hue:[8,9,10,11], status:"fertig" }       /* insgesamt 11 Hausübungen; 8–11 = Stoff für Testat 3 */
 ];
 TESTATE.forEach(t => {
   const bl = BLAETTER.filter(b => t.hue.includes(b.n));
   t.blaetter = bl.length ? bl : null;
+  t.missing = t.hue.filter(n => !BLAETTER.some(b => b.n === n));                              /* Blätter, die noch nicht eingepflegt sind */
+  t.pruefung = ((MAT.testate || []).find(x => x.n === t.n) || {}).pruefung || [];             /* Fotos des geschriebenen Testats */
   t.sub = t.hue.length ? `Hausübungen ${t.hue[0]}–${t.hue[t.hue.length - 1]}${t.vorlaeufig ? " (voraussichtlich)" : ""}` : "Umfang noch offen";
 });
 function testatOfHue(n){ return TESTATE.find(x => x.hue.includes(n)) || null; }
@@ -1660,20 +1791,23 @@ const toolHref = k => { const u = (TOOL_USES[k] || []).map(id => TASK_BY_ID[id])
 
 /* =========================================================================
    PRÜFSTAND (intern) — damit nichts doppelt geprüft wird. Regeln: website_data/WORKFLOW.md, Abschnitt „Prüfstand“.
-   Jede Inhalts-Einheit (Hausübungs-Aufgabe "h1a2", Vortragsübungs-Aufgabe "v3a1", Werkzeug "w:bernoulli", Thema "s:B4") hat einen Hash über ihren Inhalt.
+   Jede Inhalts-Einheit (Hausübungs-Aufgabe "h1a2", Vortragsübungs-Aufgabe "v3a1", Werkzeug "w:bernoulli", Thema "s:B4",
+   Korrektur-Auswertung "f:hu2" / "f:t1" / "f:regeln") hat einen Hash über ihren Inhalt.
    VERIF[id] = [Hash bei letzter Prüfung, Hash bei letzter Generalprüfung]. Status ergibt sich automatisch:
      "g" generalgeprüft und seitdem unverändert · "v" verifiziert (nicht generalgeprüft) · "u" ungeprüft ODER seit der Prüfung geändert.
    Abgeleitete Ansichten (Kuchen, Merkzettel, Werkzeugkasten, Mindmap, Suche) erben den Status ihrer Einheiten und werden nie eigens geprüft.
    Konsole:  verifReport()            → was ist "u"? (nur das prüfen)
              verifStamp("v", [ids])   → neue VERIF-Zeile für geprüfte Einheiten (ohne ids: alle); "g" = Generalprüfung
    ========================================================================= */
-const VERIF_META = { v:"2026-12-08", g:"2026-12-02" };          /* Datum letzte Prüfung / letzte Generalprüfung */
+const VERIF_META = { v:"2026-12-15", g:"2026-12-02" };          /* Datum letzte Prüfung / letzte Generalprüfung */
 const VERIF = {
-  "h1a1":["cde881cc","cde881cc"],"h1a2":["04797a8b","04797a8b"],"h1a3":["db3cbdc5","db3cbdc5"],"h1a4":["e82c232c","e82c232c"],"h2a1":["8b685556","8b685556"],"h2a2":["13e9b325","13e9b325"],"h2a3":["14a5b41d","14a5b41d"],"h2a4":["38ede59d","38ede59d"],"h3a1":["89047519","89047519"],"h3a2":["68cb0da5","68cb0da5"],"h3a3":["d5ef87b3","d5ef87b3"],"h3a4":["4da6ae95","4da6ae95"],"h4a1":["0a9beb2f","d1ec2877"],"h4a2":["48f62cea","16cb3446"],"h4a3":["6f4e4577","f805252f"],"h5a1":["7135ce0c","90dbd044"],"h5a2":["df34a107","c8de294c"],"h5a3":["fd689c24","85461a30"],"h5a4":["62fb3f54","4c2425b3"],"h6a1":["19085d1a","6fc606c9"],"h6a2":["eff722ce","2f4f100f"],"h6a3":["f47563e5","96e8a5d8"],"h6a4":["e587bc09","67ae0023"],"h7a1":["a34ae2d2","0c78941e"],"h7a2":["61fe0a8b","0ea68f55"],"h7a3":["53253b8a","aaea6d75"],"h7a4":["d661306b","6a82b076"],
+  "h1a1":["cde881cc","cde881cc"],"h1a2":["04797a8b","04797a8b"],"h1a3":["db3cbdc5","db3cbdc5"],"h1a4":["e82c232c","e82c232c"],"h2a1":["8b685556","8b685556"],"h2a2":["13e9b325","13e9b325"],"h2a3":["14a5b41d","14a5b41d"],"h2a4":["38ede59d","38ede59d"],"h3a1":["89047519","89047519"],"h3a2":["68cb0da5","68cb0da5"],"h3a3":["d5ef87b3","d5ef87b3"],"h3a4":["4da6ae95","4da6ae95"],"h4a1":["cf35275c","d1ec2877"],"h4a2":["95d4b15e","16cb3446"],"h4a3":["6f4e4577","f805252f"],"h5a1":["74a24197","90dbd044"],"h5a2":["0f0bc9b1","c8de294c"],"h5a3":["7836dcc7","85461a30"],"h5a4":["b63915d8","4c2425b3"],"h6a1":["8b478e09","6fc606c9"],"h6a2":["eff722ce","2f4f100f"],"h6a3":["3eb559bc","96e8a5d8"],"h6a4":["29672e8d","67ae0023"],"h7a1":["ad8ee16d","0c78941e"],"h7a2":["25af0b0f","0ea68f55"],"h7a3":["8af66724","aaea6d75"],"h7a4":["4bfc1c35","6a82b076"],
   "v1a1":["eafb3cdc","eafb3cdc"],"v1a2":["87569110","87569110"],"v2a1":["e8cdbd0c","e8cdbd0c"],"v2a2":["aabfc85e","aabfc85e"],"v2a3":["90a8b60a","90a8b60a"],"v2a4":["de19d5a4","de19d5a4"],"v3a1":["071431ff","071431ff"],"v3a2":["26776397","26776397"],"v3a3":["521b3034","521b3034"],"v4a1":["d60a783d","d60a783d"],"v4a2":["e52cae7e","e52cae7e"],"v4a3":["d3994f66","d3994f66"],"v4a4":["2c128ad8","2c128ad8"],"v5a1":["516f3909","516f3909"],"v5a2":["46ced02d","46ced02d"],"v6a1":["4ea9413e","4ea9413e"],"v7a1":["47e64547","47e64547"],"v7a2":["4765ff59","4765ff59"],"v7a3":["56f8d877","56f8d877"],"v7a4":["cb947bd9","cb947bd9"],
-  "w:mengenops":["e5bca947","e5bca947"],"w:koerper":["e24532e3","e24532e3"],"w:ninduktiv":["ba927bb6","ba927bb6"],"w:abbildung":["9f65d9b2","9f65d9b2"],"w:bildurbild":["706cee23","706cee23"],"w:umkehr":["41e98b28","41e98b28"],"w:abzaehlbar":["af1967eb","af1967eb"],"w:supinf":["4b2576a0","4b2576a0"],"w:bem23":["7a58b0d4","7a58b0d4"],"w:nminus1":["fd5333ad","fd5333ad"],"w:bernoulli":["3227376d","3227376d"],"w:cantor":["1af661eb","1af661eb"],"w:verkettung":["cbb8675e","cbb8675e"],"w:surjbild":["cbde126c","cbde126c"],"w:archimedes":["7f3d4276","7f3d4276"],"w:induktion":["5cc85f38","5cc85f38"],"w:induktionN0":["ad0c797b","ad0c797b"],"w:induktion2":["d9a17e05","d9a17e05"],"w:eindeutig":["c65aac12","c65aac12"],"w:mengengleich":["5754ba70","5754ba70"],"w:ringschluss":["65e81b01","65e81b01"],"w:gegenbeispiel":["09c32026","09c32026"],"w:fallunterscheidung":["394268cd","394268cd"],"w:entwederoder":["a7a9f4b8","a7a9f4b8"],"w:testen":["8f6f92e8","8f6f92e8"],"w:demorgan":["b0fb58a1","b0fb58a1"],"w:abspalten":["1039204f","1039204f"],"w:ausklammern":["01f43a19","01f43a19"],"w:ukette":["bb67a1ef","bb67a1ef"],"w:umformen":["3f24e3db","3f24e3db"],"w:quaderg":["53e7b4dc","53e7b4dc"],"w:mittel":["c0c445e9","c0c445e9"],"w:wahrheit":["57152d5f","57152d5f"],"w:ordnung":["403e272d","403e272d"],"w:summe":["e46afbe7","e46afbe7"],"w:binom":["5457d8d7","5457d8d7"],"w:intervallsch":["320f6c06","320f6c06"],"w:kompl":["f3c3934f","f3c3934f"],"w:konvdef":["0420b238","0420b238"],"w:teilfolge":["6fd444af","6fd444af"],"w:hp":["2457c291","2457c291"],"w:limsup":["7ae228ae","7ae228ae"],"w:bestdiv":["34391a51","34391a51"],"w:cauchy":["fde5f09c","fde5f09c"],"w:betrag":["5910cdd5","5910cdd5"],"w:potmono":["53041159","53041159"],"w:geosumme":["3bbbfdbb","3bbbfdbb"],"w:pascal":["9dcf1bc3","9dcf1bc3"],"w:binomsatz":["ee5d7eec","ee5d7eec"],"w:wohlordnung":["3aa05583","3aa05583"],"w:supchar":["dc16d696","dc16d696"],"w:maxsup":["1658ebe2","1658ebe2"],"w:supsumme":["ba405b1e","ba405b1e"],"w:dicht":["279b41a0","279b41a0"],"w:wurzel2":["e5e70c92","e5e70c92"],"w:komplbetrag":["886d3157","886d3157"],"w:konvbeschr":["9b2a21e1","9b2a21e1"],"w:indexshift":["1bc1cb2b","1bc1cb2b"],"w:grenzwertsaetze":["190b746d","190b746d"],"w:quetsch":["c6b3096d","c6b3096d"],"w:grenzmono":["b32d2b01","b32d2b01"],"w:monokonv":["6fdfe227","6fdfe227"],"w:bw":["ab47dee0","ab47dee0"],"w:widerspruch":["b1b9b9d2","b1b9b9d2"],"w:epswahl":["fb545ab7","fb545ab7"],"w:rekkonstr":["c2759489","c2759489"],"w:quantoren":["1e531419","1e531419"],"w:summenregeln":["cc7be576","cc7be576"],"w:pq":["874f5078","874f5078"],"w:faktor":["3c54cfc5","3c54cfc5"],
-  "s:A1":["a606ff78","797d341a"],"s:A2":["2d0384e5","d07407a9"],"s:A3":["7b56b47e","cb2ad674"],"s:A4":["cd315a3f","c155d8d9"],"s:A5":["f0b93ee3","8c384c1b"],"s:B1":["de0f34ca","2357ff7b"],"s:B2":["36656ca3","81086277"],"s:B3":["feab48f6","f597b10c"],"s:B4":["71d84051","fdcef54d"],"s:B5":["38c184ac","41d951fb"],"s:B6":["b23fba3b","507507f1"],"s:B7":["f1aae011","177021d6"],"s:C1":["6b485652","0e389e67"],"s:C2":["d5c3848e","9d72fb35"],"s:C3":["a2f3c676","534d58fc"],"s:C4":["cb16f69f","c5e9e3aa"],"s:C5":["40b039ad","31278530"],"s:C6":["a11bfefa","7f140b66"],
-  "w:amgm":["29430519",""],"w:kwurzel":["e35e4bef",""],"w:gaussebene":["c77c2823",""],"w:kreisc":["c8efd616",""],"w:komplmult":["3910ff0d",""],"w:substitution":["bb2a2d1f",""]
+  "w:mengenops":["e5bca947","e5bca947"],"w:koerper":["e24532e3","e24532e3"],"w:ninduktiv":["ba927bb6","ba927bb6"],"w:abbildung":["9f65d9b2","9f65d9b2"],"w:bildurbild":["706cee23","706cee23"],"w:umkehr":["41e98b28","41e98b28"],"w:abzaehlbar":["af1967eb","af1967eb"],"w:supinf":["4b2576a0","4b2576a0"],"w:bem23":["7a58b0d4","7a58b0d4"],"w:nminus1":["fd5333ad","fd5333ad"],"w:bernoulli":["1ab2f6f5","3227376d"],"w:cantor":["1af661eb","1af661eb"],"w:verkettung":["cbb8675e","cbb8675e"],"w:surjbild":["cbde126c","cbde126c"],"w:archimedes":["7f3d4276","7f3d4276"],"w:induktion":["5cc85f38","5cc85f38"],"w:induktionN0":["ad0c797b","ad0c797b"],"w:induktion2":["d9a17e05","d9a17e05"],"w:eindeutig":["c65aac12","c65aac12"],"w:mengengleich":["5754ba70","5754ba70"],"w:ringschluss":["65e81b01","65e81b01"],"w:gegenbeispiel":["09c32026","09c32026"],"w:fallunterscheidung":["394268cd","394268cd"],"w:entwederoder":["a7a9f4b8","a7a9f4b8"],"w:testen":["8f6f92e8","8f6f92e8"],"w:demorgan":["b0fb58a1","b0fb58a1"],"w:abspalten":["1039204f","1039204f"],"w:ausklammern":["01f43a19","01f43a19"],"w:ukette":["bb67a1ef","bb67a1ef"],"w:umformen":["3f24e3db","3f24e3db"],"w:quaderg":["53e7b4dc","53e7b4dc"],"w:mittel":["c0c445e9","c0c445e9"],"w:wahrheit":["57152d5f","57152d5f"],"w:ordnung":["403e272d","403e272d"],"w:summe":["e46afbe7","e46afbe7"],"w:binom":["5457d8d7","5457d8d7"],"w:intervallsch":["320f6c06","320f6c06"],"w:kompl":["f3c3934f","f3c3934f"],"w:konvdef":["0420b238","0420b238"],"w:teilfolge":["6fd444af","6fd444af"],"w:hp":["2457c291","2457c291"],"w:limsup":["7ae228ae","7ae228ae"],"w:bestdiv":["34391a51","34391a51"],"w:cauchy":["fde5f09c","fde5f09c"],"w:betrag":["5910cdd5","5910cdd5"],"w:potmono":["53041159","53041159"],"w:geosumme":["3bbbfdbb","3bbbfdbb"],"w:pascal":["9dcf1bc3","9dcf1bc3"],"w:binomsatz":["ee5d7eec","ee5d7eec"],"w:wohlordnung":["3aa05583","3aa05583"],"w:supchar":["dc16d696","dc16d696"],"w:maxsup":["1658ebe2","1658ebe2"],"w:supsumme":["ba405b1e","ba405b1e"],"w:dicht":["279b41a0","279b41a0"],"w:wurzel2":["e5e70c92","e5e70c92"],"w:komplbetrag":["886d3157","886d3157"],"w:konvbeschr":["9b2a21e1","9b2a21e1"],"w:indexshift":["1bc1cb2b","1bc1cb2b"],"w:grenzwertsaetze":["190b746d","190b746d"],"w:quetsch":["c6b3096d","c6b3096d"],"w:grenzmono":["b32d2b01","b32d2b01"],"w:monokonv":["6fdfe227","6fdfe227"],"w:bw":["ab47dee0","ab47dee0"],"w:widerspruch":["b1b9b9d2","b1b9b9d2"],"w:epswahl":["fb545ab7","fb545ab7"],"w:rekkonstr":["c2759489","c2759489"],"w:quantoren":["1e531419","1e531419"],"w:summenregeln":["cc7be576","cc7be576"],"w:pq":["874f5078","874f5078"],"w:faktor":["3c54cfc5","3c54cfc5"],
+  "s:A1":["a606ff78","797d341a"],"s:A2":["2d0384e5","d07407a9"],"s:A3":["7b56b47e","cb2ad674"],"s:A4":["cd315a3f","c155d8d9"],"s:A5":["f0b93ee3","8c384c1b"],"s:B1":["de0f34ca","2357ff7b"],"s:B2":["36656ca3","81086277"],"s:B3":["feab48f6","f597b10c"],"s:B4":["71d84051","fdcef54d"],"s:B5":["38c184ac","41d951fb"],"s:B6":["b23fba3b","507507f1"],"s:B7":["f1aae011","177021d6"],"s:C1":["6b485652","0e389e67"],"s:C2":["d5c3848e","9d72fb35"],"s:C3":["a2f3c676","534d58fc"],"s:C4":["cb16f69f","c5e9e3aa"],"s:C5":["40b039ad","31278530"],"s:C6":["83513472","7f140b66"],
+  "w:amgm":["29430519",""],"w:kwurzel":["e35e4bef",""],"w:gaussebene":["c77c2823",""],"w:kreisc":["c8efd616",""],"w:komplmult":["3910ff0d",""],"w:substitution":["bb2a2d1f",""],
+  "f:hu1":["a7d75cf3",""],"f:hu2":["4155b5be",""],"f:hu3":["6b5ea7c7",""],"f:t1":["b77d85ac",""],"f:hu4":["1ce72e09",""],"f:hu5":["e75291e7",""],"f:regeln":["b8470d44",""],
+  "h8a1":["e051c168",""],"h8a2":["ac154ef6",""],"h8a3":["bc1e1d95",""],"h8a4":["634760e8",""],"w:reihe":["b2b3e3d5",""],"w:geomreihe":["de256c7d",""],"w:teleskop":["28b5885e",""],"w:nullfolgenkrit":["0116ed7e",""],"w:cauchyreihe":["46fd5f19",""],"w:monoreihe":["434861c3",""],"w:majorante":["6983808f",""],"w:minorante":["e3c993ea",""],"w:harmonisch":["80212d43",""],"w:reihek2":["1819ed3c",""],"w:kontraktion":["4b9c258c",""],"s:D1":["71d9d864",""],"s:D2":["027eb53b",""]
 };
 function vhash(s){ let h = 0x811c9dc5; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, "0"); }
 const VUNITS = {};
@@ -1692,6 +1826,148 @@ function verifStamp(mode, ids){
 }
 const VST = { g:["✓✓","generalgeprüft, seitdem unverändert"], v:["✓","verifiziert (noch nicht generalgeprüft)"], u:["?","ungeprüft oder seit der Prüfung geändert"] };
 function vbadge(id){ const s = vstatus(id); return `<span class="vst vst-${s}" title="Prüfstand: ${VST[s][1]}">${VST[s][0]}</span>`; }
+
+/* =========================================================================
+   KORREKTUR & FEHLERANALYSE — Daten: website_data/feedback.js (window.FEEDBACK)
+   FB.blaetter[key]: key = "hu<n>" (korrigierte Hausübung) oder "t<n>" (geschriebenes Testat mit Korrektur).
+   Jeder Befund hängt über a (Aufgaben-ID) an einer Aufgabe und über regel an einer Regel (FB.regeln).
+   Anzeige: an der Aufgabe („Aus deiner Korrektur“), als Zusammenfassung je Blatt (Seite der Hausübung / des Testats),
+   als Checkliste auf der Seite des nächsten Testats und gesammelt auf #/fehler.
+   Sprungmarken: Befund = <Seite der Aufgabe>/fb-<id> · Regel = #/fehler/r-<k> · Zusammenfassung = …/fbk-<key>.
+   ========================================================================= */
+const FB = window.FEEDBACK || { regeln:[], kat:{}, blaetter:{} };
+const FB_KEYS = Object.keys(FB.blaetter || {});
+FB_KEYS.forEach(key => { VUNITS["f:" + key] = vhash(JSON.stringify(FB.blaetter[key])); });        /* Prüfstand: je Blatt eine Einheit, dazu die Regeln */
+if((FB.regeln || []).length) VUNITS["f:regeln"] = vhash(JSON.stringify(FB.regeln));
+const FB_ALL = FB_KEYS.flatMap(key => (FB.blaetter[key].befunde || []).map(b => { b.blatt = key; return b; }));
+const FB_BY_TASK = {};
+FB_ALL.forEach(b => { if(TASK_BY_ID[b.a]) (FB_BY_TASK[b.a] = FB_BY_TASK[b.a] || []).push(b); });
+const FB_RULE = Object.fromEntries((FB.regeln || []).map(r => [r.k, r]));
+const fbX = key => FB.blaetter[key];
+const fbSrc = key => (fbX(key).art === "testat" ? "Testat " : "Hausübung ") + fbX(key).n;
+const fbBase = key => `#/${fbX(key).art === "testat" ? "testat" : "hu"}/${fbX(key).n}`;        /* Seite mit der Zusammenfassung dieses Blattes */
+function fbPages(key){
+  const x = fbX(key);
+  if(x.art === "testat"){ const t = (MAT.testate || []).find(y => y.n === x.n); return t ? t.pruefung : []; }
+  const u = UE.find(y => y.n === x.n); return u ? u.fb : [];
+}
+function fbHref(b, base){ const a = TASK_BY_ID[b.a]; return (base || (a ? a.base : fbBase(b.blatt))) + "/fb-" + b.id; }
+function fbChip(b){ const x = fbX(b.blatt), a = TASK_BY_ID[b.a];
+  return x.art === "testat" ? `T${x.n}${b.ta ? " A" + b.ta : ""}` : (a ? a.short : `HÜ${x.n}`); }
+function fbPts(key, aid){ return (fbX(key).punkte || []).filter(p => p.a === aid); }
+const fbCount = bs => bs.filter(b => b.art === "fehler" || b.art === "hinweis").length;       /* Anmerkungen des Korrektors (ohne Lob, ohne eigene Beobachtungen) */
+const fbOwn = bs => bs.filter(b => b.art === "eigen").length;                                 /* nicht angestrichen, beim Nachrechnen aufgefallen */
+const fbNum = bs => { const n = fbCount(bs), o = fbOwn(bs); return `${n} Anmerkung${n === 1 ? "" : "en"}${o ? ` · ${o} weitere Stelle${o === 1 ? "" : "n"}` : ""}`; };
+function fbCard(b){
+  const r = FB_RULE[b.regel], pg = fbPages(b.blatt)[b.s - 1];
+  return `<div class="fbb fb-${b.art}" id="fb-${b.id}">
+    <div class="fbh">${pg ? `<a class="fbpg" href="${fileHref(pg)}" target="_blank" rel="noopener" title="Foto der korrigierten Seite öffnen">📷 S. ${b.s}</a>` : (b.s ? `<span class="fbpg">S. ${b.s}</span>` : "")}
+      <span class="fbsrc">${fbSrc(b.blatt)}${b.ta ? " · Aufgabe " + b.ta : ""}${b.teil ? " · " + esc(b.teil) : ""}</span><span class="fbk">${FB.kat[b.kat] || b.kat}</span>
+      ${b.inhaltOk ? `<span class="fbok" title="Der Gedankengang stimmte — angestrichen wurde die Darstellung">Inhalt richtig · Darstellung bemängelt</span>` : ""}${b.abzug ? `<span class="fbab">${esc(b.abzug)}</span>` : ""}</div>
+    ${b.art === "eigen" ? `<div class="fbq"><span class="lbl">Nicht angestrichen</span><div><small>Vom Korrektor nicht bemängelt — beim Nachrechnen aufgefallen. Im Testat kann genau so etwas Punkte kosten.</small></div></div>`
+      : b.zitat ? `<div class="fbq"><span class="lbl">Korrektor</span><div class="fbz">${esc(b.zitat)}${b.sicher === false ? ` <small>(Handschrift schwer lesbar)</small>` : ""}</div></div>` : ""}
+    ${b.stelle ? `<div class="fbr"><span class="lbl">Da stand</span><div>${b.stelle}</div></div>` : ""}
+    ${b.diagnose ? `<div class="fbr"><span class="lbl">${b.art === "lob" ? "Warum gut" : "Problem"}</span><div>${b.diagnose}</div></div>` : ""}
+    ${b.richtig ? `<div class="fbr fbgood"><span class="lbl">So gehört es hin</span><div>${b.richtig}</div></div>` : ""}
+    ${r ? `<div class="fbrl"><a href="#/fehler/r-${r.k}">Regel: ${r.t} →</a></div>` : ""}</div>`;
+}
+/* an der Aufgabe: Punkte im Kopf + aufklappbarer Block mit allen Anmerkungen zu dieser Aufgabe (Hausübung und Testat) */
+function fbBadge(a){
+  const ps = FB_KEYS.flatMap(key => fbPts(key, a.id).map(p => `${fbX(key).art === "testat" ? "T" + fbX(key).n : "HÜ"} ${p.e}/${p.m}`));
+  return ps.length ? `<span class="fbpts" title="Erreichte Punkte laut Korrektur">🖍️ ${esc(ps.join(" · "))}</span>` : "";
+}
+function fbTask(a){
+  const bs = FB_BY_TASK[a.id];
+  if(!bs || !bs.length) return "";
+  const pts = FB_KEYS.flatMap(key => fbPts(key, a.id).map(p => `${fbSrc(key)}: <b>${esc(p.e)} / ${esc(p.m)} P</b>`));
+  return `<details class="fbt"><summary><span class="fbtt">🖍️ Aus deiner Korrektur</span><span>${pts.concat(fbNum(bs)).join(" · ")}</span></summary>
+    <div class="fbl">${bs.map(fbCard).join("")}</div></details>`;
+}
+/* kleine Zeile: führt zur Zusammenfassung eines Blattes */
+function fbMini(key){
+  const x = fbX(key);
+  if(!x) return "";
+  return `<a class="fbmini" href="${fbBase(key)}/fbk-${key}">🖍️ Korrektur${x.gesamt ? `: <b>${esc(x.gesamt)} Punkte</b>` : ""} · ${fbNum(x.befunde || [])} →</a>`;
+}
+/* Zusammenfassung je Blatt: Fazit, Punkte je Aufgabe, was mitzunehmen ist; Einzelheiten stehen an den Aufgaben */
+function fbSheet(key, base){
+  const x = fbX(key);
+  if(!x) return "";
+  const pages = fbPages(key), bs = x.befunde || [], loose = bs.filter(b => !TASK_BY_ID[b.a]);
+  const nform = bs.filter(b => b.inhaltOk && b.art === "fehler").length;
+  const rows = (x.punkte || []).map(p => { const a = TASK_BY_ID[p.a];
+    return `<tr><td>${p.ta ? `<b>Aufgabe ${p.ta}</b> — ` : ""}${a ? `<a href="${base}/a-${a.id}">${x.art === "testat" ? a.lab : "A" + a.nr}</a> ${a.t}` : (p.t || "")}</td>
+      <td class="num"><b>${esc(p.e)}</b> / ${esc(p.m)}</td><td>${p.kurz || ""}</td></tr>`; }).join("");
+  const list = (t, xs) => (xs && xs.length) ? `<div><div class="lbl">${t}</div><ul>${xs.map(s => `<li>${s}</li>`).join("")}</ul></div>` : "";
+  return `<details class="wk fbs" id="fbk-${key}">
+    <summary>🖍️ ${x.art === "testat" ? `Dein ${fbSrc(key)}: Ergebnis & Korrektur` : `Korrektur ${fbSrc(key)}: Punkte & Fehleranalyse`}${x.gesamt ? ` — ${esc(x.gesamt)} Punkte` : ""}
+      <small>${fbNum(bs)}${nform ? ` · ${nform}× Inhalt richtig, nur die Darstellung bemängelt` : ""}</small></summary>
+    <div class="wkbody fbsb">
+      ${x.fazit ? `<p class="fbfz">${x.fazit}</p>` : ""}
+      ${pages.length ? `<div class="tafel"><span>Korrigierte Seiten (Fotos):</span>${pages.map((p, i) => fileLink(p, String(i + 1), "tf")).join("")}</div>` : ""}
+      ${rows ? `<table class="fbpt"><thead><tr><th>Aufgabe</th><th class="num">Punkte</th><th>Woran es lag</th></tr></thead><tbody>${rows}</tbody></table>` : ""}
+      <div class="fbcols">${list("Das nimmst du mit", x.lehren)}${list("Das lief gut", x.staerken)}${list("Nicht abgegeben", x.fehlt)}</div>
+      ${loose.length ? `<div class="lbl" style="margin-top:12px">Allgemeine Anmerkungen</div><div class="fbl fbl0">${loose.map(fbCard).join("")}</div>` : ""}
+      <p class="fbmore">Jede einzelne Anmerkung steht an ihrer Aufgabe unter <b>„🖍️ Aus deiner Korrektur“</b> — mit Foto der Seite, dem Wortlaut des Korrektors und der sauberen Fassung.
+        Alle Regeln auf einen Blick: <a href="#/fehler">Fehleranalyse →</a></p>
+    </div></details>`;
+}
+/* Checkliste für ein Testat, das noch bevorsteht: die Regeln, die bei seinen Aufgaben greifen */
+function fbCheck(t){
+  const ids = new Set(testatTasks(t).map(a => a.id));
+  const rs = (FB.regeln || []).filter(r => (r.aufg || []).some(id => ids.has(id)));
+  if(!rs.length) return "";
+  return `<details class="wk fbs" id="fbcheck"><summary>🖍️ Checkliste aus der Korrektur — ${rs.length} Regeln, die in ${t.title} Punkte bringen
+      <small>abgeleitet aus den korrigierten Hausübungen und dem geschriebenen Testat</small></summary>
+    <div class="wkbody"><ol class="fbchk">${rs.map(r => `<li><a class="fbcr" href="#/fehler/r-${r.k}">${r.t}</a>${r.kurz ? `<div class="fbck">${r.kurz}</div>` : ""}
+      <div class="wu"><span>hier besonders</span>${r.aufg.filter(id => ids.has(id)).map(id => `<a href="#/testat/${t.n}/a-${id}">${TASK_BY_ID[id].short}</a>`).join("")}</div></li>`).join("")}</ol>
+      <p class="fbmore">Mit Beispiel „so stand es da / so gehört es hin“: <a href="#/fehler">Fehleranalyse →</a></p></div></details>`;
+}
+/* Seite #/fehler: Punkte-Übersicht, Fehlerbild, Regeln, Zusammenfassungen */
+function renderFehler(){
+  PAGE_BASE = null;
+  if(!FB_KEYS.length){ renderHome(); return; }
+  const errs = FB_ALL.filter(b => b.art === "fehler" || b.art === "hinweis"), own = FB_ALL.filter(b => b.art === "eigen"), nform = errs.filter(b => b.inhaltOk && b.art === "fehler").length;
+  const next = TESTATE.find(t => t.blaetter && !FB.blaetter["t" + t.n]);
+  let h = crumbs([["#/","Übersicht"],[null,"Fehleranalyse"]]) +
+    `<div class="titlebar"><div class="ic">🖍️</div><h1>Fehleranalyse <span class="h1sub">— was dem Korrektor wichtig ist</span></h1></div>
+     <p class="lead">Ausgewertet sind die korrigierten Abgaben (${FB_KEYS.filter(k => fbX(k).art !== "testat").map(k => "Hausübung " + fbX(k).n).join(", ")})
+       und ${FB_KEYS.filter(k => fbX(k).art === "testat").map(k => "das geschriebene " + fbSrc(k)).join(", ") || "noch kein Testat"}: ${errs.length} Anmerkungen des Korrektors, jede mit Foto der Seite,
+       Wortlaut, Diagnose und sauberer Fassung${own.length ? ` — dazu ${own.length} Stellen, die nicht angestrichen wurden, beim Nachrechnen aber aufgefallen sind` : ""}. Daraus abgeleitet: ${FB.regeln.length} Regeln${next ? ` — und eine <a href="#/testat/${next.n}/fbcheck">Checkliste für ${next.title}</a>` : ""}.</p>`;
+  /* Punkte-Übersicht */
+  const cols = Math.max(0, ...FB_KEYS.map(k => (fbX(k).punkte || []).length));
+  h += `<div class="blockh">📊 Punkte je Blatt</div><div class="fbtw"><table class="fbpt fbov"><thead><tr><th>Blatt</th>${Array.from({length:cols}, (_, i) => `<th class="num">Aufgabe ${i + 1}</th>`).join("")}<th class="num">Gesamt</th><th>Kurz</th></tr></thead><tbody>` +
+    FB_KEYS.map(k => { const x = fbX(k), ps = x.punkte || [];
+      return `<tr><td><a href="${fbBase(k)}/fbk-${k}"><b>${fbSrc(k)}</b></a></td>${Array.from({length:cols}, (_, i) => `<td class="num">${ps[i] ? `${esc(ps[i].e)} / ${esc(ps[i].m)}` : "–"}</td>`).join("")}
+        <td class="num"><b>${esc(x.gesamt || "–")}</b></td><td>${x.kurz || ""}</td></tr>`; }).join("") + `</tbody></table></div>`;
+  /* Fehlerbild: Anmerkungen nach Art (eine Reihe, eine Farbe; Zahl steht an jedem Balken) */
+  const cnt = {}; errs.forEach(b => { cnt[b.kat] = (cnt[b.kat] || 0) + 1; });
+  const cats = Object.keys(cnt).sort((p, q) => cnt[q] - cnt[p]), mx = Math.max(1, ...cats.map(k => cnt[k]));
+  h += `<div class="blockh">🔎 Fehlerbild — Anmerkungen nach Art</div>
+    <p class="sub">${errs.length} Anmerkungen des Korrektors (ohne Lob). Bei <b>${nform}</b> davon war der Gedankengang richtig und nur die Darstellung, Notation oder Begründung wurde bemängelt.</p>
+    <div class="fbbars">${cats.map(k => `<div class="fbbar" title="${esc(FB.kat[k] || k)}: ${cnt[k]} Anmerkung${cnt[k] === 1 ? "" : "en"}"><span class="fbn">${FB.kat[k] || k}</span>
+      <span class="fbtrack"><i style="width:${(cnt[k] / mx * 100).toFixed(1)}%"></i></span><b>${cnt[k]}</b></div>`).join("")}</div>`;
+  /* Regeln */
+  h += `<div class="blockh">📏 Die ${FB.regeln.length} Regeln — so gibt es volle Punkte</div>
+    <p class="sub">Jede Regel ist aus konkreten Anstreichungen abgeleitet. Die Kästchen darunter führen zur Stelle in deiner Abgabe und zu den Aufgaben, bei denen die Regel als Nächstes wichtig wird.</p>
+    <div class="fbrules">` + FB.regeln.map((r, i) => {
+      const ev = (r.belege || []).map(id => FB_ALL.find(b => b.id === id)).filter(Boolean), ts = (r.aufg || []).map(id => TASK_BY_ID[id]).filter(Boolean);
+      return `<div class="fbrule" id="r-${r.k}"><div class="frh"><span class="frn">${i + 1}</span><h3>${r.t}</h3><span class="fbk">${FB.kat[r.kat] || r.kat}</span></div>
+        ${r.warum ? `<p class="frw">${r.warum}</p>` : ""}
+        <div class="frx">${r.falsch ? `<div class="frbad"><div class="lbl">So stand es da</div>${r.falsch}</div>` : ""}${r.richtig ? `<div class="frgood"><div class="lbl">So gehört es hin</div>${r.richtig}</div>` : ""}</div>
+        ${ev.length ? `<div class="wu"><span>angestrichen in</span>${ev.map(b => `<a href="${fbHref(b)}" title="${esc(fbSrc(b.blatt))}, Seite ${b.s}">${fbChip(b)}</a>`).join("")}</div>` : ""}
+        ${ts.length ? `<div class="wu"><span>als Nächstes wichtig bei</span>${ts.map(a => `<a href="${a.base}/a-${a.id}">${a.short}</a>`).join("")}</div>` : ""}</div>`;
+    }).join("") + `</div>`;
+  /* Zusammenfassungen */
+  h += `<div class="blockh">🗂 Je Blatt</div><div class="stf">` + FB_KEYS.map(k => { const x = fbX(k);
+    return `<a class="sti" href="${fbBase(k)}/fbk-${k}" style="--c:var(--fbc)"><div class="stn">${fbSrc(k)}${x.gesamt ? ` <span class="fbg">${esc(x.gesamt)} Punkte</span>` : ""}</div><div class="stb">${x.fazit || ""}</div></a>`; }).join("") + `</div>`;
+  const fc = { g:0, v:0, u:0 };
+  Object.keys(VUNITS).filter(id => id.startsWith("f:")).forEach(id => { fc[vstatus(id)]++; });
+  h += `<p class="vfoot">Prüfstand der Auswertung: ${fc.v} ✓ verifiziert · ${fc.g} ✓✓ generalgeprüft · ${fc.u} ? ungeprüft/geändert — ein zweites Mal an den Fotos gegengelesen: Hausübung 2, Hausübung 5 und Testat 1 ganz, bei Hausübung 1, 3 und 4 die Seiten mit den Abzügen; die übrigen Seiten einmal.
+    Handschrift kann trotzdem falsch gelesen sein: im Zweifel das Foto öffnen (📷).</p>`;
+  app.innerHTML = h;
+  typeset(app);
+}
 
 const SK_FLAT = [], SK_BY_ID = {};
 for(const ch of SKRIPT){
@@ -1731,7 +2007,7 @@ const UE_SLOTS = [
   { key:"aufgabe",    nr:1, icon:"📄", label:"Aufgabe",           empty:"fehlt" },
   { key:"abgabe",     nr:2, icon:"📤", label:"Abgabe",            empty:"fehlt" },
   { key:"aufschrieb", nr:3, icon:"✍️", label:"Testat-Aufschrieb", empty:"noch keiner" },
-  { key:"feedback",   nr:4, icon:"🧑‍🏫", label:"Tutor-Feedback",    empty:"noch keins" }
+  { key:"feedback",   nr:4, icon:"🖍️", label:"Tutor-Feedback",    empty:"noch keins" }
 ];
 function slotGrid(u, mini){
   const cells = UE_SLOTS.map(s => {
@@ -1745,7 +2021,7 @@ function slotGrid(u, mini){
     `<a class="nachtrag" href="${fileHref(x.file)}" target="_blank" rel="noopener" title="${esc(x.file)}">
       <span class="ntb">➕ NACHTRAG</span><span><b>zu Aufgabe ${x.aufgabe}${x.zu ? ` (${x.zu})` : ""}</b>${x.text ? ` — ${x.text}` : ""}</span></a>`).join("");
   const pages = (lab, list, min) => (list && list.length >= min) ? `<div class="tafel"><span>${lab}:</span>${list.map((p,i) => fileLink(p, String(i+1), "tf")).join("")}</div>` : "";
-  return `<div class="slots${mini ? " mini" : ""}">${cells}</div>${pages("Tutor-Feedback, Seiten", u.fb, 2)}${pages("Tafelaufschrieb (Lösung aus der Übung)", u.tafel, 1)}${nt}`;
+  return `<div class="slots${mini ? " mini" : ""}">${cells}</div>${pages("Tutor-Feedback, Seiten", u.fb, 2)}${pages("Tafelaufschrieb (Lösung aus der Übung)", u.tafel, 1)}${(u.loesung && u.loesung.length) ? `<div class="tafel"><span>Musterlösung (Auszug):</span>${u.loesung.map(p => fileLink(p, "PDF", "tf")).join("")}</div>` : ""}${nt}`;
 }
 
 /* ---------- Mindmap: radialer Drill-down (eigener schlanker SVG-Renderer) ---------- */
@@ -1880,17 +2156,24 @@ function initMindmap(){
 
 /* Schnellzugriff: Farbe = Gruppe (wie die Bereichsfelder farbcodiert) */
 const HGROUPS = [["Beweisen","#4f46e5"],["Mengen & Abbildungen","#0d9488"],["Rechnen & Abschätzen","#b45309"],["Reelle Zahlen & Grenzwerte","#be185d"]];
-const HGROUP = { logik:0, induktion:0, mengen:1, abzaehlbar:1, koerper:2, ungleichungen:2, summen:2, komplex:2, supinf:3, folgen:3 };
+const HGROUP = { logik:0, induktion:0, mengen:1, abzaehlbar:1, koerper:2, ungleichungen:2, summen:2, komplex:2, supinf:3, folgen:3, reihen:3 };
 
 /* ---------- Startseite ---------- */
 function renderHome(){
   let h = `<section class="hero"><h1>Übersicht Analysis 1 <span class="sem">[W26/27]</span></h1>
     <p>Lienstromberg · Uni Stuttgart. Oben nach <b>Bereich</b> einsteigen, darunter <b>Hands-on-Themen</b>, <b>Mindmaps</b> und das
-    <b>Stoff nach Themen</b>. Ausgearbeitet sind <a href="#/testat/1">Testat 1</a>, alle <a href="#/bereich/vortrag">Vortragsübungen</a> und der Stoff; <a href="#/testat/2">Testat 2</a> ist angelegt.
-    Aufgaben, Werkzeuge und Themen verweisen aufeinander.</p></section>`;
+    <b>Stoff nach Themen</b>. Ausgearbeitet sind <a href="#/testat/1">Testat 1</a>, <a href="#/testat/2">Testat 2</a>, alle <a href="#/bereich/vortrag">Vortragsübungen</a> und der Stoff;
+    <a href="#/testat/3">Testat 3</a> wächst mit den Hausübungen 8–11. Aufgaben, Werkzeuge, Themen und die Korrekturen verweisen aufeinander.</p></section>`;
+
+  const nextT = TESTATE.find(t => t.blaetter && !FB.blaetter["t" + t.n]);                     /* erstes Testat, das noch nicht geschrieben/ausgewertet ist */
+  h += `<div class="nowrow">` +
+    (nextT ? `<a class="now" href="#/testat/${nextT.n}"><span class="ni">⏭</span><span><b>Nächstes Testat: ${nextT.title} am ${nextT.datum}</b>
+      <small>${nextT.sub} · ${testatTasks(nextT).length} Aufgaben · Merkzettel, Werkzeugkasten, Checkliste aus der Korrektur</small></span><span class="ng">→</span></a>` : "") +
+    (FB_KEYS.length ? `<a class="now" style="--nc:var(--fbc)" href="#/fehler"><span class="ni">🖍️</span><span><b>Fehleranalyse — was dem Korrektor wichtig ist</b>
+      <small>${FB_KEYS.map(k => (fbX(k).art === "testat" ? "Testat " : "HÜ ") + fbX(k).n).join(" · ")} ausgewertet · ${FB.regeln.length} Regeln</small></span><span class="ng">→</span></a>` : "") + `</div>`;
 
   h += `<h2 class="sechead">🎯 Nach Bereich</h2><div class="areas">` + BEREICHE.map(b =>
-    `<a class="area ${b.cls}" href="#/bereich/${b.key}"><span class="badge">${b.badge}</span><span class="ai">${b.icon}</span>
+    `<a class="area ${b.cls}" href="#/bereich/${b.key}"><span class="badge">${b.key === "uebung" ? UE.length + " Blätter" : b.badge}</span><span class="ai">${b.icon}</span>
       <span class="at">${b.title}</span><span class="as">${b.tag}</span></a>`).join("") + `</div>`;
 
   h += `<h2 class="sechead">⚡ Schnellzugriff — Hands-on-Themen</h2>
@@ -1917,7 +2200,7 @@ function renderHome(){
     </div>`;
 
   h += `<h2 class="sechead">📚 Stoff nach Themen</h2>
-    <p class="sub">Eigene Gliederung des Stoffs in drei Teilen. Pro Thema: Kernidee · Definitionen & Sätze in Worten · Beispiele · typische Fallen · Werkzeuge.
+    <p class="sub">Eigene Gliederung des Stoffs in vier Teilen. Pro Thema: Kernidee · Definitionen & Sätze in Worten · Beispiele · typische Fallen · Werkzeuge.
     Grüne Zahl = passende Aufgaben aus Vortrags- und Hausübungen.</p>
     <div class="chlist">` + SKRIPT.map(ch => {
       const row = (s, sub) => {
@@ -1995,7 +2278,7 @@ function renderBereich(key){
   } else if(key==="uebung"){
     const nN = UE.reduce((k,u) => k + (u.nachtrag ? u.nachtrag.length : 0), 0);
     h += `<p class="lead">Die wöchentlichen Hausübungen — pro Blatt immer dieselben vier Plätze. Grau heißt: Datei gibt es (noch) nicht.
-      Jedes Blatt hat eine eigene Seite mit Aufgaben, Puzzleteilen, Werkzeugkasten und Lösungen.</p>
+      Jedes Blatt hat eine eigene Seite mit Aufgaben, Puzzleteilen, Werkzeugkasten und Lösungen — und, sobald die Korrektur da ist, mit der Fehleranalyse.</p>
       <div class="slotlegend">${UE_SLOTS.map(s => `<span><b>${s.nr}</b> ${s.icon} ${s.label}</span>`).join("")}
         <span><span class="ntag">➕ Nachtrag</span> nachgereicht/ergänzt${nN ? ` (${nN}×)` : ""}</span></div>
       <div class="matgrid">` +
@@ -2003,12 +2286,13 @@ function renderBereich(key){
         <ul class="topics">${u.themen.map(t => `<li>${t}</li>`).join("")}</ul>
         ${slotGrid(u)}
         <a class="go" href="#/hu/${u.n}">Aufgaben, Puzzleteile & Lösungen →</a>
+        ${fbMini("hu" + u.n)}
         ${ueTestatLink(u)}</div>`).join("") + `</div>`;
   } else if(key==="testate"){
     h += `<p class="lead">Die Testate finden in der Vortragsübung statt und fragen genau die Aufgaben der zugehörigen Hausübungen ab.</p>
       <div class="testgrid">` + TESTATE.map(t => t.blaetter
         ? `<a class="tbig ok" href="#/testat/${t.n}"><div class="tn">${t.title}</div><div class="ts">${t.datum} · ${t.sub}</div>
-            <div class="tstats"><span>${testatTasks(t).length} Aufgaben</span><span>${t.status === "fertig" ? "ausgearbeitet" : "Aufgaben & Analyse — Lösungen folgen"}</span></div>
+            <div class="tstats"><span>${testatTasks(t).length} Aufgaben</span><span>${t.missing.length ? "wächst mit: bisher HÜ " + t.blaetter.map(b => b.n).join(", ") : t.status === "fertig" ? "ausgearbeitet" : "Aufgaben & Analyse — Lösungen folgen"}</span>${FB.blaetter["t" + t.n] ? `<span>${esc(fbX("t" + t.n).gesamt || "")} Punkte · Korrektur ausgewertet</span>` : ""}</div>
             <div class="tgo">${t.status === "fertig" ? "Zur Ausarbeitung →" : "Zur Übersicht →"}</div></a>`
         : `<div class="tbig todo"><div class="tn">${t.title}</div><div class="ts">${t.datum} · ${t.sub}</div><div class="tgo">folgt</div></div>`).join("") + `</div>`;
   } else {
@@ -2040,6 +2324,8 @@ function wireTaskPage(){
     fb.textContent = anyOpen ? "▸ Alle Aufgaben aufklappen" : "▾ Alle Aufgaben zuklappen";
   });
   if(ow) ow.addEventListener("click", () => { const d = document.getElementById("wk"); if(!d) return; d.open = true; d.scrollIntoView({block:"start"}); });
+  const of = document.getElementById("openFb");
+  if(of) of.addEventListener("click", () => { const d = document.querySelector("details.fbs"); if(!d) return; d.open = true; d.scrollIntoView({block:"start"}); });
 }
 function renderHu(n){
   const b = BLAETTER.find(x => String(x.n) === String(n)), u = UE.find(x => String(x.n) === String(n));
@@ -2058,10 +2344,11 @@ function renderHu(n){
     h += `<div class="tbar">${solved ? `<button class="btn" id="btnRecall" aria-pressed="false" title="Nur Aufgabe und Schritt-Stichwörter zeigen — Inhalte einzeln aufdecken">🧠 Abfrage-Modus</button>` : ""}
         <button class="btn" id="btnFold">▸ Alle Aufgaben aufklappen</button>
         <button class="btn" id="openWk">🧰 Werkzeugkasten</button>
+        ${FB.blaetter["hu" + nr] ? `<button class="btn" id="openFb">🖍️ Korrektur</button>` : ""}
         <div class="jump"><span class="jg"><b>HÜ ${nr}</b>${ts.map(a => `<a href="#/hu/${nr}/a-${a.id}" title="${esc(a.t + (a.u ? " — " + a.u : ""))}">A${a.nr}</a>`).join("")}</span></div></div>
       <div class="recallhint" id="recallhint" hidden>🧠 <b>Abfrage-Modus:</b> Du siehst nur die Aufgabe und die Stichwörter der Schritte.
         Überlege dir erst selbst, was hingehört — dann das graue Feld antippen, um es aufzudecken.</div>` +
-      renderWK(ts, `Hausübung ${nr}`, `#/hu/${nr}`) + ts.map(renderTask).join("");
+      fbSheet("hu" + nr, `#/hu/${nr}`) + renderWK(ts, `Hausübung ${nr}`, `#/hu/${nr}`) + ts.map(renderTask).join("");
     const vc = { g:0, v:0, u:0 };
     ts.forEach(a => { vc[vstatus(a.id)]++; });
     h += `<p class="vfoot">Prüfstand der Aufgaben: ${vc.v} ✓ verifiziert · ${vc.g} ✓✓ generalgeprüft · ${vc.u} ? ungeprüft/geändert</p>`;
@@ -2319,7 +2606,7 @@ function renderTask(a){
   return `<details class="task" id="a-${a.id}" data-thema="${a.thema || ""}">
     <summary class="task-h"><span class="tnum">${a.lab}</span><h3>${a.t}${a.u ? ` <span class="tu">${esc(a.u)}</span>` : ""}</h3>
       ${a.thema ? `<button type="button" class="tthema" data-thema="${a.thema}" title="Nur Aufgaben zu diesem Thema zeigen"><i class="sw" style="background:var(--s${th.slot})"></i>${th.short || th.label}</button>` : ""}
-      ${a.p != null ? `<span class="pts">${a.p} P</span>` : ""}${vbadge(a.id)}</summary>
+      ${a.p != null ? `<span class="pts">${a.p} P</span>` : ""}${fbBadge(a)}${vbadge(a.id)}</summary>
     <div class="taskb">
       ${solved ? `<div class="tctl"><button type="button" class="btn sm" data-act="recall">Abfrage-Modus</button><button type="button" class="btn sm" data-act="fold">Lösungen einklappen</button></div>` : ""}
       <section class="tq"><div class="lbl">Aufgabe</div>${q}</section>
@@ -2331,6 +2618,7 @@ function renderTask(a){
       ${a.tools.length ? `<div class="fwz"><div class="lbl">Werkzeuge</div><div class="twz">${a.tools.map(k => wchip(k)).join("")}</div></div>` : ""}
       ${SK_BY_ID[a.sec] ? `<div class="fsec"><span class="lbl">Stoff dazu</span><a href="#/stoff/${a.sec}">${a.sec} · ${SK_BY_ID[a.sec].title} →</a></div>` : ""}
       ${(a.fallen && a.fallen.length) ? `<div class="falle"><div class="lbl">Typische Fallen</div><ul>${a.fallen.map(f => `<li>${f}</li>`).join("")}</ul></div>` : ""}
+      ${fbTask(a)}
       <div class="tend"><button type="button" class="btn sm" data-act="top">↑ nach oben</button></div>
     </div></details>`;
 }
@@ -2366,8 +2654,11 @@ function renderTestat(n){
     app.innerHTML = h; typeset(app); return;
   }
   const st = themenStats(t);
+  const fbTop = FB.blaetter["t" + t.n] ? fbSheet("t" + t.n, `#/testat/${t.n}`) : fbCheck(t);    /* geschrieben → Ergebnis & Korrektur; steht bevor → Checkliste */
   h += `<div class="titlebar te"><div class="ic">✅</div><h1>${t.title} <span class="h1sub">— ${t.sub}</span></h1><span class="pill">${t.datum} · in der Vortragsübung</span></div>
     ${t.vorlaeufig ? `<div class="note" style="margin-bottom:10px"><b>Vorläufig:</b> Der Umfang (${t.sub}) ist noch nicht bestätigt.${t.status === "fertig" ? "" : " Bisher stehen hier die Aufgaben im Wortlaut der Blätter und eine Einschätzung — die Lösungen folgen."}</div>` : ""}
+    ${t.missing.length ? `<div class="note" style="margin-bottom:10px"><b>Wächst mit:</b> Bisher ${t.blaetter.length === 1 ? "ist Hausübung" : "sind die Hausübungen"} ${t.blaetter.map(b => b.n).join(", ")} eingepflegt;
+      Hausübung ${t.missing.join(", ")} ${t.missing.length === 1 ? "kommt" : "kommen"} dazu, sobald die Blätter da sind.</div>` : ""}
     <p class="lead">Jede Aufgabe ist zum Einprägen aufbereitet: <b>📋 Aufgabe</b> im Wortlaut des Blattes → <b>💡 Idee</b> in einem Satz →
     <b>nummerierte Schritte</b> (links das Stichwort, rechts die Rechnung) → <b>🧠 Merksatz</b> → <b>⚠️ Fallen</b>.</p>` +
     vizHtml(t, st) +
@@ -2376,16 +2667,17 @@ function renderTestat(n){
       <button class="btn" id="btnFold">▸ Alle Aufgaben aufklappen</button>
       <button class="btn" id="openMz">📝 Merkzettel</button>
       <button class="btn" id="openWk">🧰 Werkzeugkasten</button>
+      ${fbTop ? `<button class="btn" id="openFb">🖍️ ${FB.blaetter["t" + t.n] ? "Korrektur" : "Checkliste"}</button>` : ""}
       <div class="jump">${t.blaetter.map(b => `<span class="jg"><b>HÜ ${b.n}</b>${b.aufgaben.map(a =>
         `<a href="#/testat/${t.n}/a-${a.id}" title="${esc(a.t + (a.u ? " — " + a.u : ""))}">A${a.nr}</a>`).join("")}</span>`).join("")}</div>
     </div>
     <div class="recallhint" id="recallhint" hidden>🧠 <b>Abfrage-Modus:</b> Du siehst nur die Aufgabe und die Stichwörter der Schritte.
       Überlege dir erst selbst, was hingehört — dann das graue Feld antippen, um es aufzudecken.</div>
-    <div class="tfbar" id="tfbar" hidden></div>` + (testatTasks(t).some(a => a.teile.some(p => p.merk)) ? renderMerkzettel(t) : "") + renderWK(testatTasks(t), t.title, `#/testat/${t.n}`);
+    <div class="tfbar" id="tfbar" hidden></div>` + fbTop + (testatTasks(t).some(a => a.teile.some(p => p.merk)) ? renderMerkzettel(t) : "") + renderWK(testatTasks(t), t.title, `#/testat/${t.n}`);
   for(const b of t.blaetter){
     const u = UE.find(x => x.n===b.n);          /* Dateien kommen aus UE (eine einzige Quelle) */
     h += `<section class="blatt" id="b-${b.key}"><div class="blatthead"><h2><a href="#/hu/${b.n}" title="zur Seite der Hausübung ${b.n}">Hausübung ${b.n}</a></h2>
-      <span class="bt">${b.themen}</span></div>${u ? `<div class="blattfiles">${slotGrid(u, true)}</div>` : ""}` +
+      <span class="bt">${b.themen}</span></div>${u ? `<div class="blattfiles">${slotGrid(u, true)}${fbMini("hu" + b.n)}</div>` : ""}` +
       b.aufgaben.map(renderTask).join("") + `</section>`;
   }
   const vc = { g:0, v:0, u:0 };
@@ -2411,9 +2703,10 @@ function renderTestat(n){
     ds.forEach(d => { d.open = !anyOpen; });
     fb.textContent = anyOpen ? "▸ Alle Aufgaben aufklappen" : "▾ Alle Aufgaben zuklappen";
   });
-  for(const [btn, id] of [["openMz","mz"],["openWk","wk"]]){
-    document.getElementById(btn).addEventListener("click", () => {
-      const d = document.getElementById(id); if(!d) return; d.open = true; d.scrollIntoView({block:"start"});
+  for(const [btn, sel] of [["openMz","#mz"],["openWk","#wk"],["openFb","details.fbs"]]){
+    const bt = document.getElementById(btn);
+    if(bt) bt.addEventListener("click", () => {
+      const d = document.querySelector(sel); if(!d) return; d.open = true; d.scrollIntoView({block:"start"});
     });
   }
   document.querySelectorAll(".tthema").forEach(b => b.addEventListener("click", e => {
@@ -2434,12 +2727,13 @@ function scrollToAnchor(anchor){
     return;
   }
   if(anchor.startsWith("w-")){ const wk = document.getElementById("wk"); if(wk) wk.open = true; }
+  const fbd = el.closest("details.fbt, details.fbs"); if(fbd) fbd.open = true;                /* Anmerkung des Korrektors: ihren Block aufklappen */
   const task = el.closest(".task");
   if(task && task.hidden) setThemaFilter(null);                /* Ziel ist weggefiltert → Filter aufheben */
   if(task && task.tagName === "DETAILS") task.open = true;     /* Aufgabe aufklappen */
   if(el.tagName === "DETAILS") el.open = true;
   el.scrollIntoView({block: anchor.startsWith("w-") ? "center" : "start"});   /* sofort springen: zuverlässiger als smooth */
-  const fl = (anchor.startsWith("w-") || anchor.startsWith("hu-") || anchor.startsWith("vu-")) ? el : (anchor.startsWith("a-") ? task : null);
+  const fl = (anchor.startsWith("w-") || anchor.startsWith("hu-") || anchor.startsWith("vu-") || anchor.startsWith("fb-") || anchor.startsWith("r-")) ? el : (anchor.startsWith("a-") ? task : null);
   if(fl){ fl.classList.remove("flash"); void fl.offsetWidth; fl.classList.add("flash"); }
 }
 
@@ -2618,7 +2912,13 @@ const DESIGN_NOTES = [
   { d:"2026-12-07", s:"erledigt", e:"2026-12-08", t:"Stoff: Bild und einfaches Beispiel zum Aufklappen",
     x:"Jeder Baustein im Stoff bekommt, wo sinnvoll, ein leicht verständliches Bild und ein möglichst einfaches Beispiel — beides zugeklappt, damit die Seite übersichtlich bleibt. Beispiele mathematisch vorstellbar (kleine Zahlen, kleine Mengen), keine Alltags-Analogien. Übersicht und Verständlichkeit haben Vorrang." },
   { d:"2026-12-07", s:"erledigt", e:"2026-12-08", t:"Ordner für 13 Abgaben",
-    x:"In Uebung_Abgaben für HA_01 bis HA_13 je die Unterordner Feedback_NN_Abgabe und Loesung_Tafelaufschrieb_NN_Abgabe. Inhalte werden verlinkt, aber (noch) nicht ausgewertet." }
+    x:"In Uebung_Abgaben für HA_01 bis HA_13 je die Unterordner Feedback_NN_Abgabe und Loesung_Tafelaufschrieb_NN_Abgabe. Inhalte werden verlinkt, aber (noch) nicht ausgewertet." },
+  { d:"2026-12-14", s:"erledigt", e:"2026-12-14", t:"Korrekturen auswerten: Fehleranalyse",
+    x:"Feedback-Fotos zu Abgabe 1–5 und das geschriebene Testat 1 durchgehen: Was war falsch, was ist dem Korrektor wichtig. Fotos nach dem Schema von Abgabe 1 benennen (fbNN_sMM, Testat: pruNN_sMM). Ergebnis auf der Seite: an jeder Aufgabe „Aus deiner Korrektur“, je Blatt eine Zusammenfassung, Seite „Fehleranalyse“ mit Regeln, Checkliste auf der Seite des nächsten Testats." },
+  { d:"2026-12-14", s:"erledigt", e:"2026-12-14", t:"Testat 2 = Hausübung 4–7 (fest); Ausarbeitung absichern",
+    x:"Der Umfang von Testat 2 steht fest. Die Lösungen zu Hausübung 4–7 noch einmal unabhängig gegen Blatt, Mathematik und die Musterlösungen (Blatt 6 und 7) prüfen, damit man zuverlässig und übersichtlich darauf lernen kann." },
+  { d:"2026-12-14", s:"erledigt", e:"2026-12-14", t:"Hausübung 8; insgesamt 11 Abgaben",
+    x:"Hausübung 8 einpflegen. Es gibt insgesamt 11 Abgaben; Hausübung 8–11 sind der Stoff für Testat 3. Neues Stoffgebiet: Teil D (Reihen)." }
 ];
 function renderNotizen(){
   const grp = [["offen","Offen — noch umzusetzen","var(--s2)"],["behalten","Behalten — gefällt, nicht ändern","var(--te)"],["erledigt","Erledigt","var(--muted)"]];
@@ -2642,6 +2942,7 @@ function route(){
   let view = hash || "home", anchor = null;
   /* Seiten mit Sprungmarken: #/testat/1/a-h1a2 · #/testat/1/w-<werkzeug> · #/bereich/uebung/hu-4 · #/vu/3/a-v3a1 · #/stoff/B4/w-supchar */
   if(["testat","bereich","vu","stoff","hu"].includes(p[0])){ view = p[0] + "/" + (p[1]||""); anchor = p[2] || null; }
+  if(p[0] === "fehler"){ view = "fehler"; anchor = p[1] || null; }                            /* #/fehler/r-<regel> */
   if(view===VIEW && anchor){ scrollToAnchor(anchor); return; }
   VIEW = view;
   app.classList.remove("recall");
@@ -2653,6 +2954,7 @@ function route(){
   else if(p[0]==="ref") renderRef(p[1]);
   else if(p[0]==="stoff") renderSkript(p[1]);
   else if(p[0]==="notizen") renderNotizen();
+  else if(p[0]==="fehler") renderFehler();
   else renderHome();
   if(anchor) setTimeout(() => scrollToAnchor(anchor), 30); else window.scrollTo(0,0);
 }
@@ -2662,6 +2964,11 @@ window.addEventListener("hashchange", route);
 const SEARCH_IX = [];
 BEREICHE.forEach(b => SEARCH_IX.push({ label:b.title, tag:"Bereich", href:`#/bereich/${b.key}` }));
 SEARCH_IX.push({ label:"Design-Notizen", tag:"offene Layout-Wünsche", href:"#/notizen" });
+if(FB_KEYS.length){
+  SEARCH_IX.push({ label:"Fehleranalyse", tag:"Korrektur · was dem Korrektor wichtig ist", href:"#/fehler" });
+  FB.regeln.forEach(r => SEARCH_IX.push({ label:r.t, tag:"Fehleranalyse · Regel", href:`#/fehler/r-${r.k}` }));
+  FB_KEYS.forEach(k => SEARCH_IX.push({ label:`Korrektur ${fbSrc(k)}`, tag:"Fehleranalyse" + (fbX(k).gesamt ? " · " + fbX(k).gesamt + " Punkte" : ""), href:`${fbBase(k)}/fbk-${k}` }));
+}
 TESTATE.forEach(t => SEARCH_IX.push({ label:t.title, tag:"Testate · " + t.sub, href:`#/testat/${t.n}` }));
 ALL_TASKS.forEach(a => {
   const th = THEMEN.find(x => x.key === a.thema);

@@ -1782,8 +1782,8 @@ window.STOFF["C6"] = {
       b:R`Es gibt Cauchy-Folgen aus rationalen Zahlen, die in \(\mathbb Q\) keinen Grenzwert haben. „Cauchy ⇒ konvergent“ braucht die Vollständigkeit von \(\mathbb R\).`,
       w:R`Die Glieder rücken zusammen, aber die Stelle, auf die sie zulaufen, fehlt in \(\mathbb Q\).`,
       ex:R`Gegeben: \(d_n\) = \(\sqrt2\) auf \(n\) Nachkommastellen abgeschnitten: \(d_0=1,\ d_1=1{,}4,\ d_2=1{,}41,\ d_3=1{,}414\).<br>Für \(n,m\ge N\) liegen \(d_n,d_m\) in \([d_N,\ d_N+10^{-N})\), also \(|d_n-d_m| < 10^{-N}\): Cauchy-Folge in \(\mathbb Q\).<br>Ihr Grenzwert \(\sqrt2\) ist aber nicht rational.` },
-    { y:"technik", n:R`Rezept: Cauchy nachweisen`,
-      b:R`Für \(m > n\) die Differenz als Teleskopsumme schreiben, \[|a_m-a_n|\le\sum_{k=n}^{m-1}|a_{k+1}-a_k|,\] und die Schritte z. B. mit der geometrischen Summe abschätzen.`,
+    { y:"technik", n:R`Rezept: Cauchy nachweisen`, tk:["kontraktion"],
+      b:R`Für \(m > n\) die Differenz als Teleskopsumme schreiben, \[|a_m-a_n|\le\sum_{k=n}^{m-1}|a_{k+1}-a_k|,\] und die Schritte z. B. mit der geometrischen Summe abschätzen. Wichtigster Fall: Gilt \(|a_{k+1}-a_k|\le q\,|a_k-a_{k-1}|\) für alle \(k\ge1\) mit festem \(q\), \(0\le q < 1\), dann zeigt man zuerst per Induktion \(|a_{k+1}-a_k|\le q^k\,|a_1-a_0|\) für alle \(k\in\mathbb N\) und erhält \[|a_m-a_n|\le|a_1-a_0|\sum_{k=n}^{m-1}q^k\le\frac{q^n}{1-q}\,|a_1-a_0|\quad\text{für } m > n.\] Wegen \(q^n\to0\) ist \((a_n)\) dann eine Cauchy-Folge.`,
       w:R`Kann man die einzelnen Schritte durch eine geometrische Folge abschätzen, ist auch ihre Summe klein.`,
       ex:R`Gegeben: \(|a_{k+1}-a_k|\le\left(\frac12\right)^k\) für alle \(k\) (z. B. \(a_n=\sum_{k=0}^{n-1}\frac{(-1)^k}{2^k}\)).<br>Für \(m > n\): \(|a_m-a_n|\le\sum_{k=n}^{m-1}\left(\frac12\right)^k < \left(\frac12\right)^n\cdot\frac1{1-\frac12}=\left(\frac12\right)^{n-1}\).<br>Zu \(\varepsilon=0{,}01\): \(2^7=128\ge100\), also passt \(N=8\): \(|a_m-a_n| < \frac1{128} < 0{,}01\) für \(m > n\ge8\).` }
   ],
@@ -1791,6 +1791,123 @@ window.STOFF["C6"] = {
     R`\(|a_{n+1}-a_n|\to0\) reicht nicht — \(n\) und \(m\) müssen unabhängig voneinander \(\ge N\) sein dürfen.`,
     R`In \(\mathbb Q\) gilt das Kriterium nicht: Rationale Näherungen von \(\sqrt2\) bilden eine Cauchy-Folge ohne Grenzwert in \(\mathbb Q\).`,
     R`Das \(N\) muss für <i>alle</i> Paare \(n,m\ge N\) gleichzeitig passen — es darf nicht von \(m\) abhängen.`
+  ]
+};
+})();
+
+/* =========================================================================
+   TEIL D — REIHEN (dazugekommen mit Hausübung 8; Stoff für Testat 3)
+   Neue Werkzeuge + Zuordnung + Themenseiten D1, D2. Gleiche Regeln und gleiches Schema wie oben.
+   ========================================================================= */
+(function(){ const R = String.raw; window.STOFF = window.STOFF || {};
+
+Object.assign(window.TOOLS_PLUS, {
+  reihe:{ typ:"def", n:R`Reihe & Partialsummen`,
+    d:R`\(s_n=\sum_{k=0}^{n}a_k\) heißt \(n\)-te Partialsumme. Die Reihe \(\sum_{k=0}^{\infty}a_k\) konvergiert, wenn die Folge \((s_n)\) konvergiert; ihr Wert ist \(\lim_{n\to\infty}s_n\).` },
+  geomreihe:{ typ:"satz", n:R`Geometrische Reihe`,
+    d:R`Für \(|q| < 1\) gilt \(\sum_{k=0}^{\infty}q^k=\frac1{1-q}\). Für \(|q|\ge1\) divergiert die Reihe.` },
+  teleskop:{ typ:"technik", n:R`Teleskopsumme`,
+    d:R`\(\sum_{k=m}^{n}(b_{k+1}-b_k)=b_{n+1}-b_m\): Alle mittleren Glieder heben sich auf, es bleiben das letzte und das erste.` },
+  nullfolgenkrit:{ typ:"satz", n:R`Notwendig: Glieder → 0`,
+    d:R`Konvergiert \(\sum a_k\), dann gilt \(a_k\to0\). Die Umkehrung ist falsch (harmonische Reihe). Also: \(a_k\not\to0\) ⇒ die Reihe divergiert.` },
+  cauchyreihe:{ typ:"satz", n:R`Cauchy-Kriterium für Reihen`,
+    d:R`\(\sum a_k\) konvergiert genau dann, wenn es zu jedem \(\varepsilon>0\) ein \(N\) gibt mit \(\big|\sum_{k=m+1}^{n}a_k\big| < \varepsilon\) für alle \(n>m\ge N\).` },
+  monoreihe:{ typ:"satz", n:R`Glieder ≥ 0: konvergent ⇔ beschränkt`,
+    d:R`Sind alle \(a_k\ge0\), dann wachsen die Partialsummen monoton. Die Reihe konvergiert genau dann, wenn die Partialsummen nach oben beschränkt sind.` },
+  majorante:{ typ:"satz", n:R`Majorantenkriterium`,
+    d:R`Gilt \(|a_k|\le b_k\) für alle \(k\ge k_0\) und konvergiert \(\sum b_k\), dann konvergiert auch \(\sum a_k\).` },
+  minorante:{ typ:"satz", n:R`Minorantenkriterium`,
+    d:R`Gilt \(a_k\ge b_k\ge0\) für alle \(k\ge k_0\) und divergiert \(\sum b_k\), dann divergiert auch \(\sum a_k\).` },
+  harmonisch:{ typ:"satz", n:R`Harmonische Reihe divergiert`,
+    d:R`\(\sum_{k=1}^{\infty}\frac1k\) divergiert, obwohl \(\frac1k\to0\): Für die Partialsummen gilt \(s_{2n}-s_n\ge\frac12\) für alle \(n\ge1\).` },
+  reihek2:{ typ:"satz", n:R`Σ 1/k² konvergiert`,
+    d:R`\(\sum_{k=1}^{\infty}\frac1{k^2}\) konvergiert: Für \(k\ge2\) ist \(\frac1{k^2}\le\frac1{k-1}-\frac1k\), also sind alle Partialsummen kleiner als \(2\).` },
+  kontraktion:{ typ:"satz", n:R`Schritte schrumpfen mit festem Faktor`,
+    d:R`Gilt \(|a_{n+1}-a_n|\le q\,|a_n-a_{n-1}|\) für alle \(n\ge1\) mit einem festen \(q\), \(0\le q < 1\), dann ist \((a_n)\) eine Cauchy-Folge: \(|a_m-a_n|\le\frac{q^n}{1-q}\,|a_1-a_0|\) für \(m>n\).` }
+});
+
+Object.assign(window.TOOL_SEC, {
+  kontraktion:"C6",
+  reihe:"D1", geomreihe:"D1", teleskop:"D1", nullfolgenkrit:"D1", cauchyreihe:"D1", monoreihe:"D1",
+  majorante:"D2", minorante:"D2", harmonisch:"D2", reihek2:"D2"
+});
+
+window.STOFF["D1"] = {
+  kern:R`Eine Reihe ist nichts anderes als die Folge ihrer Partialsummen. Alles, was über Folgen bekannt ist — Grenzwertsätze, „monoton und beschränkt“, Cauchy-Kriterium —, lässt sich deshalb direkt auf Reihen übertragen. Neu ist nur die Blickrichtung: Man kennt die Glieder \(a_k\) und fragt nach dem Verhalten der Summen.`,
+  items:[
+    { y:"def", n:R`Reihe, Partialsumme, Wert`, tk:["reihe"],
+      b:R`Zu einer Folge \((a_k)\) heißt \[s_n:=\sum_{k=0}^{n}a_k\] die \(n\)-te <b>Partialsumme</b>. Die Reihe \(\sum_{k=0}^{\infty}a_k\) heißt <b>konvergent</b>, wenn die Folge \((s_n)\) konvergiert. Dann schreibt man \[\sum_{k=0}^{\infty}a_k:=\lim_{n\to\infty}s_n\] für ihren <b>Wert</b>. Andernfalls heißt die Reihe divergent. Beginnt die Summation bei einem anderen Index \(k_0\) (oft \(k_0=1\)), dann ist \(s_n=\sum_{k=k_0}^{n}a_k\) für \(n\ge k_0\). Statt „Wert“ sagt man auch „Summe“ oder „Grenzwert“ der Reihe.`,
+      w:R`Das Zeichen \(\sum_{k=0}^{\infty}a_k\) steht für zwei Dinge: für die Folge der Partialsummen und — falls sie konvergiert — für deren Grenzwert.`,
+      viz:{ t:"folge", werte:[1,1.5,1.75,1.875,1.9375,1.96875,1.984375,1.9921875], n:[0,7], y:[0,2.3],
+        linien:[{ y:2, text:"Wert 2", farbe:2, strich:true }], achsen:["n","sₙ"],
+        cap:R`Partialsummen von \(\sum\left(\frac12\right)^k\): Sie wachsen und nähern sich dem Wert \(2\).` },
+      ex:R`Gegeben: \(a_k=\left(\frac12\right)^k\).<br>Partialsummen: \(s_0=1,\ s_1=1{,}5,\ s_2=1{,}75,\ s_3=1{,}875\); allgemein \(s_n=2-\left(\frac12\right)^n\) (geometrische Summe).<br>Ergebnis: \(s_n\to2\), also \(\sum_{k=0}^{\infty}\left(\frac12\right)^k=2\).` },
+    { y:"satz", n:R`Geometrische Reihe`, tk:["geomreihe"],
+      b:R`Für \(q\in\mathbb C\) mit \(|q| < 1\) gilt \[\sum_{k=0}^{\infty}q^k=\frac1{1-q},\] denn \(s_n=\frac{1-q^{n+1}}{1-q}\) und \(q^{n+1}\to0\). Für \(|q|\ge1\) divergiert die Reihe, weil ihre Glieder keine Nullfolge bilden.`,
+      w:R`Die wichtigste Vergleichsreihe: Jede Reihe, deren Glieder mindestens so schnell fallen wie \(q^k\) mit festem \(|q| < 1\), konvergiert.`,
+      ex:R`Gegeben: \(q=\frac13\).<br>\(\sum_{k=0}^{\infty}\left(\frac13\right)^k=\frac1{1-\frac13}=\frac32\).<br>Start bei \(k=1\): Das Glied zu \(k=0\) fehlt, also \(\sum_{k=1}^{\infty}\left(\frac13\right)^k=\frac32-1=\frac12\).` },
+    { y:"technik", n:R`Teleskopsumme`, tk:["teleskop"],
+      b:R`Lässt sich \(a_k\) als Differenz \(a_k=b_k-b_{k+1}\) schreiben, dann heben sich in der Partialsumme alle mittleren Glieder auf: \[\sum_{k=1}^{n}(b_k-b_{k+1})=b_1-b_{n+1}.\] Die Reihe konvergiert genau dann, wenn \((b_n)\) konvergiert; ihr Wert ist dann \(b_1-\lim_{n\to\infty}b_n\). Steht die Differenz andersherum, \(a_k=b_{k+1}-b_k\), dann ist entsprechend \(s_n=b_{n+1}-b_1\) — auf das Vorzeichen achten.`,
+      w:R`Erst die Partialsumme als geschlossenen Ausdruck hinschreiben, dann den Grenzwert bilden — in dieser Reihenfolge.`,
+      ex:R`Gegeben: \(\sum_{k=1}^{\infty}\frac1{k(k+1)}\).<br>Zerlegen: \(\frac1{k(k+1)}=\frac1k-\frac1{k+1}\). Partialsumme: \(s_n=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots+\left(\frac1n-\frac1{n+1}\right)=1-\frac1{n+1}\).<br>Ergebnis: \(s_n\to1\), also hat die Reihe den Wert \(1\).` },
+    { y:"satz", n:R`Notwendige Bedingung: die Glieder gehen gegen 0`, tk:["nullfolgenkrit"],
+      b:R`Konvergiert \(\sum a_k\), dann ist \((a_k)\) eine Nullfolge — denn mit \(s:=\lim_{n\to\infty}s_n\) gilt \(a_n=s_n-s_{n-1}\to s-s=0\). Umgekehrt gelesen: Ist \((a_k)\) <b>keine</b> Nullfolge, dann divergiert die Reihe.`,
+      w:R`Ein schneller Test für Divergenz. Für Konvergenz taugt er nicht: Die Glieder der harmonischen Reihe gehen gegen \(0\), und sie divergiert trotzdem.`,
+      ex:R`Gegeben: \(\sum_{k=1}^{\infty}\frac{k}{k+1}\).<br>Die Glieder \(\frac{k}{k+1}=1-\frac1{k+1}\) gehen gegen \(1\ne0\).<br>Ergebnis: Die Reihe divergiert.` },
+    { y:"satz", n:R`Cauchy-Kriterium für Reihen`, tk:["cauchyreihe"],
+      b:R`Die Reihe \(\sum a_k\) konvergiert genau dann, wenn \[\forall\varepsilon>0\ \exists N\in\mathbb N\ \forall n>m\ge N:\ \Big|\sum_{k=m+1}^{n}a_k\Big| < \varepsilon.\] Das ist das Cauchy-Kriterium für die Folge \((s_n)\), denn \(s_n-s_m=\sum_{k=m+1}^{n}a_k\).`,
+      w:R`Ab einem Index \(N\) ist jedes noch so lange Stück der Reihe klein. Den Wert der Reihe braucht man dafür nicht zu kennen.`,
+      ex:R`Gegeben: \(a_k=\left(\frac12\right)^k\), \(\varepsilon=0{,}01\).<br>Für \(n>m\): \(\sum_{k=m+1}^{n}\left(\frac12\right)^k=\left(\frac12\right)^m\Big(1-\left(\frac12\right)^{n-m}\Big) < \left(\frac12\right)^m\).<br>Ergebnis: Wegen \(\left(\frac12\right)^7=\frac1{128} < 0{,}01\) passt \(N=7\).` },
+    { y:"satz", n:R`Glieder ≥ 0: konvergent genau dann, wenn die Partialsummen beschränkt sind`, tk:["monoreihe"],
+      b:R`Sind alle \(a_k\ge0\), dann ist \((s_n)\) monoton wachsend, denn \(s_{n+1}-s_n=a_{n+1}\ge0\). Nach dem Satz über monotone beschränkte Folgen konvergiert die Reihe genau dann, wenn es ein \(C\) gibt mit \(s_n\le C\) für alle \(n\).`,
+      w:R`Bei nichtnegativen Gliedern gibt es nur zwei Möglichkeiten: Die Partialsummen bleiben beschränkt (konvergent) oder sie wachsen über jede Schranke.`,
+      ex:R`Gegeben: \(\sum_{k=0}^{\infty}\frac1{k!}\).<br>Für \(k\ge1\) ist \(k!\ge2^{k-1}\), also \(\frac1{k!}\le\left(\frac12\right)^{k-1}\). Damit \(s_n\le1+\sum_{k=1}^{n}\left(\frac12\right)^{k-1} < 1+2=3\).<br>Ergebnis: Partialsummen beschränkt, Glieder \(\ge0\) — die Reihe konvergiert.` },
+    { y:"rechnen", n:R`Rechenregeln für konvergente Reihen`,
+      b:R`Sind \(\sum a_k\) und \(\sum b_k\) konvergent und \(c\in\mathbb C\), dann gilt \[\sum_{k=0}^{\infty}(a_k+b_k)=\sum_{k=0}^{\infty}a_k+\sum_{k=0}^{\infty}b_k,\qquad\sum_{k=0}^{\infty}c\,a_k=c\sum_{k=0}^{\infty}a_k.\] Endlich viele Glieder zu ändern oder wegzulassen ändert nichts an Konvergenz oder Divergenz — wohl aber am Wert.`,
+      w:R`Das sind die Grenzwertsätze, angewendet auf die Partialsummen.`,
+      ex:R`Gegeben: \(\sum_{k=0}^{\infty}\Big(3\cdot\left(\frac12\right)^k+\left(\frac13\right)^k\Big)\).<br>Beide Teile sind geometrische Reihen: \(3\cdot2+\frac32\).<br>Ergebnis: Die Reihe hat den Wert \(7{,}5\).` }
+  ],
+  fallen:[
+    R`\(a_k\to0\) reicht <b>nicht</b> für Konvergenz — die harmonische Reihe ist das Gegenbeispiel. Als Test taugt nur die Kontraposition von „konvergent ⇒ Nullfolge“: Glieder keine Nullfolge ⇒ divergent.`,
+    R`Teleskop: zuerst die Partialsumme \(s_n\) ausrechnen, dann \(n\to\infty\). Wer in der unendlichen Summe „alles wegkürzt“, übersieht das Restglied \(b_{n+1}\) — und das entscheidet über Konvergenz.`,
+    R`Der Wert hängt vom Startindex ab: Für \(|q| < 1\) ist \(\sum_{k=0}^{\infty}q^k=\frac1{1-q}\), aber \(\sum_{k=1}^{\infty}q^k=\frac q{1-q}\).`,
+    R`„Ist die Reihe konvergent? Wenn ja, Grenzwert bestimmen“ sind zwei Fragen: Auch bei Divergenz gehört ein Beweis dazu (z. B. Partialsummen unbeschränkt).`,
+    R`Die Summenregel setzt voraus, dass <b>beide</b> Reihen konvergieren: \(\sum_{k=1}^{\infty}\big(\frac1k-\frac1{k+1}\big)=1\), aber \(\sum\frac1k\) und \(\sum\frac1{k+1}\) divergieren — hier darf man die Reihe nicht in zwei Einzelreihen zerlegen.`
+  ]
+};
+
+window.STOFF["D2"] = {
+  kern:R`Man vergleicht die Glieder mit einer Reihe, deren Verhalten man kennt. Wer <i>betragsmäßig</i> gliedweise unter einer konvergenten Reihe bleibt (\(|a_k|\le b_k\)), konvergiert; wer gliedweise über einer divergenten Reihe mit nichtnegativen Gliedern liegt, divergiert. Die Kunst liegt im Abschätzen: den Bruch gezielt vergrößern oder verkleinern, bis eine bekannte Reihe dasteht.`,
+  items:[
+    { y:"satz", n:R`Majorantenkriterium`, tk:["majorante"],
+      b:R`Gilt \(|a_k|\le b_k\) für alle \(k\ge k_0\) und ist \(\sum b_k\) konvergent, dann konvergiert auch \(\sum a_k\). Beweisidee mit dem Cauchy-Kriterium: Für \(n>m\ge k_0\) ist \[\Big|\sum_{k=m+1}^{n}a_k\Big|\le\sum_{k=m+1}^{n}|a_k|\le\sum_{k=m+1}^{n}b_k,\] und die rechte Seite wird für große \(m\) beliebig klein.`,
+      w:R`Die konvergente Reihe \(\sum b_k\) heißt Majorante: Sie liegt gliedweise über den Beträgen \(|a_k|\) und „deckelt“ deren Partialsummen.`,
+      ex:R`Gegeben: \(\sum_{k=1}^{\infty}\frac1{k^2+3}\).<br>Für alle \(k\ge1\) ist \(k^2+3\ge k^2\), also \(0\le\frac1{k^2+3}\le\frac1{k^2}\). Die Reihe \(\sum\frac1{k^2}\) konvergiert.<br>Ergebnis: Nach dem Majorantenkriterium konvergiert die Reihe.` },
+    { y:"satz", n:R`Minorantenkriterium`, tk:["minorante"],
+      b:R`Gilt \(a_k\ge b_k\ge0\) für alle \(k\ge k_0\) und ist \(\sum b_k\) divergent, dann divergiert auch \(\sum a_k\). Das ist das Majorantenkriterium, umgekehrt gelesen: Wäre \(\sum a_k\) konvergent, dann wäre sie eine konvergente Majorante für \(\sum b_k\).`,
+      w:R`Die divergente Reihe \(\sum b_k\) heißt Minorante: Sie liegt gliedweise darunter und treibt die Partialsummen über jede Schranke.`,
+      ex:R`Gegeben: \(\sum_{k=1}^{\infty}\frac1{\sqrt k}\).<br>Für \(k\ge1\) ist \(\sqrt k\le k\), also \(\frac1{\sqrt k}\ge\frac1k\ge0\). Die harmonische Reihe \(\sum\frac1k\) divergiert.<br>Ergebnis: Nach dem Minorantenkriterium divergiert die Reihe.` },
+    { y:"satz", n:R`Die harmonische Reihe divergiert`, tk:["harmonisch"],
+      b:R`\(\sum_{k=1}^{\infty}\frac1k\) ist divergent. Für die Partialsummen gilt nämlich für jedes \(n\ge1\) \[s_{2n}-s_n=\frac1{n+1}+\dots+\frac1{2n}\ge n\cdot\frac1{2n}=\frac12,\] also ist \((s_n)\) keine Cauchy-Folge.`,
+      w:R`Die Standard-Minorante. Die Glieder gehen gegen \(0\), aber zu langsam: Jede Verdopplung der Gliederzahl bringt mindestens \(\frac12\) dazu.`,
+      viz:{ t:"folge", werte:[1,1.5,1.8333,2.0833,2.2833,2.45,2.5929,2.7179,2.829,2.929,3.0199,3.1032,3.1801,3.2516,3.3182,3.3807], n:[1,16], y:[0,4],
+        linien:[{ y:2.0833, text:"s₄", farbe:2, strich:true }, { y:2.7179, text:"s₈", farbe:4, strich:true }], achsen:["n","sₙ"],
+        cap:R`Partialsummen der harmonischen Reihe: Von \(s_4\) bis \(s_8\) kommt mehr als \(\frac12\) dazu — und bei jeder Verdopplung des Index mindestens \(\frac12\).` },
+      ex:R`Partialsummen: \(s_1=1,\ s_2=1{,}5,\ s_4=\frac{25}{12}\approx2{,}08,\ s_8=\frac{761}{280}\approx2{,}72\).<br>Zuwächse: \(s_2-s_1=0{,}5\), \(s_4-s_2\approx0{,}58\), \(s_8-s_4\approx0{,}63\) — jedes Mal mindestens \(\frac12\).<br>Ergebnis: \(s_{2^m}\ge1+\frac m2\), die Partialsummen sind unbeschränkt.` },
+    { y:"satz", n:R`Σ 1/k² konvergiert`, tk:["reihek2"],
+      b:R`\(\sum_{k=1}^{\infty}\frac1{k^2}\) ist konvergent. Für \(k\ge2\) gilt \[\frac1{k^2}\le\frac1{(k-1)k}=\frac1{k-1}-\frac1k,\] also \(s_n\le1+\sum_{k=2}^{n}\Big(\frac1{k-1}-\frac1k\Big)=2-\frac1n < 2\). Die Partialsummen wachsen und sind beschränkt. Erst recht konvergiert \(\sum\frac1{k^p}\) für jedes \(p\in\mathbb N\) mit \(p\ge2\).`,
+      w:R`Die Standard-Majorante neben der geometrischen Reihe. Merke das Paar: \(\sum\frac1k\) divergiert, \(\sum\frac1{k^2}\) konvergiert.`,
+      ex:R`Partialsummen: \(s_1=1,\ s_2=1{,}25,\ s_3\approx1{,}361,\ s_4\approx1{,}424\).<br>Schranke: \(s_4\le2-\frac14=1{,}75\) ✓.<br>Ergebnis: Alle Partialsummen liegen unter \(2\); die Reihe konvergiert.` },
+    { y:"technik", n:R`Rezept: die passende Vergleichsreihe finden`,
+      b:R`<b>1.</b> Größenordnung der Glieder für große \(k\) ablesen (höchste Potenzen in Zähler und Nenner). <b>2.</b> Vermutung: verhält sich wie \(\frac1{k^2}\) oder \(q^k\) (konvergent) oder wie \(\frac1k\) (divergent). <b>3.</b> Für Konvergenz den Bruch <b>vergrößern</b> — Zähler größer, Nenner kleiner machen —, bis ein Vielfaches einer bekannten konvergenten Reihe dasteht. Für Divergenz den Bruch <b>verkleinern</b>, bis \(\frac ck\) mit \(c>0\) dasteht. <b>4.</b> Dazuschreiben, für welche \(k\) die Abschätzung gilt, und das Kriterium beim Namen nennen.`,
+      w:R`Die Abschätzung muss in die richtige Richtung zeigen: „kleiner als eine divergente Reihe“ oder „größer als eine konvergente“ sagt nichts.`,
+      ex:R`Gegeben: \(\sum_{k=1}^{\infty}\frac{k+1}{k^3+2}\). Größenordnung: \(\frac{k}{k^3}=\frac1{k^2}\) — Vermutung: konvergent.<br>Vergrößern: Für \(k\ge1\) ist \(k+1\le2k\) und \(k^3+2\ge k^3\), also \(0\le\frac{k+1}{k^3+2}\le\frac{2k}{k^3}=\frac2{k^2}\).<br>Ergebnis: \(\sum\frac2{k^2}\) konvergiert, nach dem Majorantenkriterium also auch die gegebene Reihe.` }
+  ],
+  fallen:[
+    R`Richtung prüfen: Die Majorante muss <b>größer</b> sein und konvergieren, die Minorante <b>kleiner</b> sein und divergieren. Aus \(a_k\le\frac1k\) folgt gar nichts.`,
+    R`Beim Majorantenkriterium den Betrag nicht vergessen (\(|a_k|\le b_k\)); beim Minorantenkriterium müssen die Glieder nichtnegativ sein.`,
+    R`Das Kriterium liefert nur Konvergenz, nicht den Wert der Reihe.`,
+    R`Angeben, ab welchem Index die Abschätzung gilt — „für alle \(k\ge1\)“ oder „für alle \(k\ge k_0\)“. Endlich viele Glieder am Anfang spielen für die Konvergenz keine Rolle.`
   ]
 };
 })();

@@ -22,7 +22,9 @@ window.HU_SOL["h4a1"] = {
   fallen:[
     R`(b) gilt erst ab \(n=1\). Wo \(x_0\ge\sqrt a\) gebraucht wird — in (c) für \(n=1\), in (d) für \(n=0\) — kommt es aus der <b>Voraussetzung</b>, nicht aus (b).`,
     R`In (h) nicht mit „\(\frac1{2^n}\to0\)“ argumentieren: Grenzwerte gibt es an dieser Stelle noch nicht. Der Weg ist Bernoulli (\(2^n>n\)) plus Archimedes.`,
-    R`In (i) sind <b>zwei</b> Inklusionen zu zeigen. „\(\sqrt a\) liegt in jedem Intervall“ ist nur die eine — dass kein zweiter Punkt in allen Intervallen liegt, braucht (h).`
+    R`In (i) sind <b>zwei</b> Inklusionen zu zeigen. „\(\sqrt a\) liegt in jedem Intervall“ ist nur die eine — dass kein zweiter Punkt in allen Intervallen liegt, braucht (h).`,
+    R`In (h) zuerst \(n_\varepsilon\) mit Archimedes wählen und dann (g) <b>für genau dieses</b> \(n_\varepsilon\) anwenden. Nicht mitten in der Rechnung ein laufendes \(n\) umbenennen („Sei \(n+1=n_\varepsilon\)“) — das bekam in der eigenen Abgabe ein rotes Fragezeichen.`,
+    R`\(y_0\) gibt es nicht: \(y_n\) ist erst ab \(n=1\) definiert. Deshalb stehen (c), (e), (f) und (g) für \(n\in\mathbb N^*\), und die Induktion in (g) beginnt bei \(n=1\), nicht bei \(n=0\).`
   ],
   teile:{
     "(a)":{ t:"Positivität per Induktion", pz:["induktion","ordnung"],
@@ -41,7 +43,7 @@ window.HU_SOL["h4a1"] = {
       fazit:R`Also gilt \(x_n>0\) für alle \(n\in\mathbb N\). Insbesondere wird nie durch \(0\) geteilt: \(x_{n+1}\) und \(y_{n+1}=\frac a{x_n}>0\) sind für jedes \(n\in\mathbb N\) definiert. \(\square\)`,
       merk:R`Positiv bleibt positiv: \(x_0\ge\sqrt a>0\), und aus \(x_n>0\) folgt \(\frac12\big(x_n+\frac a{x_n}\big)>0\).` },
 
-    "(b)":{ t:"Untere Schranke per AM-GM", pz:["ordnung","amgm"],
+    "(b)":{ t:"Untere Schranke per AM-GM", pz:["ordnung","amgm","potmono"],
       idee:R`Für \(n\ge1\) ist \(x_n\) das arithmetische Mittel von \(x_{n-1}\) und \(\frac a{x_{n-1}}\). Das Produkt dieser beiden Zahlen ist \(a\),
         ihr geometrisches Mittel also genau \(\sqrt a\). AM-GM liefert die Behauptung direkt, ohne Induktion.`,
       schritte:[
@@ -50,12 +52,14 @@ window.HU_SOL["h4a1"] = {
             \[x_n=\frac12\Big(x_{n-1}+\frac a{x_{n-1}}\Big)\]` },
         { h:"Voraussetzung prüfen", w:["ordnung"],
           b:R`AM-GM verlangt zwei Zahlen \(\ge0\). Nach (a) ist \(x_{n-1}>0\), also auch \(\frac a{x_{n-1}}>0\). ✓` },
-        { h:"AM-GM anwenden", w:["amgm"],
+        { h:"AM-GM anwenden", w:["amgm","potmono"],
           b:R`Setze \(u:=x_{n-1}\) und \(v:=\frac a{x_{n-1}}\). Dann ist \(uv=a\), also
-            \[x_n=\frac{u+v}2\ge\sqrt{uv}=\sqrt a\]` }
+            \[a=uv\le\Big(\frac{u+v}2\Big)^2=x_n^2\]
+            nach Hausübung 2, Aufgabe 3 (angewandt auf die zwei Zahlen \(u,v\ge0\)). Jetzt die Wurzel ziehen: Wäre \(x_n < \sqrt a\), so gäbe die Monotonie der Potenz wegen \(x_n>0\) (Teil (a)) \(x_n^2 < (\sqrt a)^2=a\) — Widerspruch zu \(a\le x_n^2\). Also
+            \[x_n\ge\sqrt a\]` }
       ],
       fazit:R`Also gilt \(x_n\ge\sqrt a\) für alle \(n\in\mathbb N^*\). Zusammen mit der Voraussetzung \(x_0\ge\sqrt a\) sogar für alle \(n\in\mathbb N\). \(\square\)`,
-      merk:R`\(x_n\) = arithmetisches Mittel von \(x_{n-1}\) und \(\frac a{x_{n-1}}\) \(\ge\) geometrisches Mittel \(=\sqrt a\).` },
+      merk:R`\(x_n\) = arithmetisches Mittel von \(x_{n-1}\) und \(\frac a{x_{n-1}}\) \(\ge\) geometrisches Mittel \(=\sqrt a\). Aufschreiben in der Form von HÜ 2: \(a=x_{n-1}\cdot\frac a{x_{n-1}}\le x_n^2\), dann Wurzel ziehen (\(x_n>0\), Monotonie der Potenz).` },
 
     "(c)":{ t:R`\(y_n\) bleibt unter \(\sqrt a\)`, pz:["fallunterscheidung","umformen"],
       idee:R`\(y_n=\frac a{x_{n-1}}\) hat einen Nenner, der mindestens \(\sqrt a\) ist. Großer Nenner, kleiner Bruch:
@@ -148,7 +152,7 @@ window.HU_SOL["h4a1"] = {
             Wegen \(\frac c\varepsilon\ge0\) ist \(n_\varepsilon>0\), also \(n_\varepsilon\in\mathbb N^*\).
             Multiplizieren mit \(\varepsilon>0\) und Teilen durch \(n_\varepsilon>0\) ergibt \(\dfrac c{n_\varepsilon} < \varepsilon\).` },
         { h:R`\(2^n>n\)`, w:["bernoulli"],
-          b:R`Für alle \(n\in\mathbb N\) gilt nach der Bernoulli-Ungleichung
+          b:R`Die Bernoulli-Ungleichung \((1+h)^n\ge1+nh\) gilt für \(h>-1\) und \(n\in\mathbb N\). Mit \(h=1\) folgt für alle \(n\in\mathbb N\)
             \[2^n=(1+1)^n\ge1+n>n\]
             Für \(n\in\mathbb N^*\) folgt \(\dfrac1{2^n} < \dfrac1n\) und, weil \(c\ge0\) ist, \(\dfrac c{2^n}\le\dfrac cn\).` },
         { h:"Kette schließen", w:["ukette"],
@@ -177,7 +181,7 @@ window.HU_SOL["h4a1"] = {
             Keine Zahl ist kleiner als sie selbst — Widerspruch. Also \(s=\sqrt a\).` }
       ],
       fazit:R`Beide Inklusionen zusammen: \(\displaystyle\bigcap_{n\in\mathbb N^*}[y_n,x_n]=\{\sqrt a\}\).
-        Die Intervalle \([y_n,x_n]\) bilden eine Intervallschachtelung für \(\sqrt a\): ineinander geschachtelt nach (d), (e), beliebig kurz nach (h). \(\square\)`,
+        Die Intervalle \([y_n,x_n]\) bilden eine Intervallschachtelung für \(\sqrt a\): nichtleer wegen \(y_n\le\sqrt a\le x_n\) nach (b), (c), ineinander geschachtelt nach (d), (e), beliebig kurz nach (h). \(\square\)`,
       merk:R`„\(\supseteq\)“: \(y_n\le\sqrt a\le x_n\). „\(\subseteq\)“: Ein Punkt \(s\) im Schnitt hat \(|s-\sqrt a|\le x_n-y_n\) für alle \(n\) — und das wird nach (h) kleiner als jedes \(\varepsilon>0\).` },
 
     "(j)":{ t:R`Näherung für \(\sqrt2\)`, pz:["potmono","intervallsch"],
@@ -217,7 +221,8 @@ window.HU_SOL["h4a2"] = {
   fallen:[
     R`\(n\) und \(m\) sind unabhängig wählbar. Wer \(n=m\) setzt, sieht nur \(\frac1n-\frac1{n^2}\) und verpasst beide Ränder.`,
     R`\(-1 < x < 1\) für alle \(x\in M\) zeigt nur \(\inf M\ge-1\) und \(\sup M\le1\). Dass es keine bessere Schranke gibt, braucht Archimedes — nicht „\(\lim\)“, Grenzwerte gibt es noch nicht.`,
-    R`In (b) dreht die Multiplikation mit \(-1\) jedes \(\le\) um. Und: Den Fall „\(X\) nach oben unbeschränkt“ (\(\sup X=\infty\)) nicht vergessen.`
+    R`In (b) dreht die Multiplikation mit \(-1\) jedes \(\le\) um. Und: Dass \(X\) nach oben beschränkt ist, steht <b>nicht</b> in der Aufgabe — wer es einfach hinschreibt, bekommt „Woher kommt das?“ an den Rand (so in der eigenen Abgabe). Also zwei Fälle: \(X\) nach oben beschränkt, oder nicht — dann ist \(\sup X=\infty\).`,
+    R`In (b) jede Größe einführen, bevor sie benutzt wird („Sei \(s:=\sup X\)“, „Sei \(t\) eine untere Schranke von \(-X\)“), jeden Buchstaben nur für <b>eine</b> Sache verwenden und die Elemente von \(-X\) als \(y\in-X\) ansprechen. In der eigenen Abgabe wurden rot angestrichen: „\(\exists\,-c\in\mathbb R\ \forall\,-x\in-X\)“ („ergibt keinen Sinn“), ein \(c\), das erst hinter \(\exists\) stand und danach als \(\sup X\) weiterbenutzt wurde („Was ist \(c\)?“), und eine Folgerung ohne Begründung („unklar, warum das folgt“) — Aufgabe 2 brachte nur 5 von 10 Punkten.`
   ],
   teile:{
     "(a)":{ t:"inf, sup, min, max von M", pz:["testen","supchar","archimedes","maxsup"],
@@ -234,15 +239,15 @@ window.HU_SOL["h4a2"] = {
             nach unten: \(\ \frac1n-\frac1{m^2}\ge\frac1n-1>-1\).<br>
             Somit \(-1 < x < 1\) für <b>alle</b> \(x\in M\): \(1\) ist obere, \(-1\) untere Schranke.` },
         { h:R`\(\sup M=1\)`, w:["supchar","archimedes"],
-          b:R`Sei \(s < 1\), also \(1-s>0\). Nach Archimedes gibt es \(m\in\mathbb N^*\) mit \(m>\frac1{1-s}\). Wegen \(m^2\ge m\) folgt
+          b:R`Sei \(s < 1\), also \(1-s>0\). Nach Archimedes gibt es \(m\in\mathbb N\) mit \(m>\frac1{1-s}\). Wegen \(\frac1{1-s}>0\) ist \(m>0\), also \(m\in\mathbb N^*\) und \(m\ge1\). Daraus folgt \(m^2\ge m\) und damit
             \[\frac1{m^2}\le\frac1m < 1-s,\]
-            also \(1-\frac1{m^2}>s\). Dieses Element liegt in \(M\) (wähle \(n=1\)). Kein \(s < 1\) ist obere Schranke, daher \(\sup M=1\).` },
+            also \(1-\frac1{m^2}>s\). Dieses Element liegt in \(M\) (wähle \(n=1\)). Also ist kein \(s < 1\) obere Schranke von \(M\). Weil \(1\) nach Schritt 2 obere Schranke ist, ist \(1\) die <b>kleinste</b> obere Schranke: \(\sup M=1\).` },
         { h:R`\(\inf M=-1\)`, w:["archimedes"],
-          b:R`Sei \(t>-1\), also \(t+1>0\). Nach Archimedes gibt es \(n\in\mathbb N^*\) mit \(n>\frac1{t+1}\). Dann ist \(\frac1n < t+1\), also
+          b:R`Sei \(t>-1\), also \(t+1>0\). Nach Archimedes gibt es \(n\in\mathbb N\) mit \(n>\frac1{t+1}\). Wegen \(\frac1{t+1}>0\) ist \(n>0\), also \(n\in\mathbb N^*\). Dann ist \(\frac1n < t+1\), also
             \[\frac1n-1 < t.\]
-            Dieses Element liegt in \(M\) (wähle \(m=1\)). Kein \(t>-1\) ist untere Schranke, daher \(\inf M=-1\).` },
+            Dieses Element liegt in \(M\) (wähle \(m=1\)). Also ist kein \(t>-1\) untere Schranke von \(M\). Weil \(-1\) nach Schritt 2 untere Schranke ist, ist \(-1\) die <b>größte</b> untere Schranke: \(\inf M=-1\).` },
         { h:"Kein max, kein min", w:["maxsup"],
-          b:R`Ein Maximum gibt es genau dann, wenn \(\sup M\in M\) ist (entsprechend Minimum und \(\inf M\)).
+          b:R`Ein Maximum gibt es genau dann, wenn \(\sup M\in M\) ist; entsprechend gibt es ein Minimum genau dann, wenn \(\inf M\in M\) ist (Vortragsübung 4, Aufgabe 1 (b) und (c)).
             Nach Schritt 2 gilt aber \(-1 < x < 1\) für alle \(x\in M\), also \(1\notin M\) und \(-1\notin M\).` }
       ],
       fazit:R`Also \(\inf M=-1\) und \(\sup M=1\); \(M\) besitzt weder Minimum noch Maximum.`,
@@ -265,7 +270,7 @@ window.HU_SOL["h4a2"] = {
           b:R`Sei \(t\) irgendeine untere Schranke von \(-X\). Nach Schritt 1 (mit \(c=-t\)) ist \(-t\) obere Schranke von \(X\).
             Weil \(s\) die <b>kleinste</b> obere Schranke ist, folgt \(s\le-t\), also \(t\le-s\).<br>
             Damit ist \(-s\) die größte untere Schranke von \(-X\): \(\inf(-X)=-s\), d. h. \(\sup(X)=s=-\inf(-X)\).` },
-        { h:"Fall 2: X unbeschränkt", w:["fallunterscheidung"],
+        { h:"Fall 2: X nach oben unbeschränkt", w:["fallunterscheidung"],
           b:R`Sei \(X\) nicht nach oben beschränkt, also \(\sup(X)=\infty\). Hätte \(-X\) eine untere Schranke \(t\), so wäre \(-t\) nach Schritt 1
             eine obere Schranke von \(X\) — Widerspruch. Also ist \(-X\) nicht nach unten beschränkt, \(\inf(-X)=-\infty\), und
             \(-\inf(-X)=\infty=\sup(X)\).` }
@@ -342,7 +347,8 @@ window.HU_SOL["h5a1"] = {
   fallen:[
     R`\(\operatorname{Im}(z+\mathrm i)=y+1\) ist eine <b>reelle</b> Zahl — nicht \(y\) und nicht \((y+1)\,\mathrm i\).`,
     R`Rand beachten: Bei \( < \) gehört er nicht zur Menge (gestrichelt), bei \(\le\) und \(\ge\) gehört er dazu (durchgezogen).`,
-    R`\(|z-2\mathrm i-1|=|z-(1+2\mathrm i)|\): Der Mittelpunkt ist \(1+2\mathrm i\), nicht \(-1-2\mathrm i\). Die beiden Mittelpunkte sind verschieden — \(B\) ist kein Kreisring um einen gemeinsamen Mittelpunkt.`
+    R`\(|z-2\mathrm i-1|=|z-(1+2\mathrm i)|\): Der Mittelpunkt ist \(1+2\mathrm i\), nicht \(-1-2\mathrm i\). Die beiden Mittelpunkte sind verschieden — \(B\) ist kein Kreisring um einen gemeinsamen Mittelpunkt.`,
+    R`Eine Begründung ist nicht verlangt — bewertet wird also allein die Skizze. In ihr muss alles ablesbar sein: Achsen mit \(\operatorname{Re}\) und \(\operatorname{Im}\) beschriftet, eine Einheit markiert, die Punkte \(-1\) und \(3\mathrm i\) bzw. Mittelpunkte und Radien eingetragen, die Menge schraffiert und der Rand klar gestrichelt oder durchgezogen.`
   ],
   teile:{
     "(a)":{ t:"Offene Halbebene", pz:["kompl","gaussebene"],
@@ -445,7 +451,8 @@ window.HU_SOL["h5a2"] = {
             Kontrolle: \((\pm\mathrm i\sqrt5)^2=\mathrm i^2\cdot5=-5\) ✓` },
         { h:"Probe am Original",
           b:R`Für \(z=\pm\mathrm i\): \(z^2=-1\), \(z^4=(z^2)^2=1\), also \(z^4+6z^2=1-6=-5\) ✓<br>
-            Für \(z=\pm\mathrm i\sqrt5\): \(z^2=-5\), \(z^4=25\), also \(z^4+6z^2=25-30=-5\) ✓` }
+            Für \(z=\pm\mathrm i\sqrt5\): \(z^2=-5\), \(z^4=25\), also \(z^4+6z^2=25-30=-5\) ✓<br>
+            Es fehlt auch keine Lösung: \(z^4+6z^2+5=(z^2+1)(z^2+5)=(z-\mathrm i)(z+\mathrm i)(z-\mathrm i\sqrt5)(z+\mathrm i\sqrt5)\), und ein Produkt komplexer Zahlen ist nur dann \(0\), wenn einer der Faktoren \(0\) ist.` }
       ],
       fazit:R`Also hat die Gleichung genau die vier Lösungen \(z_1=\mathrm i\), \(z_2=-\mathrm i\), \(z_3=\mathrm i\sqrt5\), \(z_4=-\mathrm i\sqrt5\).`,
       merk:R`\(w=z^2\): \(w^2+6w+5=0\Rightarrow w=-3\pm2\in\{-1,-5\}\). Dann \(z^2=-1\Rightarrow z=\pm\mathrm i\) und \(z^2=-5\Rightarrow z=\pm\mathrm i\sqrt5\) — vier Lösungen.` }
@@ -473,7 +480,8 @@ window.HU_SOL["h5a3"] = {
             \[(x+yi)\cdot(u+vi)=(xu-yv)+(xv+yu)\,i\]
             Merkhilfe: formal ausmultiplizieren und \(i^2=-1\) einsetzen. Realteil \(xu-yv\) und Imaginärteil \(xv+yu\) sind wieder reelle Zahlen.` },
         { h:R`Links: \((z_1z_2)\,z_3\)`, w:["komplmult","koerper"],
-          b:R`Zuerst die innere Klammer: \(z_1z_2=(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i\).
+          b:R`Seien \(a,b,c,d,e,f\in\mathbb R\) beliebig und \(z_1=a+bi\), \(z_2=c+di\), \(z_3=e+fi\).<br>
+            Zuerst die innere Klammer: \(z_1z_2=(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i\).
             Dann die Definition noch einmal, mit \(x=ac-bd\), \(y=ad+bc\), \(u=e\), \(v=f\):<br>
             <b>Realteil</b>
             \[xu-yv=(ac-bd)e-(ad+bc)f=ace-bde-adf-bcf\]
@@ -505,9 +513,10 @@ window.HU_SOL["h5a4"] = {
     und dann \(N\) mit Archimedes so wählen, dass \(\frac1N < \varepsilon\) ist.`,
   ergebnis:R`\(\Big|\dfrac{n^2-1}{3n^2+1}-\dfrac13\Big|=\dfrac{4}{9n^2+3} < \dfrac1n\) für alle \(n\ge1\). Zu \(\varepsilon>0\) passt daher jedes \(N\in\mathbb N\) mit \(N>\dfrac1\varepsilon\).`,
   fallen:[
-    R`Nicht mit „\(n^2\) kürzen, \(\frac1{n^2}\to0\)“ argumentieren: Verlangt ist die Definition, und Grenzwertsätze gibt es an dieser Stelle noch nicht.`,
+    R`Nicht mit „\(n^2\) kürzen, \(\frac1{n^2}\to0\)“ argumentieren: Verlangt ist ausdrücklich die Definition. Ein Beweis über Grenzwertsätze beantwortet die Aufgabe nicht — auch wenn er den richtigen Grenzwert liefert.`,
     R`Reihenfolge einhalten: Erst wird \(\varepsilon>0\) <b>beliebig</b> vorgegeben, dann \(N\) dazu gewählt. \(N\) darf von \(\varepsilon\) abhängen, aber nicht von \(n\).`,
-    R`Die Abschätzung \(\frac{4}{9n^2+3} < \frac1n\) gilt erst ab \(n\ge1\) (für \(n=0\) ist \(\frac1n\) nicht definiert) — deshalb \(N\ge1\) sicherstellen.`
+    R`Die Abschätzung \(\frac{4}{9n^2+3} < \frac1n\) gilt erst ab \(n\ge1\) (für \(n=0\) ist \(\frac1n\) nicht definiert) — deshalb \(N\ge1\) sicherstellen.`,
+    R`Hauptnenner und Minusklammer sauber hinschreiben: Der Nenner ist \(3(3n^2+1)=9n^2+3\) (nicht \(3(n^2-1)\)), und im Zähler steht \(-(3n^2+1)=-3n^2-1\) (nicht \(-3n^2+1\)). Eine falsche Zwischenzeile bleibt falsch, auch wenn am Ende \(\frac{4}{9n^2+3}\) dasteht.`
   ],
   teile:{
     "":{ t:"Grenzwert per ε-N-Definition", pz:["konvdef","ukette","archimedes"],
@@ -519,7 +528,8 @@ window.HU_SOL["h5a4"] = {
             Zu zeigen: Zu jedem \(\varepsilon>0\) gibt es ein \(N\in\mathbb N\) mit \(\big|a_n-\frac13\big| < \varepsilon\) für alle \(n\ge N\).` },
         { h:"Abstand ausrechnen",
           b:R`Auf den Hauptnenner \(3(3n^2+1)=9n^2+3\) bringen:
-            \[\Big|a_n-\frac13\Big|=\Big|\frac{3(n^2-1)-(3n^2+1)}{3(3n^2+1)}\Big|=\Big|\frac{-4}{9n^2+3}\Big|=\frac{4}{9n^2+3}\]` },
+            \[\Big|a_n-\frac13\Big|=\Big|\frac{3(n^2-1)-(3n^2+1)}{3(3n^2+1)}\Big|=\Big|\frac{-4}{9n^2+3}\Big|=\frac{4}{9n^2+3}\]
+            Zähler ausführlich: \(3(n^2-1)-(3n^2+1)=3n^2-3-3n^2-1=-4\) — die Minusklammer dreht beide Vorzeichen um. Die Rechnung gilt für jedes \(n\in\mathbb N\).` },
         { h:"Nach oben abschätzen", w:["ukette"],
           b:R`Für alle \(n\ge1\) gilt
             \[\frac{4}{9n^2+3} < \frac{4}{9n^2} < \frac{1}{n^2}\le\frac1n\]
@@ -554,10 +564,10 @@ window.HU_SOL["h6a1"] = {
         Für \(a < 1\) wendet man das auf \(\frac1a>1\) an und bildet den Kehrwert.`,
       schritte:[
         { h:R`Fall \(a\ge1\): Wurzel \(\ge1\)`, w:["fallunterscheidung","potmono"],
-          b:R`Sei \(n\in\mathbb N^*\). Wäre \(0 < \sqrt[n]{a} < 1\), so folgte aus der Monotonie der Potenz \(a=\big(\sqrt[n]{a}\big)^n < 1^n=1\) — Widerspruch zu \(a\ge1\).
+          b:R`Sei \(n\in\mathbb N^*\). Nach Definition ist \(\sqrt[n]{a}\ge0\). Wäre \(\sqrt[n]{a} < 1\), also \(0\le\sqrt[n]{a} < 1\), so folgte aus der Monotonie der Potenz \(a=\big(\sqrt[n]{a}\big)^n < 1^n=1\) — Widerspruch zu \(a\ge1\).
             Also ist \(x_n:=\sqrt[n]{a}-1\ge0\).` },
         { h:"Bernoulli anwenden", w:["bernoulli"],
-          b:R`Wegen \(\sqrt[n]{a}=1+x_n\) und \(x_n\ge0\) gilt
+          b:R`Wegen \(x_n\ge0>-1\) ist die Bernoulli-Ungleichung anwendbar. Mit \(\sqrt[n]{a}=1+x_n\) gilt
             \[a=(1+x_n)^n\ge1+n\,x_n\]
             Nach \(x_n\) auflösen (\(n\ge1\)): \(\ 0\le x_n\le\dfrac{a-1}{n}\) für alle \(n\in\mathbb N^*\).` },
         { h:"Einquetschen", w:["quetsch"],
@@ -588,7 +598,7 @@ window.HU_SOL["h6a1"] = {
             die endlich vielen Glieder davor ändern daran nichts. Also existiert \(x^*:=\lim_{n\to\infty}x_n\in\mathbb R\).` },
         { h:"Grenzwert bestimmen", w:["indexshift","grenzwertsaetze"],
           b:R`Auch die verschobene Folge erfüllt \(x_{n+1}\to x^*\), und \(\frac{a}{n+1}=a\cdot\frac1{n+1}\to a\cdot0=0\). Grenzübergang in der Rekursion (Grenzwertsatz für Produkte):
-            \[x^*=\lim_{n\to\infty}x_{n+1}=\lim_{n\to\infty}\frac{a}{n+1}\cdot\lim_{n\to\infty}x_n=0\cdot x^*=0\]` }
+            \[x^*=\lim_{n\to\infty}x_{n+1}=\lim_{n\to\infty}\Big(\frac{a}{n+1}\cdot x_n\Big)=\lim_{n\to\infty}\frac{a}{n+1}\cdot\lim_{n\to\infty}x_n=0\cdot x^*=0\]` }
       ],
       fazit:R`Also gilt \(\dfrac{a^n}{n!}\to0\) für jedes \(a>0\). \(\square\)`,
       merk:R`\(x_{n+1}=\frac{a}{n+1}\,x_n\): ab \(n_0>a\) fallend und \(>0\), also konvergent — und aus der Rekursion folgt \(x^*=0\cdot x^*=0\).` }
@@ -653,11 +663,11 @@ window.HU_SOL["h6a2"] = {
 window.HU_SOL["h6a3"] = {
   tools:["induktion","kwurzel","ausklammern","bernoulli","potmono","monokonv","grenzmono","grenzwertsaetze","indexshift","umformen"],
   kern:R`Das Standardmuster für rekursive Folgen in drei Zügen: (a) untere Schranke, (b) monoton fallend — also existiert der Grenzwert,
-    (c) in der Rekursion \(n\to\infty\) gehen lassen und die entstehende Gleichung für \(x^*\) lösen.`,
+    (c) in der Rekursion \(n\to\infty\) gehen lassen und die entstehende Gleichung für \(x_*\) lösen.`,
   ergebnis:R`\(\lim\limits_{n\to\infty}x_n=\sqrt[k]{a}\). Die Folge fällt monoton auf die Wurzel zu: \(x_0\ge x_1\ge x_2\ge\dots\ge\sqrt[k]{a}\).`,
   fallen:[
-    R`In (c) den Grenzübergang erst machen, wenn die Existenz von \(x^*\) feststeht (Teil (b)) — sonst rechnet man mit einer Zahl, die es vielleicht gar nicht gibt.`,
-    R`\(x^*\ne0\) begründen: Der Grenzwertsatz für Quotienten verlangt einen Nenner-Grenzwert \(\ne0\). Das liefert \(x^*\ge\sqrt[k]{a}>0\) aus Teil (a).`,
+    R`In (c) den Grenzübergang erst machen, wenn die Existenz von \(x_*\) feststeht (Teil (b)) — sonst rechnet man mit einer Zahl, die es vielleicht gar nicht gibt.`,
+    R`\(x_*\ne0\) begründen: Der Grenzwertsatz für Quotienten verlangt einen Nenner-Grenzwert \(\ne0\). Das liefert \(x_*\ge\sqrt[k]{a}>0\) aus Teil (a).`,
     R`Aus \(x_{n+1}^{k}\ge a\) folgt \(x_{n+1}\ge\sqrt[k]{a}\) nur zusammen mit \(x_{n+1}>0\) — für \(a=1\) und gerades \(k\) ist zum Beispiel \((-2)^{k}\ge1\), aber \(-2 < 1=\sqrt[k]{1}\).`
   ],
   teile:{
@@ -666,13 +676,13 @@ window.HU_SOL["h6a3"] = {
         \(x_{n+1}^{k}\ge a\), und die Monotonie der Potenz liefert \(x_{n+1}\ge\sqrt[k]{a}\).`,
       schritte:[
         { h:"n = 0", tag:"IA", w:["induktion","kwurzel"],
-          b:R`Nach Voraussetzung ist \(x_0>\sqrt[k]{a}\). Außerdem ist \(\sqrt[k]{a}>0\): Nach Definition ist \(\sqrt[k]{a}\ge0\),
-            und \(\sqrt[k]{a}=0\) hieße \(a=0^k=0\) — im Widerspruch zu \(a>0\). ✓` },
+          b:R`Für \(n\in\mathbb N\) sei \(A(n)\) die Aussage \(x_n\ge\sqrt[k]{a}>0\). Nach Voraussetzung ist \(x_0>\sqrt[k]{a}\), also erst recht \(x_0\ge\sqrt[k]{a}\). Außerdem ist \(\sqrt[k]{a}>0\): Nach Definition ist \(\sqrt[k]{a}\ge0\),
+            und \(\sqrt[k]{a}=0\) hieße \(a=0^k=0\) — im Widerspruch zu \(a>0\). Also gilt \(A(0)\). ✓` },
         { h:"Annahme", tag:"IV",
-          b:R`Für ein \(n\in\mathbb N\) gelte \(x_n\ge\sqrt[k]{a}>0\). Insbesondere ist \(x_n\ne0\), also ist \(x_{n+1}\) wohldefiniert.` },
+          b:R`Für ein beliebiges, festes \(n\in\mathbb N\) gelte \(A(n)\), also \(x_n\ge\sqrt[k]{a}>0\). Insbesondere ist \(x_n\ne0\), also ist \(x_{n+1}\) wohldefiniert. Zu zeigen ist \(A(n+1)\): \(x_{n+1}\ge\sqrt[k]{a}>0\).` },
         { h:R`\(x_n\) ausklammern`, tag:"IS", w:["ausklammern"],
           b:R`\[x_{n+1}=\frac{x_n}{k}\Big(k-1+\frac{a}{x_n^{k}}\Big)=x_n\,(1+h)\]
-            mit \(h:=\dfrac1k\Big(\dfrac{a}{x_n^{k}}-1\Big)\). Wegen \(\dfrac{a}{x_n^{k}}>0\) ist \(h>-\dfrac1k\ge-1\).
+            mit \(h:=\dfrac1k\Big(\dfrac{a}{x_n^{k}}-1\Big)\). Nach IV ist \(x_n>0\), also \(\dfrac{a}{x_n^{k}}>0\) und damit \(h>-\dfrac1k\ge-1\) (denn \(k\ge1\)).
             Damit ist Bernoulli anwendbar, und wegen \(1+h>0\), \(x_n>0\) ist auch \(x_{n+1}=x_n\,(1+h)>0\).` },
         { h:"Bernoulli anwenden", tag:"IS", w:["bernoulli"],
           b:R`Es ist \(1+k\,h=\dfrac{a}{x_n^{k}}\) und \(x_n^{k}>0\). Also
@@ -681,7 +691,7 @@ window.HU_SOL["h6a3"] = {
           b:R`Wäre \(0 < x_{n+1} < \sqrt[k]{a}\), so gäbe die Monotonie der Potenz \(x_{n+1}^{k} < \big(\sqrt[k]{a}\big)^{k}=a\) —
             im Widerspruch zum vorigen Schritt. Da \(x_{n+1}>0\) ist, bleibt nur \(x_{n+1}\ge\sqrt[k]{a}>0\).` }
       ],
-      fazit:R`Also gilt \(x_n\ge\sqrt[k]{a}>0\) für alle \(n\in\mathbb N\). \(\square\)`,
+      fazit:R`Nach dem Prinzip der vollständigen Induktion gilt \(A(n)\) für alle \(n\in\mathbb N\), das heißt \(x_n\ge\sqrt[k]{a}>0\) für alle \(n\in\mathbb N\). \(\square\)`,
       merk:R`\(x_{n+1}=x_n\,(1+h)\) mit \(1+k\,h=\dfrac{a}{x_n^{k}}\) → Bernoulli: \(x_{n+1}^{k}\ge a\) → Monotonie der Potenz: \(x_{n+1}\ge\sqrt[k]{a}\).` },
     "(b)":{ t:"Monoton fallend und beschränkt", pz:["potmono","monokonv"],
       idee:R`Die Differenz \(x_{n+1}-x_n\) auf einen Bruch bringen: Wegen (a) ist sie \(\le0\). Monoton fallend und nach unten beschränkt —
@@ -699,33 +709,33 @@ window.HU_SOL["h6a3"] = {
           b:R`Teil (a): \(x_n\ge\sqrt[k]{a}\) für alle \(n\in\mathbb N\). Also ist \(\sqrt[k]{a}\) eine untere Schranke.` },
         { h:"Monotoniekriterium", w:["monokonv"],
           b:R`Eine monoton fallende, nach unten beschränkte reelle Folge konvergiert. Also existiert
-            \[{x^*=\lim_{n\to\infty}x_n=\inf\{x_n:\ n\in\mathbb N\}.}\]` }
+            \[{x_*=\lim_{n\to\infty}x_n=\inf\{x_n:\ n\in\mathbb N\}.}\]` }
       ],
-      fazit:R`Also existiert der Grenzwert \(x^*\). \(\square\)`,
+      fazit:R`Also existiert der Grenzwert \(x_*\). \(\square\)`,
       merk:R`\(x_{n+1}-x_n=\dfrac{a-x_n^{k}}{k\,x_n^{k-1}}\le0\) wegen (a) → fallend + nach unten beschränkt → Monotoniekriterium.` },
     "(c)":{ t:"Grenzwert aus der Rekursion", pz:["grenzmono","grenzwertsaetze","indexshift","umformen","kwurzel"],
-      idee:R`In der Rekursionsgleichung auf beiden Seiten \(n\to\infty\) gehen lassen. Übrig bleibt eine Gleichung für \(x^*\),
+      idee:R`In der Rekursionsgleichung auf beiden Seiten \(n\to\infty\) gehen lassen. Übrig bleibt eine Gleichung für \(x_*\),
         und deren einzige positive Lösung ist \(\sqrt[k]{a}\).`,
       schritte:[
-        { h:R`\(x^*>0\) sichern`, w:["grenzmono"],
+        { h:R`\(x_*>0\) sichern`, w:["grenzmono"],
           b:R`Aus \(x_n\ge\sqrt[k]{a}\) für alle \(n\) (Teil (a), Vergleich mit der konstanten Folge \(\sqrt[k]{a}\)) folgt für den Grenzwert
-            \(x^*\ge\sqrt[k]{a}>0\). Insbesondere ist \(x^*\ne0\) — das braucht gleich der Quotient.` },
+            \(x_*\ge\sqrt[k]{a}>0\). Insbesondere ist \(x_*\ne0\) — das braucht gleich der Quotient.` },
         { h:"Rechte Seite", w:["grenzwertsaetze"],
-          b:R`\(x_n^{k-1}\to(x^*)^{k-1}\) (Produkt von \(k-1\) Faktoren \(x_n\); für \(k=1\) die konstante Folge \(1\)), und \((x^*)^{k-1}\ne0\).
+          b:R`\(x_n^{k-1}\to x_*^{k-1}\) (Produkt von \(k-1\) Faktoren \(x_n\); für \(k=1\) die konstante Folge \(1\)), und \(x_*^{k-1}\ne0\).
             Mit den Grenzwertsätzen für Quotient, Summe und Produkt:
-            \[\frac1k\Big((k-1)\,x_n+\frac{a}{x_n^{k-1}}\Big)\ \longrightarrow\ \frac1k\Big((k-1)\,x^*+\frac{a}{(x^*)^{k-1}}\Big)\]` },
+            \[\frac1k\Big((k-1)\,x_n+\frac{a}{x_n^{k-1}}\Big)\ \longrightarrow\ \frac1k\Big((k-1)\,x_*+\frac{a}{x_*^{k-1}}\Big)\]` },
         { h:"Linke Seite", w:["indexshift"],
-          b:R`\((x_{n+1})\) hat denselben Grenzwert wie \((x_n)\): \(x_{n+1}\to x^*\). Links und rechts steht dieselbe Folge,
+          b:R`\((x_{n+1})\) hat denselben Grenzwert wie \((x_n)\): \(x_{n+1}\to x_*\). Links und rechts steht dieselbe Folge,
             und der Grenzwert einer Folge ist eindeutig:
-            \[x^*=\frac1k\Big((k-1)\,x^*+\frac{a}{(x^*)^{k-1}}\Big)\]` },
+            \[x_*=\frac1k\Big((k-1)\,x_*+\frac{a}{x_*^{k-1}}\Big)\]` },
         { h:"Gleichung auflösen", w:["umformen"],
-          b:R`Mit \(k\) multiplizieren und \((k-1)\,x^*\) abziehen: \(x^*=\dfrac{a}{(x^*)^{k-1}}\). Mit \((x^*)^{k-1}\ne0\) multiplizieren:
-            \[(x^*)^{k}=a\]` },
+          b:R`Mit \(k\) multiplizieren und \((k-1)\,x_*\) abziehen: \(x_*=\dfrac{a}{x_*^{k-1}}\). Mit \(x_*^{k-1}\ne0\) multiplizieren:
+            \[x_*^{k}=a\]` },
         { h:"Wurzel erkennen", w:["kwurzel"],
-          b:R`\(x^*\) ist eine Zahl \(\ge0\) mit \((x^*)^{k}=a\). Davon gibt es genau eine, nämlich die \(k\)-te Wurzel. Also \(x^*=\sqrt[k]{a}\).` }
+          b:R`\(x_*\) ist eine Zahl \(\ge0\) mit \(x_*^{k}=a\). Davon gibt es genau eine, nämlich die \(k\)-te Wurzel. Also \(x_*=\sqrt[k]{a}\).` }
       ],
       fazit:R`Also konvergiert \((x_n)\) gegen \(\sqrt[k]{a}\). \(\square\)`,
-      merk:R`Erst Existenz und \(x^*\ne0\), dann in der Rekursion \(n\to\infty\): \(x^*=\frac1k\big((k-1)\,x^*+\frac{a}{(x^*)^{k-1}}\big)\ \Leftrightarrow\ (x^*)^{k}=a\).` }
+      merk:R`Erst Existenz und \(x_*\ne0\), dann in der Rekursion \(n\to\infty\): \(x_*=\frac1k\big((k-1)\,x_*+\frac{a}{x_*^{k-1}}\big)\ \Leftrightarrow\ x_*^{k}=a\).` }
   }
 };
 })();
@@ -739,7 +749,7 @@ window.HU_SOL["h6a4"] = {
   fallen:[
     R`Nur die Kandidaten zu nennen reicht nicht: „Menge <b>aller</b> Häufungspunkte“ verlangt auch den Nachweis, dass jedes andere \(c\) keiner ist (\(\varepsilon\)-Umgebung mit höchstens endlich vielen Gliedern).`,
     R`In (a) ist \(|1-\mathrm i|=|1+\mathrm i|=\sqrt2\) (nicht \(0\) und nicht \(2\)): vier Fälle, aber nur drei Häufungspunkte.`,
-    R`In (b) werden die Werte \(\pm2\) nie angenommen (\(b_n=\pm2+\frac1n\)) und sind trotzdem Häufungspunkte — Häufungspunkt heißt Grenzwert einer Teilfolge, nicht Folgenwert.`
+    R`In (b) werden die Werte \(\pm2\) nie angenommen (\(b_n=\pm2+\frac1n\)) und sind trotzdem Häufungspunkte — Häufungspunkt heißt: In jeder \(\varepsilon\)-Umgebung liegen Folgenglieder zu unendlich vielen Indizes (gleichwertig: Grenzwert einer Teilfolge). Der Punkt selbst muss kein Folgenwert sein, und gezählt werden Indizes, nicht verschiedene Werte.`
   ],
   teile:{
     "(a)":{ t:"Vier Fälle, drei Werte", pz:["kompl","fallunterscheidung","teilfolge","hp","epswahl"],
@@ -755,7 +765,7 @@ window.HU_SOL["h6a4"] = {
             Die Folge lautet also \(0,\ \sqrt2,\ 2,\ \sqrt2,\ 0,\ \sqrt2,\ 2,\ \sqrt2,\ \dots\)` },
         { h:"Drei Häufungspunkte", w:["teilfolge","hp"],
           b:R`Die Teilfolgen \((a_{4k})_k\), \((a_{4k+1})_k\), \((a_{4k+2})_k\) sind konstant \(0\), \(\sqrt2\), \(2\) und konvergieren daher gegen diese Werte
-            (\((a_{4k+3})_k\) liefert noch einmal \(\sqrt2\)). Grenzwerte von Teilfolgen sind Häufungspunkte: \(0\), \(\sqrt2\) und \(2\).` },
+            (\((a_{4k+3})_k\) liefert noch einmal \(\sqrt2\)). Grenzwerte von Teilfolgen sind Häufungspunkte: \(0\), \(\sqrt2\) und \(2\).<br>Direkt mit der Definition (so in der Musterlösung): Sei \(\varepsilon>0\). Dann gilt \(|a_n-0|=0 < \varepsilon\) für alle \(n=4k\), \(|a_n-\sqrt2|=0 < \varepsilon\) für alle \(n=4k+1\) und \(|a_n-2|=0 < \varepsilon\) für alle \(n=4k+2\) (\(k\in\mathbb N\)) — jeweils für unendlich viele Indizes \(n\).` },
         { h:"Kein weiterer Punkt", w:["epswahl","hp"],
           b:R`Sei \(c\in\mathbb R\setminus\{0,\sqrt2,2\}\). Setze
             \[{\varepsilon:=\min\{|c|,\ |c-\sqrt2|,\ |c-2|\}>0.}\]
@@ -778,7 +788,7 @@ window.HU_SOL["h6a4"] = {
             Ungerade Indizes \(n=2k+1\) (\(k\ge0\)): \((-1)^{2k+1}=-1\), also \(b_{2k+1}=-2+\frac1{2k+1}\to-2\).<br>
             Begründung: \(\big(\frac1{2k}\big)_k\) und \(\big(\frac1{2k+1}\big)_k\) sind Teilfolgen der Nullfolge \(\big(\frac1n\big)_n\), also selbst Nullfolgen; dann die Summenregel der Grenzwertsätze.` },
         { h:"Zwei Häufungspunkte", w:["hp"],
-          b:R`\(2\) und \(-2\) sind Grenzwerte von Teilfolgen, also Häufungspunkte von \((b_n)\).` },
+          b:R`\(2\) und \(-2\) sind Grenzwerte von Teilfolgen, also Häufungspunkte von \((b_n)\).<br>Direkt mit der Definition (so in der Musterlösung): Sei \(\varepsilon>0\). Für alle \(k>\frac1{2\varepsilon}\) gilt \(|b_{2k}-2|=\frac1{2k} < \varepsilon\) und \(|b_{2k+1}-(-2)|=\frac1{2k+1} < \varepsilon\). Das sind jeweils unendlich viele Indizes.` },
         { h:"ε wählen", w:["epswahl"],
           b:R`Sei \(c\in\mathbb R\setminus\{-2,2\}\). Setze
             \[{d:=\min\{|c-2|,\ |c+2|\}>0\quad\text{und}\quad\varepsilon:=\tfrac d2.}\]
@@ -796,7 +806,7 @@ window.HU_SOL["h6a4"] = {
 
 (function(){ const R = String.raw; window.HU_SOL = window.HU_SOL || {};
 window.HU_SOL["h7a1"] = {
-  tools:["hp","epswahl","archimedes","konvbeschr","widerspruch","quantoren","rekkonstr","bw"],
+  tools:["hp","epswahl","archimedes","konvbeschr","widerspruch","quantoren","rekkonstr","bw","limsup","quetsch"],
   kern:R`Ein einziger Häufungspunkt erzwingt allein noch keine Konvergenz: Ein Teil der Glieder kann nach \(\infty\) weglaufen (a).
     Ist die Folge aber beschränkt, geht das nicht mehr — Bolzano–Weierstraß macht aus allen Gliedern, die vom Häufungspunkt wegbleiben,
     einen <b>zweiten</b> Häufungspunkt (b).`,
@@ -806,7 +816,8 @@ window.HU_SOL["h7a1"] = {
     R`In (a) reicht „\(0\) ist Häufungspunkt“ nicht: „genau einer“ verlangt zusätzlich den Nachweis, dass <b>kein</b> \(a^*\ne0\) Häufungspunkt ist.`,
     R`Falsche Beispiele für (a): \(a_n=n\) hat <b>keinen</b> Häufungspunkt, \(a_n=(-1)^n\) hat <b>zwei</b>.`,
     R`In (b) genügt kein Beispiel: „Es gibt keine solche Folge“ ist eine Aussage über <b>alle</b> beschränkten Folgen und braucht einen Beweis.
-      Bolzano–Weierstraß dabei auf die Teilfolge mit Abstand \(\ge\varepsilon\) anwenden, nicht auf die ganze Folge.`
+      Bolzano–Weierstraß dabei auf die Teilfolge mit Abstand \(\ge\varepsilon\) anwenden, nicht auf die ganze Folge.`,
+    R`Bei „Beweisen oder widerlegen“ zuerst das Urteil als eigenen Satz hinschreiben („Die Aussage ist wahr.“ bzw. „Die Aussage ist falsch.“), danach den Nachweis — so beginnt der Tutor beide Teile an der Tafel.`
   ],
   teile:{
     "(a)":{ t:"Wahr: Beispiel angeben", pz:["hp","epswahl","archimedes","konvbeschr"],
@@ -819,7 +830,7 @@ window.HU_SOL["h7a1"] = {
         { h:"0 ist Häufungspunkt", w:["hp"],
           b:R`Sei \(\varepsilon>0\). Für <b>jedes</b> gerade \(n\) gilt \(|a_n-0|=0 < \varepsilon\) — das sind unendlich viele Indizes.` },
         { h:"Kein weiterer Häufungspunkt", w:["epswahl"],
-          b:R`Sei \(a^*\ne0\). Wähle \(\varepsilon:=\frac{|a^*|}2>0\).<br>
+          b:R`Sei \(a^*\in\mathbb R\) mit \(a^*\ne0\). Wähle \(\varepsilon:=\frac{|a^*|}2>0\).<br>
             <b>Gerade \(n\):</b> \(|a_n-a^*|=|a^*|>\varepsilon\) — kein gerades \(n\) erfüllt \(|a_n-a^*| < \varepsilon\).<br>
             <b>Ungerade \(n\):</b> Aus \(|n-a^*| < \varepsilon\) folgt \(n < a^*+\varepsilon\). Unter der festen Zahl \(a^*+\varepsilon\) liegen nur endlich viele natürliche Zahlen.<br>
             Also gilt \(|a_n-a^*| < \varepsilon\) nur für endlich viele \(n\): \(a^*\) ist kein Häufungspunkt.` },
@@ -829,7 +840,7 @@ window.HU_SOL["h7a1"] = {
       ],
       fazit:R`Also ist \((0,1,0,3,0,5,\dots)\) divergent und hat genau den einen Häufungspunkt \(0\): Die Aussage ist <b>wahr</b>. \(\square\)`,
       merk:R`Ein Teil bleibt stehen, der Rest läuft weg: \((0,1,0,3,0,5,\dots)\) — einziger Häufungspunkt \(0\), unbeschränkt \(\Rightarrow\) divergent.` },
-    "(b)":{ t:"Falsch: Folge muss konvergieren", pz:["widerspruch","quantoren","rekkonstr","bw","hp"],
+    "(b)":{ t:"Falsch: Folge muss konvergieren", pz:["widerspruch","quantoren","rekkonstr","bw","hp","limsup","quetsch"],
       idee:R`„Es gibt keine solche Folge“ heißt: <b>Jede</b> beschränkte Folge mit genau einem Häufungspunkt \(a^*\) konvergiert gegen \(a^*\).
         Wäre das nicht so, blieben unendlich viele Glieder um ein festes \(\varepsilon\) von \(a^*\) entfernt — und Bolzano–Weierstraß
         liefert aus ihnen einen zweiten Häufungspunkt.`,
@@ -847,15 +858,23 @@ window.HU_SOL["h7a1"] = {
             Es gilt \(n_0 < n_1 < n_2 < \dots\) und \(|a_{n_k}-a^*|\ge\varepsilon\) für <b>alle</b> \(k\in\mathbb N\).` },
         { h:"Bolzano–Weierstraß anwenden", w:["bw","hp"],
           b:R`\((a_{n_k})_{k\in\mathbb N}\) ist als Teilfolge einer beschränkten Folge selbst beschränkt, besitzt also eine konvergente Teilfolge
-            \(a_{n_{k_j}}\to b\) für \(j\to\infty\). Diese ist auch eine Teilfolge von \((a_n)\) — also ist \(b\) ein Häufungspunkt von \((a_n)\).` },
+            \(a_{n_{k_j}}\to b\) für \(j\to\infty\). Diese ist auch eine Teilfolge von \((a_n)\) (Teilfolge einer Teilfolge). Der Grenzwert einer konvergenten Teilfolge ist ein Häufungspunkt — also ist \(b\) ein Häufungspunkt von \((a_n)\).` },
         { h:R`\(b\ne a^*\)`,
           b:R`Wäre \(b=a^*\), so gäbe es wegen \(a_{n_{k_j}}\to a^*\) ein \(j\) mit \(|a_{n_{k_j}}-a^*| < \varepsilon\) — das widerspricht Schritt 3.
-            Also ist \(b\ne a^*\) ein <b>zweiter</b> Häufungspunkt von \((a_n)\): Widerspruch zu „genau einer“.` }
+            Also ist \(b\ne a^*\) ein <b>zweiter</b> Häufungspunkt von \((a_n)\): Widerspruch zu „genau einer“.` },
+        { h:R`Kürzer, wie an der Tafel: \(\liminf\) und \(\limsup\)`, w:["limsup","hp","quetsch"],
+          b:R`<b>Dieser Weg ersetzt die Schritte 1 bis 5.</b> Sei \((a_n)_{n\in\mathbb N}\) beschränkt mit genau einem Häufungspunkt \(h\in\mathbb R\).
+            Für \(n\in\mathbb N\) sei \(u_n:=\inf\{a_k:\ k\ge n\}\) und \(o_n:=\sup\{a_k:\ k\ge n\}\). Weil \((a_n)\) beschränkt ist, existieren in \(\mathbb R\)
+            \[{\liminf_{n\to\infty}a_n=\lim_{n\to\infty}u_n\qquad\text{und}\qquad\limsup_{n\to\infty}a_n=\lim_{n\to\infty}o_n.}\]
+            Beide sind Häufungspunkte von \((a_n)\) — der kleinste und der größte (Satz der Vorlesung). Es gibt aber nur den einen Häufungspunkt \(h\),
+            also \(\lim_{n\to\infty}u_n=h=\lim_{n\to\infty}o_n\).<br>
+            Wegen \(a_n\in\{a_k:\ k\ge n\}\) gilt \(u_n\le a_n\le o_n\) für alle \(n\in\mathbb N\). Nach dem Quetschlemma folgt \(\lim_{n\to\infty}a_n=h\):
+            Die Folge konvergiert, ist also nicht divergent. (Die Tafel folgert \(\lim a_n=h\) direkt; das Quetschlemma ist die Begründung dafür.)` }
       ],
       fazit:R`Also konvergiert jede beschränkte reelle Folge mit genau einem Häufungspunkt. Eine beschränkte <i>und</i> divergente Folge
         mit genau einem Häufungspunkt gibt es daher nicht: Die Aussage ist <b>falsch</b>. \(\square\)`,
       merk:R`Beschränkt + genau ein Häufungspunkt \(\Rightarrow\) konvergent. Beweis: nicht konvergent \(\Rightarrow\) Teilfolge mit Abstand \(\ge\varepsilon\)
-        \(\Rightarrow\) Bolzano–Weierstraß \(\Rightarrow\) zweiter Häufungspunkt.` }
+        \(\Rightarrow\) Bolzano–Weierstraß \(\Rightarrow\) zweiter Häufungspunkt. Kurz (Tafel): \(\liminf a_n\) und \(\limsup a_n\) sind Häufungspunkte, also beide gleich dem einzigen Häufungspunkt \(h\) \(\Rightarrow\) \(a_n\to h\) (Quetschlemma).` }
   }
 };
 })();
@@ -868,7 +887,7 @@ window.HU_SOL["h7a2"] = {
   fallen:[
     R`Die Grenzwertsätze greifen hier nicht: In (a) ist der Grenzwert des Nenners \(0\), in (b) muss \((b_n)\) nicht konvergieren — und \(\infty\) ist keine Zahl, mit der man rechnen darf. Immer mit der Definition (Schwelle \(K\)) arbeiten.`,
     R`In (a) ist \(\varepsilon:=\frac1K\) nur für \(K>0\) erlaubt. Den Fall \(K\le0\) kurz gesondert erledigen.`,
-    R`In (c) \(n_k\ge k\) nicht einfach behaupten: Der Hinweis verlangt den Induktionsbeweis, und \(n_{k+1}>n_k\) liefert erst mit der Ganzzahligkeit \(n_{k+1}\ge n_k+1\).`
+    R`In (c) \(n_k\ge k\) nicht einfach behaupten: Der Hinweis verlangt den Induktionsbeweis, und \(n_{k+1}>n_k\) liefert erst mit der Ganzzahligkeit \(n_{k+1}\ge n_k+1\). Der Induktionsanfang ist \(k=0\) (wegen \(0\in\mathbb N\), so auch an der Tafel). Die Musterlösung beginnt bei \(k=1\), weil sie dort \(\mathbb N=\{1,2,3,\dots\}\) liest — mit \(0\in\mathbb N\) bliebe dabei \(k=0\) unbewiesen.`
   ],
   teile:{
     "(a)":{ t:"Kehrwert einer Nullfolge", pz:["bestdiv","fallunterscheidung","konvdef","epswahl","umformen"],
@@ -914,11 +933,12 @@ window.HU_SOL["h7a2"] = {
             Behauptung: \(n_k\ge k\) für alle \(k\in\mathbb N\).<br>
             Für \(k=0\): \(n_0\in\mathbb N\), also \(n_0\ge0\) ✓` },
         { h:"Annahme", tag:"IV",
-          b:R`Für ein \(k\in\mathbb N\) gelte \(n_k\ge k\).` },
+          b:R`Für ein beliebiges, festes \(k\in\mathbb N\) gelte \(n_k\ge k\). Zu zeigen: \(n_{k+1}\ge k+1\).` },
         { h:R`\(k\to k+1\)`, tag:"IS", w:["nminus1"],
           b:R`Die Differenz \(n_{k+1}-n_k\) ist eine positive natürliche Zahl. Zwischen \(0\) und \(1\) liegt keine natürliche Zahl,
             also ist \(n_{k+1}-n_k\ge1\) und damit
-            \[n_{k+1}\ge n_k+1\overset{\text{IV}}{\ge}k+1\]` },
+            \[n_{k+1}\ge n_k+1\overset{\text{IV}}{\ge}k+1\]
+            Damit gilt die Behauptung auch für \(k+1\). Nach dem Prinzip der vollständigen Induktion gilt \(n_k\ge k\) für alle \(k\in\mathbb N\).` },
         { h:R`Definition für \((a_n)\)`, w:["bestdiv"],
           b:R`Sei \(K\in\mathbb R\) beliebig. Wegen \(\lim_{n\to\infty}a_n=\infty\) gibt es ein \(N\in\mathbb N\) mit \(a_n>K\) für alle \(n\ge N\).` },
         { h:"Auf die Teilfolge übertragen",
@@ -954,7 +974,9 @@ window.HU_SOL["h7a3"] = {
             \[\liminf_{n\to\infty}a_n=\lim_{n\to\infty}u_n\]
             und
             \[{\limsup_{n\to\infty}(-a_n)=\lim_{n\to\infty}\sup\{-a_k:\ k\ge n\}}\]
-            Zu zeigen ist zuerst für festes \(n\): \(\ \sup\{-a_k:\ k\ge n\}=-u_n\).` },
+            Zu zeigen ist zuerst für festes \(n\): \(\ \sup\{-a_k:\ k\ge n\}=-u_n\).<br>
+            Kurz (so die Musterlösung): Das ist Hausübung 4, Aufgabe 2 (b), \(\sup(X)=-\inf(-X)\), angewandt auf \(X:=\{-a_k:\ k\ge n\}\) — denn \(-X=A_n\).
+            Wer das zitiert, kann die Schritte 2 und 3 überspringen; sie beweisen die Regel hier noch einmal direkt.` },
         { h:R`\(-u_n\) ist obere Schranke`, w:["supinf"],
           b:R`\(u_n\) ist untere Schranke von \(A_n\): für alle \(k\ge n\) gilt \(u_n\le a_k\). Multiplizieren mit \(-1\) dreht die Ungleichung:
             \(-a_k\le-u_n\) für alle \(k\ge n\).` },
@@ -1003,25 +1025,28 @@ window.HU_SOL["h7a3"] = {
 
 (function(){ const R = String.raw; window.HU_SOL = window.HU_SOL || {};
 window.HU_SOL["h7a4"] = {
-  tools:["induktion","ukette","bernoulli","cauchy","grenzwertsaetze"],
+  tools:["induktion","ukette","bernoulli","archimedes","cauchy","grenzmono","indexshift","grenzwertsaetze"],
   kern:R`Die Rekursion \(a_{n+1}=1+\frac1{1+a_n}\) zieht je zwei Folgenglieder auf höchstens ein Viertel ihres Abstands zusammen.
     Deshalb rücken die Glieder beliebig eng zusammen (Cauchy), in \(\mathbb R\) folgt daraus die Konvergenz — und der Grenzwert muss die Rekursion als Gleichung erfüllen.`,
   ergebnis:R`\(1\le a_n\le\frac32\) · \(|a_{n+1}-a_{m+1}|\le\frac14\,|a_n-a_m|\) · \(\displaystyle\lim_{n\to\infty}a_n=\sqrt2\)`,
   fallen:[
     R`Die Reihenfolge einhalten: Der Grenzübergang in der Rekursion (\(a^2=2\)) ist erst erlaubt, <b>nachdem</b> die Konvergenz gezeigt ist — vorher weiß man nicht, ob es \(a\) überhaupt gibt.`,
     R`Nur \(|a_{n+1}-a_n|\to0\) zu zeigen reicht nicht für Cauchy: verlangt ist \(|a_n-a_m| < \varepsilon\) für <b>alle</b> \(n,m\ge N\), auch für weit auseinanderliegende Indizes.`,
-    R`\(a^2=2\) hat zwei Lösungen. \(-\sqrt2\) scheidet erst durch \(a\ge1\) aus — das muss dastehen. (Und: Die Folge ist nicht monoton, das Monotoniekriterium hilft hier nicht direkt.)`
+    R`\(a^2=2\) hat zwei Lösungen. \(-\sqrt2\) scheidet erst durch \(a\ge1\) aus — das muss dastehen. (Und: Die Folge ist nicht monoton, das Monotoniekriterium hilft hier nicht direkt.)`,
+    R`Den zweiten Weg vom Tafelfoto (erst „höchstens ein Häufungspunkt“, dann Bolzano–Weierstraß und Aufgabe 1 (b)) nicht ungeprüft als Vorlage nehmen: So, wie er auf dem Foto steht, folgt aus \(a_{n_k}\to h\) mit der Rekursion nur \(a_{n_k+1}\to\frac{2+h}{1+h}\). Dass auch \(a_{n_k+1}\to h\) gilt, ist damit <b>nicht</b> gezeigt, denn \(n_k+1\) ist im Allgemeinen nicht \(n_{k+1}\). Gegenprobe: \(x_1=2\), \(x_{n+1}=\frac1{x_n}\) hat die Häufungspunkte \(2\) und \(\frac12\), und keiner davon löst \(h=\frac1h\). Sicher ist der Weg der Musterlösung: erst Cauchy über die Kontraktion, dann Konvergenz, dann Grenzwert. Wer den Tafelweg nehmen will, fragt in der Übung nach, wie dieser Schritt gemeint war.`
   ],
   teile:{
-    "":{ t:"Cauchy per Kontraktion", pz:["induktion","ukette","bernoulli","cauchy","grenzwertsaetze"],
+    "":{ t:"Cauchy per Kontraktion", pz:["induktion","ukette","bernoulli","archimedes","cauchy","grenzmono","indexshift","grenzwertsaetze"],
       idee:R`Zeige \(|a_{n+1}-a_{m+1}|\le\frac14\,|a_n-a_m|\). Damit schrumpft der Abstand zweier Glieder wie \(\big(\frac14\big)^{n}\) — das ist die Cauchy-Eigenschaft.
         In \(\mathbb R\) konvergiert jede Cauchy-Folge; den Grenzwert liefert danach der Grenzübergang in der Rekursion.`,
       schritte:[
         { h:R`Schranken \(1\le a_n\le\frac32\)`, w:["induktion"],
-          b:R`Umschreiben: \(\dfrac{2+x}{1+x}=1+\dfrac1{1+x}\) für \(x\ne-1\). Behauptung: \(a_n\) ist definiert und \(1\le a_n\le\frac32\) für alle \(n\ge1\).<br>
-            <b>IA</b> (\(n=1\)): \(a_1=1\) ✓<br>
-            <b>IS</b>: Gilt \(a_n\ge1\), so ist \(1+a_n\ge2\). Der Nenner ist also nicht \(0\) (\(a_{n+1}\) ist definiert), und \(0 < \frac1{1+a_n}\le\frac12\). Damit
+          b:R`Umschreiben: \(\dfrac{2+x}{1+x}=1+\dfrac1{1+x}\) für \(x\ne-1\). Für \(n\in\mathbb N^*\) sei \(A(n)\) die Aussage: \(a_n\) ist definiert und \(1\le a_n\le\frac32\). Behauptung: \(A(n)\) gilt für alle \(n\in\mathbb N^*\) (vollständige Induktion).<br>
+            <b>IA</b> (\(n=1\)): \(a_1=1\), also \(1\le a_1\le\frac32\): \(A(1)\) gilt ✓<br>
+            <b>IV</b>: Für ein beliebiges, festes \(n\in\mathbb N^*\) gelte \(A(n)\), also \(1\le a_n\le\frac32\).<br>
+            <b>IS</b> (\(n\to n+1\)): Nach IV ist \(a_n\ge1\), also \(1+a_n\ge2\). Der Nenner ist also nicht \(0\) (\(a_{n+1}\) ist definiert), und \(0 < \frac1{1+a_n}\le\frac12\). Damit
             \[{1\le a_{n+1}=1+\frac1{1+a_n}\le\frac32.}\]
+            Also gilt \(A(n+1)\). Nach dem Prinzip der vollständigen Induktion gilt \(A(n)\) für alle \(n\in\mathbb N^*\).<br>
             Probe: \(a_2=\frac32,\ \ a_3=\frac75,\ \ a_4=\frac{17}{12}\) — die Folge springt hin und her, ist also nicht monoton.` },
         { h:"Kontraktion", w:["ukette"],
           b:R`Für alle \(n,m\ge1\):
@@ -1031,19 +1056,22 @@ window.HU_SOL["h7a4"] = {
         { h:"Abstand zweier Glieder", w:["induktion"],
           b:R`Behauptung: Für alle \(n\ge1\) und alle \(j\in\mathbb N\) gilt
             \[{|a_{n+j}-a_n|\le\frac12\Big(\frac14\Big)^{n-1}.}\]
-            Induktion nach \(n\) (jeweils für alle \(j\) gleichzeitig).<br>
-            <b>IA</b> (\(n=1\)): \(a_1=1\) und \(1\le a_{1+j}\le\frac32\), also \(|a_{1+j}-a_1|\le\frac12\) ✓<br>
-            <b>IS</b>: Kontraktion (für die Indizes \(n+j\) und \(n\)), danach die IV:
-            \[|a_{n+1+j}-a_{n+1}|\le\frac14\,|a_{n+j}-a_n|\le\frac14\cdot\frac12\Big(\frac14\Big)^{n-1}=\frac12\Big(\frac14\Big)^{n}\]` },
-        { h:R`\(N\) zu \(\varepsilon\) finden`, w:["bernoulli","cauchy"],
-          b:R`Bernoulli-Ungleichung: \(4^{n-1}=(1+3)^{n-1}\ge1+3(n-1)\ge n\) für \(n\ge1\), also \(\big(\frac14\big)^{n-1}\le\frac1n\).<br>
+            Für \(n\in\mathbb N^*\) sei \(B(n)\) die Aussage: Diese Abschätzung gilt für <b>alle</b> \(j\in\mathbb N\). Vollständige Induktion nach \(n\):<br>
+            <b>IA</b> (\(n=1\)): Für jedes \(j\in\mathbb N\) ist \(a_1=1\) und \(1\le a_{1+j}\le\frac32\) (Schritt 1), also \(|a_{1+j}-a_1|\le\frac12=\frac12\big(\frac14\big)^{0}\): \(B(1)\) gilt ✓<br>
+            <b>IV</b>: Für ein beliebiges, festes \(n\in\mathbb N^*\) gelte \(B(n)\), also \(|a_{n+j}-a_n|\le\frac12\big(\frac14\big)^{n-1}\) für alle \(j\in\mathbb N\).<br>
+            <b>IS</b> (\(n\to n+1\)): Sei \(j\in\mathbb N\) beliebig. Erst die Kontraktion aus Schritt 2 (für die Indizes \(n+j\) und \(n\)), dann die IV für dieses \(j\):
+            \[|a_{n+1+j}-a_{n+1}|\le\frac14\,|a_{n+j}-a_n|\overset{\text{IV}}{\le}\frac14\cdot\frac12\Big(\frac14\Big)^{n-1}=\frac12\Big(\frac14\Big)^{n}\]
+            Da \(j\) beliebig war, gilt \(B(n+1)\). Nach dem Prinzip der vollständigen Induktion gilt \(B(n)\) für alle \(n\in\mathbb N^*\).` },
+        { h:R`\(N\) zu \(\varepsilon\) finden`, w:["bernoulli","archimedes","cauchy"],
+          b:R`Zu zeigen (Definition der Cauchy-Folge): \(\forall\varepsilon>0\ \ \exists N\in\mathbb N\ \ \forall n,m\ge N:\ |a_n-a_m| < \varepsilon\).<br>
+            Bernoulli-Ungleichung (anwendbar wegen \(3>-1\)): \(4^{n-1}=(1+3)^{n-1}\ge1+3(n-1)\ge n\) für \(n\ge1\), also \(\big(\frac14\big)^{n-1}\le\frac1n\).<br>
             Sei \(\varepsilon>0\). Wähle \(N\in\mathbb N^*\) mit \(N>\frac1{2\varepsilon}\) (Satz von Archimedes). Für \(m\ge n\ge N\) ist \(m=n+j\) mit \(j\in\mathbb N\), also
             \[|a_m-a_n|\le\frac12\Big(\frac14\Big)^{n-1}\le\frac1{2n}\le\frac1{2N} < \varepsilon\]
             Für \(n\ge m\ge N\) genauso mit vertauschten Rollen. Also ist \((a_n)\) eine Cauchy-Folge.` },
-        { h:"Konvergenz folgern", w:["cauchy"],
+        { h:"Konvergenz folgern", w:["cauchy","grenzmono"],
           b:R`\(\mathbb R\) ist vollständig: Jede reelle Cauchy-Folge konvergiert. Also existiert \(a:=\lim_{n\to\infty}a_n\in\mathbb R\).
             Aus \(a_n\ge1\) für alle \(n\) folgt \(a\ge1\) (Grenzwerte erhalten \(\le\)).` },
-        { h:"Grenzwert bestimmen", w:["grenzwertsaetze"],
+        { h:"Grenzwert bestimmen", w:["indexshift","grenzwertsaetze"],
           b:R`Rekursion ohne Bruch schreiben: \(a_{n+1}\,(1+a_n)=2+a_n\). Mit \(a_n\to a\) gilt auch \(a_{n+1}\to a\) (dieselbe Folge, um einen Index verschoben).
             Die Grenzwertsätze für Summe und Produkt liefern links \(a\,(1+a)\) und rechts \(2+a\). Der Grenzwert ist eindeutig, also
             \[{a\,(1+a)=2+a\iff a+a^2=2+a\iff a^2=2.}\]
