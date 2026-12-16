@@ -807,6 +807,8 @@ svg.lgrefs{position:absolute; left:0; top:0; width:100%; height:100%; pointer-ev
 .teil .tlg{margin-left:auto; font-size:.8em; font-weight:700; text-decoration:none; border:1.5px solid var(--accent); padding:0 9px; white-space:nowrap; color:var(--ink)}
 .teil .tlg:hover{background:color-mix(in srgb, var(--accent) 12%, var(--panel))}
 .teil .tlg + .tp{margin-left:10px}
+.labw{font-size:.86em; line-height:1.6; color:var(--muted); border-left:3px solid var(--accent); background:var(--panel); padding:7px 12px; margin:0 0 12px}
+.labw b{color:var(--ink)}
 a.btn{text-decoration:none; display:inline-block}
 @media (max-width:640px){
   .lgsheet{padding-right:30px}
@@ -2686,6 +2688,7 @@ function renderTeil(a, p){
   return `<details class="teil" id="${teilId(a,p)}" open>
     <summary><span class="tk">${p.k || "Lösung"}</span><h4>${p.t}</h4>${lernData(a, p) ? `<a class="tlg" href="${lernHref(a, p)}" title="Diese Lösung Schritt für Schritt durchklicken (Lernspiel)">▶ Durchklicken</a>` : ""}${p.p != null ? `<span class="tp">${p.p} P</span>` : ""}</summary>
     <div class="teilb">
+      ${lernData(a, p) && lernData(a, p).abw ? `<div class="labw"><b>▶ Durchklicken zeigt einen anderen Weg</b> (${LQUELLE_KURZ[lernData(a, p).quelle] || "anderer Weg"}): ${lernData(a, p).abw} Beide Wege sind richtig — fürs Testat einen von beiden sicher können.</div>` : ""}
       ${p.idee ? `<div class="idee rv"><div class="il">Idee</div>${RV(p.idee)}</div>` : ""}
       ${(p.fig && FIGS[p.fig]) ? `<div class="rv">${RV(FIGS[p.fig]())}</div>` : ""}
       <ol class="steps">${steps}</ol>
@@ -3038,7 +3041,8 @@ function renderNotizen(){
 
 /* =========================================================================
    LERNSPIEL „Durchklicken“ — Daten: website_data/lern47.js (window.LERN[id].teile[k], k wie bei den Aufgaben; ein Teil = "").
-   Je Teil: quelle ("ml" Musterlösung · "tafel" Tafelaufschrieb · "fb" vom Korrektor bestätigter Weg · "eigen"), qnote?, ziel (steht von
+   Je Teil: quelle ("ml" Musterlösung · "tafel" Tafelaufschrieb · "fb" vom Korrektor bestätigter Weg · "eigen"), qnote?, abw? (ein Satz, wenn
+   der Weg von der ausführlichen Lösung abweicht — erscheint im Spiel und an der Lösung), ziel (steht von
    Anfang an im Aufschrieb), schritte[{ art, f (Frage), r (richtig), x [[falsch, warum], ×3], s (Zeile im Aufschrieb), w? (Werkzeuge),
    ref? (frühere Zeilen: Nummer oder "Z" → Pfeil am Rand), tag? (IA/IV/IS), m? (Merksatz) }].
    Ablauf: Antworten werden bei jedem Durchgang gemischt; richtig → Zeile erscheint, nächste Frage; falsch → Begründung, Fehler zählt.
@@ -3052,6 +3056,9 @@ const lernKey = p => p.k ? p.k.replace(/[^a-z]/gi, "").toLowerCase() : "l";
 const lernHref = (a, p) => `#/lernen/${a.id}/${lernKey(p)}`;
 const LERN_LIST = ALL_TASKS.flatMap(a => a.teile.filter(p => lernData(a, p)).map(p => ({ a, p, P: lernData(a, p) })));
 const LART = { weg:"Weg", zeile:"Zeile", grund:"Begründung", form:"Form" };
+/* Für das Prüfskript website_data/lern/check.py: Inhalt von lern/meta.js (Teil-Schlüssel je Aufgabe, Werkzeug-Schlüssel). In der Konsole: copy(lernMeta()) */
+window.lernMeta = () => "window.TEILE = " + JSON.stringify(Object.fromEntries(ALL_TASKS.map(a => [a.id, a.teile.map(p => p.k || "")]))) + ";\nwindow.TOOLKEYS = " + JSON.stringify(Object.fromEntries(Object.entries(TOOLS).map(([k, t]) => [k, [t.typ, t.n]]))) + ";\n";
+const LQUELLE_KURZ = { ml:"Musterlösung", tafel:"Tafelaufschrieb", fb:"vom Korrektor bestätigter Weg der Abgabe", eigen:"eigene Ausarbeitung" };
 const LQUELLE = { ml:"Musterlösung des Moduls", tafel:"Tafelaufschrieb aus der Übung", fb:"Weg der Abgabe, vom Korrektor bestätigt", eigen:"eigene Ausarbeitung (keine Musterlösung vorhanden)" };
 /* Zeichen für Werkzeuge, die immer wieder vorkommen — zum Wiedererkennen im Aufschrieb */
 const TOOL_SYM = { induktion:"↻", induktionN0:"↻", induktion2:"↻", betrag:"△", ukette:"≤", epswahl:"ε", konvdef:"∀ε", archimedes:"ℕ", bernoulli:"B",
@@ -3284,6 +3291,7 @@ function renderLernen(id, key){
       <label class="lgsw" title="Ein Fehlklick setzt die Teilaufgabe auf Anfang zurück"><input type="checkbox" id="lgStrict"${LG_STRICT ? " checked" : ""}> Streng: ein Fehlklick = von vorn</label>
       <button type="button" class="btn sm" data-lg="restart">↺ Neu starten</button>
       <button type="button" class="btn sm" data-lg="reveal" title="Alle Zeilen ohne Fragen anzeigen">Aufschrieb ganz zeigen</button></div>` + lgLegend() + `
+    ${P.abw ? `<div class="labw"><b>Anderer Weg als in der ausführlichen Lösung</b> (hier: ${LQUELLE_KURZ[P.quelle] || "anderer Weg"}): ${P.abw} Beide Wege sind richtig.</div>` : ""}
     <div class="lgsheet" id="lgSheet"><svg class="lgrefs" aria-hidden="true"></svg></div>
     <div id="lgCard"></div>
     <div id="lgEnd"></div>
