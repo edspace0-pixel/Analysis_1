@@ -487,7 +487,7 @@ window.HU_SOL["h5a3"] = {
             \[xu-yv=(ac-bd)e-(ad+bc)f=ace-bde-adf-bcf\]
             <b>Imaginärteil</b>
             \[xv+yu=(ac-bd)f+(ad+bc)e=acf-bdf+ade+bce\]
-            Benutzt wurde nur das Distributivgesetz in \(\mathbb R\). Dreierprodukte wie \((ac)e=a(ce)=ace\) brauchen keine Klammern, weil die Multiplikation in \(\mathbb R\) assoziativ ist.` },
+            Benutzt wurden nur Rechenregeln in \(\mathbb R\): das Distributivgesetz und die Assoziativität der Multiplikation — Dreierprodukte wie \((ac)e=a(ce)=ace\) brauchen deshalb keine Klammern.` },
         { h:R`Rechts: \(z_1\,(z_2z_3)\)`, w:["komplmult","koerper"],
           b:R`Zuerst die innere Klammer: \(z_2z_3=(c+di)(e+fi)=(ce-df)+(cf+de)\,i\).
             Dann die Definition mit \(x=a\), \(y=b\), \(u=ce-df\), \(v=cf+de\):<br>
