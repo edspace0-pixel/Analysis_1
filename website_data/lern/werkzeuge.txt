@@ -1,0 +1,87 @@
+mengenops	Definition	Mengenoperationen = Logik
+koerper	Definition	Körperaxiome
+ninduktiv	Definition	ℕ ist induktiv
+abbildung	Definition	injektiv · surjektiv · bijektiv
+bildurbild	Definition	Bild & Urbild
+umkehr	Definition	Umkehrabbildung
+abzaehlbar	Definition	Abzählbar
+supinf	Definition	Schranken · sup/inf · max/min
+bem23	Satz	−a ist eindeutig · a·0 = 0
+nminus1	Satz	n ≠ 0 ⇒ n − 1 ∈ ℕ
+bernoulli	Satz	Bernoulli-Ungleichung
+cantor	Satz	ℕ × ℕ ist abzählbar (Cantor)
+verkettung	Satz	Verkettung erhält surjektiv/injektiv
+surjbild	Satz	Surjektives Bild bleibt abzählbar
+archimedes	Satz	Satz von Archimedes
+induktion	Beweistechnik	Vollständige Induktion
+induktionN0	Beweistechnik	Induktion ab n₀
+induktion2	Beweistechnik	Induktion mit zwei Vorgängern
+eindeutig	Beweistechnik	Existenz & Eindeutigkeit
+mengengleich	Beweistechnik	Mengengleichheit zeigen
+ringschluss	Beweistechnik	Ringschluss
+gegenbeispiel	Beweistechnik	Gegenbeispiel
+fallunterscheidung	Beweistechnik	Fallunterscheidung
+entwederoder	Beweistechnik	„Entweder … oder“ = genau eins
+testen	Beweistechnik	Erst testen, dann beweisen
+demorgan	Rechentrick	De Morgan (Logik)
+abspalten	Rechentrick	Letzten Summanden abspalten
+ausklammern	Rechentrick	Zielgerichtet ausklammern
+ukette	Rechentrick	Ungleichungsketten
+umformen	Rechentrick	Mit Nennern multiplizieren
+quaderg	Rechentrick	Quadratische Ergänzung
+mittel	Rechentrick	Neues Mittel aus altem
+wahrheit	Definition	Wahrheitstafel
+ordnung	Definition	Ordnungsaxiome
+summe	Definition	Summe & Produkt (rekursiv)
+binom	Definition	Binomialkoeffizient
+intervallsch	Definition	Intervallschachtelung
+kompl	Definition	Rechnen in ℂ
+konvdef	Definition	Konvergenz (ε-N)
+teilfolge	Definition	Teilfolge
+hp	Definition	Häufungspunkt
+limsup	Definition	lim sup · lim inf
+bestdiv	Definition	Bestimmte Divergenz
+cauchy	Definition	Cauchy-Folge
+betrag	Satz	Betrag & Dreiecksungleichung
+potmono	Satz	Monotonie der Potenz
+geosumme	Satz	Geometrische Summe
+pascal	Satz	Pascal-Identität
+binomsatz	Satz	Binomischer Lehrsatz
+wohlordnung	Satz	Kleinstes Element in ℕ
+supchar	Satz	Supremum erkennen
+maxsup	Satz	max existiert ⇔ sup ∈ X
+supsumme	Satz	sup(A+B) = sup A + sup B
+dicht	Satz	ℚ liegt dicht in ℝ
+wurzel2	Satz	√2 ist irrational
+komplbetrag	Satz	Betrag in ℂ
+konvbeschr	Satz	Konvergent ⇒ beschränkt
+indexshift	Satz	Verschieben ändert den Grenzwert nicht
+grenzwertsaetze	Satz	Grenzwertsätze
+quetsch	Satz	Quetschlemma
+grenzmono	Satz	Grenzwert erhält ≤
+monokonv	Satz	Monoton + beschränkt ⇒ konvergent
+bw	Satz	Bolzano–Weierstraß
+widerspruch	Beweistechnik	Widerspruchsbeweis
+epswahl	Beweistechnik	ε geschickt wählen
+rekkonstr	Beweistechnik	Teilfolge rekursiv bauen
+quantoren	Rechentrick	Quantoren negieren
+summenregeln	Rechentrick	Σ-Rechenregeln
+pq	Rechentrick	p-q-Formel in ℂ
+faktor	Rechentrick	Faktor abspalten
+amgm	Satz	AM-GM-Ungleichung
+kwurzel	Definition	k-te Wurzel
+gaussebene	Definition	Gaußsche Zahlenebene
+kreisc	Definition	Abstand & Kreis in ℂ
+komplmult	Definition	Produkt in ℂ (Definition)
+substitution	Beweistechnik	Substitution
+reihe	Definition	Reihe & Partialsummen
+geomreihe	Satz	Geometrische Reihe
+teleskop	Beweistechnik	Teleskopsumme
+nullfolgenkrit	Satz	Notwendig: Glieder → 0
+cauchyreihe	Satz	Cauchy-Kriterium für Reihen
+monoreihe	Satz	Glieder ≥ 0: konvergent ⇔ beschränkt
+majorante	Satz	Majorantenkriterium
+minorante	Satz	Minorantenkriterium
+harmonisch	Satz	Harmonische Reihe divergiert
+reihek2	Satz	Σ 1/k² konvergiert
+kontraktion	Satz	Schritte schrumpfen mit festem Faktor

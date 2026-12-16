@@ -1,12 +1,14 @@
 /* =========================================================================
    LERNSPIEL „Durchklicken“ — Fragen zu Hausübung 4–7 (Testat 2). Je Aufgabe ein Block window.LERN[id]; index.html baut daraus #/lernen.
    Je Teil (Schlüssel wie bei den Aufgaben, ein einziger Teil = ""): quelle ("ml" Musterlösung · "tafel" Tafelaufschrieb ·
-   "fb" vom Korrektor bestätigter Weg der Abgabe · "eigen" eigene Ausarbeitung), qnote?, ziel (steht von Anfang an im Aufschrieb),
+   "fb" vom Korrektor bestätigter Weg der Abgabe · "eigen" eigene Ausarbeitung), qnote?, abw? (ein Satz, wenn der Weg von der
+   ausführlichen Lösung abweicht), ziel (steht von Anfang an im Aufschrieb),
    schritte[{ art: weg|zeile|grund|form, f: Frage, r: richtige Antwort, x: [[falsche Antwort, warum falsch] × 3],
               s: Zeile im Aufschrieb, w?: Werkzeuge (erstes = Farbe der Zeile), ref?: frühere Zeilen (Nummer oder "Z") → Pfeil am Rand,
               tag?: IA|IV|IS, m?: Merksatz }].
    Die Seite mischt die Antworten bei jedem Durchgang — nie auf Reihenfolge oder andere Antworten verweisen.
-   Schreibregeln wie in hu47.js (R`…` ohne Backtick, nie $ vor {, in Formeln nach < ein Leerzeichen). Regeln und Prüfung: WORKFLOW.md.
+   Schreibregeln wie in hu47.js (R`…` ohne Backtick, nie $ vor {, in Formeln nach < ein Leerzeichen). NICHT VON HAND ÄNDERN: Diese Datei wird gebaut. Quelle sind website_data/lern/lern_<id>.js; dort ändern, mit check.py prüfen,
+   dann build.py. Regeln: lern/ANLEITUNG.md, lern/PRUEFEN.md, WORKFLOW.md.
    ========================================================================= */
 
 /* ---------- h4a1 ---------- */
@@ -968,7 +970,7 @@ window.LERN["h5a2"] = {
   teile:{
     "":{ quelle:"fb",
       qnote:R`Weg der Abgabe (Substitution \(u=z^2\), Mitternachtsformel, Rücksubstitution), vom Korrektor abgehakt. Statt „Wurzel ziehen“ steht \(z^2=c^2\Leftrightarrow(z-c)(z+c)=0\); ergänzt sind \(\Leftrightarrow\), Probe und Antwortsatz.`,
-      abw:R`Die ausführliche Lösung nennt die Hilfsgröße \(w\) statt \(u\) und löst alle drei quadratischen Gleichungen mit der p-q-Formel (\(z=\pm\,i\sqrt{-D}\)); im Spiel steht der Weg der Abgabe: Mitternachtsformel und \(z^2=c^2\Leftrightarrow(z-c)(z+c)=0\).`,
+      abw:R`Die ausführliche Lösung nennt die Hilfsgröße \(w\) statt \(u\) und löst alle drei quadratischen Gleichungen mit der p-q-Formel (bei \(z^2=w\) also \(z=\pm\,i\sqrt{-D}\)); im Spiel steht die Mitternachtsformel der Abgabe, und \(z^2=u\) wird über \(z^2=c^2\Leftrightarrow(z-c)(z+c)=0\) gelöst.`,
       ziel:R`<b>Ges.:</b> alle \(z\in\mathbb C\) mit \(z^4+6z^2=-5\).`,
       schritte:[
         { art:"weg", f:R`Wie beginnt die Lösung — mit welchem Ansatz wird die Gleichung vierten Grades zugänglich?`,
@@ -1715,7 +1717,7 @@ window.LERN["h6a3"] = {
           x:[ [R`\(\frac1k\big((k-1)x_n+\frac{a}{x_n^{k-1}}\big)\to\frac1k\big((k-1)x_*+\frac{a}{x_*^{k-1}}\big)\) nach den Grenzwertsätzen; der Quotient ist erlaubt, weil \(x_n^{k-1}\ne0\) für alle \(n\) ist.`,
                R`Der Grenzwertsatz für Quotienten verlangt, dass der <b>Grenzwert</b> des Nenners \(\ne0\) ist. Glieder \(\ne0\) genügen nicht: \(\frac1n\ne0\) für alle \(n\), aber \(\frac{1}{1/n}=n\) divergiert.`],
               [R`\(\frac1k\big((k-1)x_n+\frac{a}{x_n^{k-1}}\big)\to\frac1k\big((k-1)x_*+\frac{a}{x_*^{k-1}}\big)\), weil die rechte Seite stetig von \(x_n\) abhängt; Grenzwertsätze und eine Bedingung an \(x_*\) braucht man dann nicht.`,
-               R`Ohne Bedingung an \(x_*\) geht es nie: Für \(x_n=\frac1n\) und \(k=2\) ist \(\frac{a}{x_n}=a\,n\) unbeschränkt, obwohl \(x_n\) konvergiert. Auch ein Stetigkeitsargument bräuchte \(x_*\ne0\); die Musterlösung zitiert die Grenzwertsätze, mit \(x_*^{k-1}\ne0\) für den Quotienten.`],
+               R`Ohne Bedingung an \(x_*\) geht es für \(k\ge2\) nicht: Für \(x_n=\frac1n\) und \(k=2\) ist \(\frac{a}{x_n}=a\,n\) unbeschränkt, obwohl \(x_n\) konvergiert. Auch ein Stetigkeitsargument bräuchte \(x_*\ne0\); die Musterlösung zitiert die Grenzwertsätze, mit \(x_*^{k-1}\ne0\) für den Quotienten.`],
               [R`\(\frac1k\big((k-1)x_n+\frac{a}{x_n^{k-1}}\big)\to\frac1k\big((k-1)x_*+\frac{a}{x_*^{k-1}}\big)\) nach dem Quetschlemma, denn es gilt \(\sqrt[k]{a}\le x_{n+1}\le x_n\) für alle \(n\).`,
                R`Das Quetschlemma verlangt zwei Schranken mit <b>demselben</b> Grenzwert. Hier geht die untere gegen \(\sqrt[k]{a}\) und die obere gegen \(x_*\); dass beide gleich sind, ist gerade die Behauptung.`] ],
           s:R`Grenzwertsätze (Summe, Produkt, Quotient; erlaubt, da \(x_n^{k-1}\to x_*^{k-1}\ne0\)): \[\frac1k\Big((k-1)\,x_n+\frac{a}{x_n^{k-1}}\Big)\ \longrightarrow\ \frac1k\Big((k-1)\,x_*+\frac{a}{x_*^{k-1}}\Big)\]`, w:["grenzwertsaetze"], ref:[1] },
@@ -2370,7 +2372,7 @@ window.LERN["h7a3"] = {
       ] },
     "(b)":{ quelle:"ml",
       qnote:R`Weg der Musterlösung: Inklusion der Endstück-Mengen, dann \(\sup(A+B)=\sup A+\sup B\) aus Vortragsübung 4, Aufgabe 2 (a) (die Musterlösung schreibt versehentlich „Hausübung 2 (a)“). Ergänzt ist, warum die Endstück-Suprema konvergieren.`,
-      abw:R`Die ausführliche Lösung schätzt gliedweise ab: \(a_k+b_k\le\alpha_n+\beta_n\), also \(\gamma_n\le\alpha_n+\beta_n\) (Supremum als kleinste obere Schranke); im Spiel steht der Weg der Musterlösung über \(C_n\subseteq A_n+B_n\) und \(\sup(A+B)=\sup A+\sup B\).`,
+      abw:R`Die ausführliche Lösung schätzt mit den Endstück-Suprema \(\alpha_n,\beta_n,\gamma_n\) gliedweise ab: \(a_k+b_k\le\alpha_n+\beta_n\), also \(\gamma_n\le\alpha_n+\beta_n\); im Spiel steht der Weg der Musterlösung über \(C_n\subseteq A_n+B_n\) und \(\sup(A+B)=\sup A+\sup B\).`,
       ziel:R`<b>Vor.:</b> \((a_n)\), \((b_n)\) sind beschränkte reelle Folgen. <b>Beh.:</b> \(\displaystyle\limsup_{n\to\infty}(a_n+b_n)\le\limsup_{n\to\infty}a_n+\limsup_{n\to\infty}b_n\).`,
       schritte:[
         { art:"form", f:R`Für \(n\in\mathbb N\) werden die Endstücke von \((a_n)\), \((b_n)\) und \((a_n+b_n)\) benannt. Wie lauten die drei Mengen, und warum hat jede ein Supremum in \(\mathbb R\)?`,
@@ -2448,7 +2450,7 @@ window.LERN["h7a3"] = {
 window.LERN["h7a4"] = {
   teile:{
     "":{ quelle:"ml",
-      qnote:R`Weg der Musterlösung: \(1\le a_n\le2\), Faktor \(\frac14\), Induktion über \(B(n)\), Cauchy, Grenzübergang. Zwei Druckfehler der Musterlösung sind berichtigt (Merksätze an Zeile 4 und 9). Der Teilfolgen-Weg der Tafel hat eine Lücke.`,
+      qnote:R`Weg der Musterlösung: \(1\le a_n\le2\), Faktor \(\frac14\), Induktion über \(B(n)\), Cauchy, Grenzübergang. Zwei Versehen der Musterlösung sind berichtigt (Merksätze an Zeile 4 und 9). Der Teilfolgen-Weg der Tafel hat eine Lücke.`,
       abw:R`Die ausführliche Lösung zeigt \(1\le a_n\le\frac32\), führt die zweite Induktion über \(|a_{n+j}-a_n|\le\frac12(\frac14)^{n-1}\) und wählt \(N>\frac1{2\varepsilon}\); im Spiel stehen \(1\le a_n\le2\), \(B(n)\) und \((\frac14)^{n-2}\) aus der Musterlösung, und \(n_0\) kommt aus \((\frac14)^n\to0\).`,
       ziel:R`<b>Gegeben:</b> \(a_1:=1\), \(a_{n+1}:=\dfrac{2+a_n}{1+a_n}\) für \(n\in\mathbb N^*\). <b>Zu zeigen:</b> \((a_n)\) ist eine Cauchy-Folge und konvergiert. <b>Gesucht:</b> der Grenzwert.`,
       schritte:[
@@ -2535,7 +2537,7 @@ window.LERN["h7a4"] = {
               [R`Da \(\big(\frac14\big)^{n-2}\) monoton fällt, gibt es \(n_0\in\mathbb N\) mit \(\big(\frac14\big)^{n-2} < \varepsilon\) für alle \(n>n_0\). Für alle \(m\ge n>n_0\) gilt dann \(|a_m-a_n|\le\big(\frac14\big)^{n-2} < \varepsilon\).`,
                R`Monoton fallend genügt nicht: \(1+\frac1n\) fällt auch und bleibt doch über \(1\), kommt also nie unter \(\varepsilon=\frac12\). Dass es zu <b>jedem</b> \(\varepsilon\) ein \(n_0\) gibt, liegt daran, dass \(\big(\frac14\big)^n\) eine <b>Nullfolge</b> ist.`] ],
           s:R`Sei \(\varepsilon>0\). Da \(\big(\frac14\big)^n\to0\) für \(n\to\infty\), gibt es \(n_0\in\mathbb N\) mit \(\big(\frac14\big)^{n-2}=16\cdot\big(\frac14\big)^n < \varepsilon\) für alle \(n>n_0\). Für alle \(m\ge n>n_0\): \[|a_m-a_n|\overset{(8)}{\le}\Big(\frac14\Big)^{n-2} < \varepsilon\] Da \(|a_m-a_n|=|a_n-a_m|\), gilt das für alle \(m,n>n_0\): \((a_n)\) ist eine Cauchy-Folge.`, w:["cauchy","konvdef"], ref:[8],
-          m:R`So zitiert es die Musterlösung (dort vorn „\( < \)“ statt „\(\le\)“; aus (8) folgt direkt nur „\(\le\)“). Ausführlich: Bernoulli gibt \(4^n\ge1+3n>n\), also \(\big(\frac14\big)^{n-2} < \frac{16}n\); dann passt \(n_0>\frac{16}\varepsilon\).` },
+          m:R`So zitiert es die Musterlösung (dort vorn „\( < \)“ statt „\(\le\)“; aus (8) folgt direkt nur „\(\le\)“). Ausführlich mit Bernoulli (da \(3>-1\)): \(4^n=(1+3)^n\ge1+3n>n\), also \(\big(\frac14\big)^{n-2} < \frac{16}n\); dann passt \(n_0>\frac{16}\varepsilon\).` },
         { art:"grund", f:R`Warum konvergiert \((a_n)\), und was weiß man danach über den Grenzwert \(a_*\)?`,
           r:R`\(\mathbb R\) ist vollständig: Jede reelle Cauchy-Folge konvergiert. Also existiert \(a_*:=\lim a_n\), und aus \(1\le a_n\le2\) für alle \(n\) folgt \(1\le a_*\le2\).`,
           x:[ [R`\((a_n)\) ist monoton wachsend und beschränkt, also konvergent. Also existiert \(a_*:=\lim a_n\), und aus \(1\le a_n\le2\) für alle \(n\) folgt \(1\le a_*\le2\).`,

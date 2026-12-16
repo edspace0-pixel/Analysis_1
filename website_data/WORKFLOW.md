@@ -11,7 +11,8 @@
 | ✓✓ | **generalgeprüft** | bei einer Generalprüfung geprüft und seitdem unverändert |
 | ? | **ungeprüft** | neu **oder seit der letzten Prüfung geändert** |
 
-- Einheit = Hausübungs-Aufgabe (`h1a2`), Vortragsübungs-Aufgabe (`v3a1`), Werkzeug (`w:bernoulli`) oder Thema (`s:B4`).
+- Einheit = Hausübungs-Aufgabe (`h1a2`), Vortragsübungs-Aufgabe (`v3a1`), Werkzeug (`w:bernoulli`), Thema (`s:B4`),
+  Korrektur-Blatt (`f:hu4`) oder die Lernspiel-Fragen einer Aufgabe (`l:h4a3`).
   Zu jeder Einheit steht in `VERIF` der Inhalts-Hash
   der letzten Prüfung und der letzten Generalprüfung. Ändert sich der Inhalt, fällt die Einheit **von selbst** auf „?“.
 - **Vererbung:** Alles, was nur aus geprüften Einheiten zusammengebaut ist (Kuchen, Merkzettel, Werkzeugkasten, Mindmap,
@@ -38,6 +39,7 @@ Verwendet wird nur der Inhalt, siehe Skript-Verfahren in Abschnitt 5.
 | Neue Vortragsübung | Themen in `VT_INFO` (index.html) + Aufgaben in `website_data/vu.js` anhängen (`sec` = Thema, `tools`) |
 | Neue Hausübung | Themen/Abgabe in `UE_INFO`; Aufgaben wie `HU_4_7` in index.html (Wortlaut, `schritte:[]`, je Teil möglichst gleich `pz`); Lösung als Block `window.HU_SOL[id]` in `website_data/hu47.js` (Hausübung 4–7) bzw. `website_data/hu811.js` (Hausübung 8–11; Aufgaben in `HU_8_11`). Seite `#/hu/<n>` entsteht von selbst |
 | Korrigierte Abgabe oder geschriebenes Testat (Fotos) | Fotos **in Seitenreihenfolge** umbenennen (`fbNN_sMM.jpg`, `pruNN_sMM.jpg`, Tafelbilder `taNN_sMM.jpg` — siehe Abschnitt 4), Scan laufen lassen. Auswertung als Block `blaetter["hu<n>"]` bzw. `["t<n>"]` in `website_data/feedback.js` anhängen, bei `regeln` die `belege` und `aufg` ergänzen. Seite `#/fehler`, die Blöcke „Aus deiner Korrektur“ an den Aufgaben und die Checkliste auf der Seite des nächsten Testats folgen von selbst |
+| Lernspiel „Durchklicken“ für weitere Aufgaben | je Aufgabe eine Datei `website_data/lern/lern_<id>.js` nach `lern/ANLEITUNG.md` schreiben; `py -X utf8 website_data/lern/check.py website_data/lern/lern_<id>.js` bis 0 FEHLER; unabhängig gegenprüfen nach `lern/PRUEFEN.md` (erst blind lösen: `lern/quiz.py`); dann `py -X utf8 website_data/lern/build.py` → `lern47.js`. Neue Aufgaben oder Werkzeuge: `lern/meta.js` neu erzeugen (Konsole: `copy(lernMeta())`). Für Testat 3: in `build.py` `ORDER` und Ausgabedatei erweitern (z. B. `lern811.js`, in index.html einbinden). Einheit `l:<id>` stempeln |
 | Umfang eines Testats ändert sich | nur `TESTATE[n].hue` anpassen — Kuchen, Merkzettel, Werkzeugkasten, Links folgen |
 | Neuer Stoff | Abschnitt in `SKRIPT` (index.html) + Eintrag in `STOFF` (`website_data/stoff.js`); neue Werkzeuge in `TOOLS_PLUS` + `TOOL_SEC` |
 Querverweise entstehen **nur** aus zwei Angaben: `sec` an jeder Aufgabe (Aufgabe → Thema) und `TOOL_SEC` (Werkzeug → Thema).
@@ -72,9 +74,9 @@ Einzige Quelle: Konstante `DESIGN_NOTES` in index.html (Seite `#/notizen`, Knopf
 Neue Wünsche dort anhängen (`s:"offen"`), **erst auf Ansage umsetzen**, danach `s:"erledigt"` + Datum `e`. `s:"behalten"` = nicht ändern.
 Reine Layout-Änderungen ändern den Prüfstand nicht — Inhalt dabei nicht anfassen.
 
-### Stand der Prüfung (2026-12-15)
-165 Einheiten (31 Hausübungs-Aufgaben, 20 Vortragsübungs-Aufgaben, 87 Werkzeuge, 20 Themen, 7 Korrektur-Einheiten `f:…`);
-`verifReport()` meldet **0 × „?“**, 101 × ✓✓, 64 × ✓.
+### Stand der Prüfung (2026-12-16)
+180 Einheiten (31 Hausübungs-Aufgaben, 20 Vortragsübungs-Aufgaben, 87 Werkzeuge, 20 Themen, 7 Korrektur-Einheiten `f:…`,
+15 Lernspiel-Einheiten `l:…`); `verifReport()` meldet **0 × „?“**, 101 × ✓✓, 79 × ✓.
 - **✓✓ generalgeprüft** (Generalprüfung 2026-12-02): Hausübung 1–3, Vortragsübungen 1–7, 69 Werkzeuge.
 - **✓ verifiziert:** Lösungen Hausübung 4–8, alle 20 Themen, 18 Werkzeuge (6 vom 2026-12-08, 11 zu Reihen, `w:bernoulli`),
   die 7 Korrektur-Einheiten.
@@ -91,7 +93,8 @@ Reine Layout-Änderungen ändern den Prüfstand nicht — Inhalt dabei nicht anf
 - **Korrektur-Einheiten** (`f:hu1` … `f:hu5`, `f:t1`, `f:regeln`): aus den Fotos gelesen; ein zweites Mal gegengelesen wurden
   Hausübung 2, Hausübung 5 und Testat 1 ganz, bei Hausübung 1, 3 und 4 die Seiten mit den Abzügen. Punkte Testat 1, Aufgabe 3,
   unsicher gelesen (steht so auf der Seite).
-- **Lehre aus diesem Lauf:** Der Browser-Check muss neben `.katex-error` auch **rot gesetzte unbekannte Befehle** zählen
+- **Lernspiel (`l:h4a1` … `l:h7a4`, 2026-12-16):** geschrieben von 8 Autoren (je Aufgabengruppe; Weg nach der Rangfolge aus Abschnitt 5: Musterlösung, Tafel, abgehakter Weg der Abgabe, sonst `hu47.js`), danach 8 unabhängige Prüfer nach `lern/PRUEFEN.md`: erst **blind gelöst** (Antworten gemischt, ohne Kennzeichnung — alle 240 Schlüssel bestätigt; bei 9 Fragen war eine zweite Antwort für sich vertretbar und wurde geschärft), dann Aufschrieb, jede falsche Antwort und jede Begründung geprüft: 71 Stellen nachgebessert, 20 × `abw` gesetzt. Die 79 geänderten Stellen haben 3 weitere Prüfer gegengelesen (5 kleine Befunde, behoben). Entscheidungen dabei: h7a2 (c) Induktionsanfang bei k = 0 (Tafel und Modul-Konvention; die Musterlösung zählt ab 1 — steht im Merksatz); h7a4 Schluss auf Cauchy wie in der Musterlösung (zitiert (1/4)^n → 0; Bernoulli/Archimedes nur im Merksatz, dadurch 239 statt 240 Fragen); h5a3 lückenloser Weg über die Definition statt der abgehakten Kette (Zirkel); h4a1 (j) Antwortsatz mit x_3 statt Intervallmitte (beides richtig). Nicht mit dem Skript abgeglichen. Nebenbei ein Satz in der Lösung h5a3 (`hu47.js`) präzisiert und neu gestempelt.
+- **Lehre aus dem Lauf vom 2026-12-15:** Der Browser-Check muss neben `.katex-error` auch **rot gesetzte unbekannte Befehle** zählen
   (`.katex [style*="cc0000"]`) — KaTeX meldet einen unbekannten Befehl nicht als Fehler-Element. So blieb ein `\tox` (aus
   `\to(x^*)` nach Suchen-und-Ersetzen) zunächst unbemerkt; gefunden hat ihn die Gegenprüfung. Beim Ersetzen von Symbolen prüfen,
   ob davor ein Befehl ohne Leerzeichen endet.
@@ -118,12 +121,15 @@ Stil und Technik wie die Analysis-2- und LAG-2-Seiten (KaTeX lokal, Hash-Routing
 Über den Kacheln steht eine Zeile „Als Nächstes“ (nächstes Testat mit Datum, Link zur Fehleranalyse); in der Kopfzeile der Knopf
 „🖍️ Korrektur“ (`#/fehler`).
 
-## 2. Stand (2026-12-15)
+## 2. Stand (2026-12-16)
 - **Testat 1** (`#/testat/1`, 20.11.2026) = Hausübung 1–3: 12 Aufgaben ausgearbeitet; oben „Ergebnis & Korrektur“ aus dem
   geschriebenen Testat (28/40; Fotos `pru01_s01…s04`).
 - **Testat 2** (`#/testat/2`, 18.12.2026) = Hausübung 4–7 (**bestätigt**, kein `vorlaeufig` mehr): 15 Aufgaben ausgearbeitet
   (`hu47.js`), am 2026-12-15 gegen Blatt, Musterlösung (Blatt 4 Aufgabe 2, Blatt 6, Blatt 7) und Tafelaufschrieb (Blatt 6, 7) geprüft.
   Oben die „Checkliste aus deinen Korrekturen“ (11 Regeln).
+- **Lernspiel „Durchklicken“** (`#/lernen`, `#/lernen/<Aufgabe>/<teil>`): alle 36 Teilaufgaben von Hausübung 4–7, 239 Fragen
+  (`lern47.js`, gebaut aus `lern/lern_<id>.js`). Einstieg: Startseite, Seite von Testat 2, Knopf „▶ Durchklicken“ an jeder Aufgabe und
+  Teilaufgabe. Für Testat 1 und Hausübung 8 gibt es noch keine Fragen.
 - **Testat 3** (`#/testat/3`, 29.01.2027) = Hausübung 8–11 (`TESTATE[2].hue`); bisher nur Hausübung 8 (4 Aufgaben, `hu811.js`).
 - **Fehleranalyse** (`#/fehler`): Korrekturen von Hausübung 1–5 und Testat 1 ausgewertet — 58 Befunde, 11 Regeln, Punkte je Blatt.
   An jeder betroffenen Aufgabe steht der Block „Aus deiner Korrektur“.
@@ -131,7 +137,7 @@ Stil und Technik wie die Analysis-2- und LAG-2-Seiten (KaTeX lokal, Hash-Routing
 - **Vortragsübungen 1–7** (`#/vu/<n>`): 20 Aufgaben kompakt ausgearbeitet; Blatt, Lösung, Tafelbilder verlinkt.
 - **Stoff** (`#/stoff/<id>`): 20 Themen (neu Teil D: Reihen, D1 und D2), 190 Bausteine, davon 152 mit Bild und alle mit Beispiel;
   87 Werkzeuge (= Puzzleteile).
-- **Übung/Dateien:** HÜ 1–8 mit 4 Slots; Feedback-Fotos HÜ 1–5, Tafelaufschrieb HÜ 6 und 7, Musterlösung HÜ 6 und 7 verlinkt.
+- **Übung/Dateien:** HÜ 1–8 mit 4 Slots (Abgabe HÜ 8 seit 2026-12-16 verlinkt); Feedback-Fotos HÜ 1–5, Tafelaufschrieb HÜ 6 und 7, Musterlösung HÜ 6 und 7 verlinkt.
   HÜ 6: Abgabedatum auf dem Blatt widersprüchlich → kein Datum eingetragen.
 - **Noch leer:** Klausur-Bereich (kein Material), Hausübung 9–11.
 - **Offene Sachfragen:** Der Aufschrieb von Testat 1 nennt in der Fußzeile den 02.12.2026, die Seite führt den 20.11.2026 (nicht
@@ -157,6 +163,29 @@ Einprägen aufbereitet. Aufbau der Seite von oben nach unten:
 
 **Abfrage-Modus:** Klasse `recall` auf `#app`. Alles mit Klasse `rv` (Idee, Schritt-Inhalte, Fazit, Merke, Bilder,
 Ergebnis) wird verdeckt; die Stichwörter bleiben stehen. Klick deckt ein Feld auf (ein Listener auf `#app`).
+
+### Lernspiel „Durchklicken“ (`renderLernHub`, `renderLernen`) — Wunsch des Nutzers vom 2026-12-16
+Zweck: die Lösungen **auswendig** lernen, weil das Testat die Hausübungen wörtlich abfragt. Man klickt sich je Teilaufgabe Schritt für
+Schritt durch: vier gemischte Antworten, genau eine richtig. Richtig → die Zeile wird in den Aufschrieb geschrieben, nächste Frage.
+Falsch → Begründung, **warum** falsch; der Fehlklick zählt. Am Ende steht der ganze, kurze Aufschrieb da. Vorgaben des Nutzers:
+- **Absichtlich schwer:** falsche Antworten sind Beinahe-Treffer (ein Detail anders) oder ein plausibler falscher Weg, nie trivial.
+  Zu jeder falschen Antwort gehört eine konkrete Begründung.
+- **Nichts wird gespeichert** (kein localStorage) — man klickt sich beliebig oft durch.
+- **Visuelle Hilfen, aber übersichtlich:** linke Kante jeder Zeile in der Farbe der Werkzeug-Kategorie (`TYPCOL`, wie Kuchen und
+  Puzzleteile; maßgeblich ist das erste Werkzeug in `w`), festes Zeichen für wiederkehrende Werkzeuge (`TOOL_SYM`, z. B. ↻ Induktion),
+  Pfeile im rechten Rand von der zitierten zur zitierenden Zeile (`ref` → `lgDrawRefs`, SVG über dem Blatt, Spuren je nach Überlappung).
+- **Kurze, präzise Lösungen:** `s` ist die Zeile, wie man sie im Testat schreibt; Erklärungen gehören in den Merksatz `m` oder in die
+  Begründungen.
+
+Daten `window.LERN[id].teile[k]` (`k` wie bei den Aufgaben, einziger Teil = `""`): `quelle` (`ml` Musterlösung · `tafel` · `fb` vom
+Korrektor bestätigter Weg der Abgabe · `eigen`), `qnote?`, `abw?` (ein Satz, wenn der Weg von der ausführlichen Lösung abweicht —
+erscheint im Spiel und als Kasten an der Lösung, Klasse `labw`), `ziel`, `schritte[{ art: weg|zeile|grund|form, f, r, x:[[falsch, warum]×3],
+s, w?, ref?, tag?, m? }]`. Vollständige Regeln: `lern/ANLEITUNG.md`.
+Code (index.html, Block „LERNSPIEL“): `LERN_LIST` (alle Teile mit Fragen), `lernHref`, Zustand `LG` / `LG_STRICT`, `lgAsk` (Frage,
+Tasten 1–4), `lgPick` (richtig/falsch, Streng-Modus: ein Fehlklick = von vorn), `lgWrite`/`lgLine`/`lgSet` (Zeile; lange Ketten
+werden nur umgebrochen, wenn sie nicht in die Breite passen), `lgDrawRefs`, `lgRev` („?“ an einer Zeile: Frage mit allen vier
+Antworten und Begründungen), `lgFinish` (Sterne: 0 Fehlklicks ★★★, bis 2 ★★☆), „Aufschrieb ganz zeigen“ (ohne Wertung).
+Handy: breite Formeln scrollen in ihrer Zeile.
 
 ### Datenschema (`THEMEN`, `T1_BLAETTER`)
 ```js
@@ -189,6 +218,8 @@ Schritt = { h (Stichwort, 2–5 Wörter), tag? ("IA"|"IV"|"IS"|"Existenz"|"Einde
 | `hu47.js` | `window.HU_SOL` | Lösungen Hausübung 4–7: je Aufgabe `tools, kern, ergebnis?, fallen` und je Teil (Schlüssel = `k`) `t, pz, idee, schritte, fazit?, merk` — wird beim Laden in `BLAETTER` eingesetzt |
 | `hu811.js` | `window.HU_SOL` | Lösungen Hausübung 8–11 (bisher nur 8), gleiche Bauart wie `hu47.js` |
 | `feedback.js` | `window.FEEDBACK` | ausgewertete Korrekturen: `kat` (Fehlerarten), `regeln[{k, t, kat, kurz, warum, falsch, richtig, belege, aufg}]`, `blaetter["hu<n>" / "t<n>"]` mit `gesamt, kurz, fazit, punkte[{a, e, m, kurz}], lehren, staerken, befunde[{id, s (Foto-Seite), a (Aufgaben-ID), ta? (Aufgabe im Testat), teil, art, kat, zitat, stelle, diagnose, richtig, abzug, regel, sicher}]`. `art`: `fehler` / `hinweis` = Anmerkung des Korrektors · `eigen` = nicht angestrichen, beim Nachrechnen aufgefallen · `lob`. Wird von Hand gepflegt (Schreibregeln wie `stoff.js`) |
+| `lern47.js` (gebaut) | `window.LERN` | Fragen des Lernspiels zu Hausübung 4–7 — nie von Hand ändern; Quelle `lern/lern_<id>.js`, bauen mit `lern/build.py` |
+| `lern/` | — | Quelldateien der Fragen und Werkzeug dazu: `ANLEITUNG.md` (Schreiben), `PRUEFEN.md` (Gegenprüfen), `check.py` + `validate.js` + `meta.js` (Format, Regeln, KaTeX streng, in Edge ohne Fenster), `quiz.py` (Blind-Quiz ohne Schlüssel), `build.py`, `werkzeuge.txt` |
 | `figuren.js` | `FIG(spec)` | Bild-Baukasten: strahl · folge · graph · ebene · pfeile · venn · tabelle · kette · pascal · cantor · svg |
 | index.html | `BEREICHE` | die 4 Kacheln oben |
 | index.html | `VT_INFO`, `VT` · `UE_INFO`, `UE`, `UE_SLOTS` | Themen/Termine je Vortragsübung bzw. Hausübung; Dateien kommen aus `MATERIAL`; Renderer `vuFiles(v)`, `slotGrid(u, mini)` |
@@ -199,7 +230,8 @@ Schritt = { h (Stichwort, 2–5 Wörter), tag? ("IA"|"IV"|"IS"|"Existenz"|"Einde
 | index.html | `FB`, `fbCard`, `fbTask`, `fbSheet`, `fbCheck`, `fbMini`, `renderFehler` | Korrektur-Ansichten: Befund-Karte · Block an der Aufgabe · Zusammenfassung je Blatt · Checkliste fürs nächste Testat · Seite `#/fehler` (Sprungmarken `fb-<Befund>`, `r-<Regel>`). Prüfstand-Einheiten `f:<Blatt>` und `f:regeln` |
 | index.html | `ALL_TASKS`, `VU_TASKS`, `EVERY_TASK`, `TOOL_USES`, `toolHref`, `secTasks` | abgeleitet: Aufgabenlisten, Werkzeug → Aufgaben, Thema → Aufgaben |
 
-Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<id>`) · `renderRef` (`#/ref/<key>`) — alle nutzen
+Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<id>`) · `renderRef` (`#/ref/<key>`) ·
+`renderLernHub` / `renderLernen` (`#/lernen`) — bis auf das Lernspiel nutzen alle
 `renderTask`; Aufgaben tragen `lab` (Beschriftung) und `base` (Seite), dadurch funktionieren Links für HÜ und VÜ gleich.
 
 ### Hausübungen: 4 Slots pro Blatt (Ordner `Uebung_Abgaben/HA_xx/`)
@@ -252,7 +284,15 @@ Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<i
 - **Korrektur-Texte:** Was der Korrektor geschrieben hat (`zitat`), getrennt halten von eigener Deutung (`diagnose`) und von
   Stellen, die nicht angestrichen waren (`art:"eigen"`). Unsicher Gelesenes mit `sicher:false` kennzeichnen statt glätten.
 - **Emoji:** keine zusammengesetzten Emoji (mit Verbindungszeichen U+200D) — Windows 10 zeigt sie als zwei Zeichen.
-- **Git:** Der Ordner ist ein Git-Repo des Nutzers. Nicht committen, nichts am Repo-Zustand ändern, außer es wird ausdrücklich verlangt.
+- **Git (Nutzer am 2026-12-16):** Fertige, geprüfte Arbeit darf ohne Rückfrage committet werden (kurze deutsche Meldung wie im Log).
+  Nicht pushen und sonst nichts am Repo-Zustand ändern, außer es wird verlangt.
+- **Rangfolge der Lösungswege (Nutzer am 2026-12-16):** 1. Lösung des Moduls oder Tutors (Musterlösung, Tafelaufschrieb,
+  Anmerkungen des Korrektors; ein abgehakter Weg der Abgabe gilt als bestätigt, wenn er lückenlos ist) · 2. der Weg, den man selbst
+  als korrekt aufschreiben würde · 3. erst dann die Abgabe — sie kann Fehler enthalten. Das Lernspiel folgt dieser Rangfolge; weicht es
+  dadurch von der ausführlichen Lösung (`hu47.js`) ab, steht ein Satz in `abw`. Die ausführlichen Lösungen selbst sind (noch) nicht
+  auf die Modul-Wege umgestellt.
+- **Lernspiel-Fragen:** Nie eine Antwort als falsch führen, die nur ein anderer gültiger Weg ist oder wörtlich in Musterlösung/Tafel
+  steht (Ausnahme: echte Lücke, dann mit Gegenbeispiel begründen). Die Seite mischt die Antworten — nie auf Reihenfolge verweisen.
 
 ## 6. Verifikation (so geprüft)
 Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.claude/launch.json`, Name `ana1`).
@@ -267,6 +307,10 @@ Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.cla
 - Stand 2026-12-02: 18 Themenseiten, 7 Vortragsübungs-Seiten, 10 Hands-on-Seiten, Testat 1 + 2, Start: 0 Formelfehler,
   keine doppelten IDs, keine Konsolen-Meldungen; Sprungmarken (`#/vu/…/a-…`, `#/stoff/…/w-…`), Werkzeug-Popover, Suche geprüft.
 - Nach Datei-Edits im Browser neu laden (Hash-Navigation allein lädt die Daten nicht neu).
+- Lernspiel (2026-12-16): jede Formel streng gerendert (`lern/check.py`, 0 FEHLER); im Browser alle 36 Teilaufgaben automatisch
+  durchgespielt (jede Frage, alle drei falschen Antworten mit Begründung, jede Zeile, jeder Pfeil, jedes „?“): 0 KaTeX-Fehler, kein
+  roter Befehl, kein rohes LaTeX, kein Überlauf in Fragen und Antworten; Handy-Breite 375 px (breite Zeilen scrollen), Dunkelmodus,
+  Tasten 1–4, Streng-Modus, Neustart, „Aufschrieb ganz zeigen“.
 
 ## 7. Änderungsprotokoll
 - **2026-12-01 — Phase 1:** Gerüst der Seite + Testat 1 (12 Aufgaben, Werkzeugkasten, Venn/Cantor/Zahlenstrahl als SVG).
@@ -311,6 +355,12 @@ Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.cla
   11 Werkzeuge). Lösungen Hausübung 4–7 geprüft und nachgeschärft (siehe „Stand der Prüfung“); in h6a3 heißt der Grenzwert jetzt
   wie auf dem Blatt \(x_*\). Feedback-Slot-Symbol 🖍️ statt eines zusammengesetzten Emoji.
 
+- **2026-12-16 — Phase 12 (Lernspiel „Durchklicken“ für Testat 2):** neue Seiten `#/lernen`, Datei `lern47.js` (36 Teilaufgaben,
+  239 Fragen), Ordner `lern/` mit Quelldateien, Anleitungen und Prüfwerkzeug; Knöpfe „▶ Durchklicken“ an Aufgaben, Teilaufgaben,
+  Testat-2-Seite und Startseite; Kasten „Durchklicken zeigt einen anderen Weg“ an der ausführlichen Lösung (`abw`). Fragen von 8
+  Autoren geschrieben und von 8 unabhängigen Prüfern gegengeprüft (erst blind gelöst). Abgabe Hausübung 8 verlinkt. Neue Regeln:
+  Committen erlaubt, Rangfolge der Lösungswege (Abschnitt 5).
+
 ## 8. Nächste Schritte (Vorschlag)
 1. Hausübung 9–11 einpflegen, sobald die Blätter da sind (`HU_8_11`, `hu811.js`, `UE_INFO`); neue Korrekturen (Hausübung 6 ff.,
    Testat 2) wie in Abschnitt 0 beschrieben auswerten.
@@ -319,3 +369,5 @@ Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.cla
 3. Datum von Testat 1 klären (Seite: 20.11.2026, Aufschrieb: 02.12.2026) und die Punktzahl von Aufgabe 3 nachtragen.
 4. Neue Skript-Seiten (`skript_stand.py`) in `STOFF` einarbeiten; C6 (Cauchy-Folgen) und Teil D mit dem Skript abgleichen.
 5. Klausurbereich füllen, sobald Material da ist.
+6. Lernspiel: nach Testat 2 Fragen für Hausübung 8–11 (Testat 3) schreiben, sobald Lösungen und Korrekturen da sind. Auf Wunsch die
+   ausführlichen Lösungen (`hu47.js`) dort, wo `abw` gesetzt ist, auf den Weg der Musterlösung/Tafel umstellen.
