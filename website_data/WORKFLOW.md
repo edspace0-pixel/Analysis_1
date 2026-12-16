@@ -284,8 +284,9 @@ Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<i
 - **Korrektur-Texte:** Was der Korrektor geschrieben hat (`zitat`), getrennt halten von eigener Deutung (`diagnose`) und von
   Stellen, die nicht angestrichen waren (`art:"eigen"`). Unsicher Gelesenes mit `sicher:false` kennzeichnen statt glätten.
 - **Emoji:** keine zusammengesetzten Emoji (mit Verbindungszeichen U+200D) — Windows 10 zeigt sie als zwei Zeichen.
-- **Git (Nutzer am 2026-12-16):** Fertige, geprüfte Arbeit darf ohne Rückfrage committet werden (kurze deutsche Meldung wie im Log).
-  Nicht pushen und sonst nichts am Repo-Zustand ändern, außer es wird verlangt.
+- **Git (Nutzer am 2026-12-16):** Sobald ein in sich funktionierender, geprüfter Baustein fertig ist, ohne Rückfrage committen (kurze
+  deutsche Meldung wie im Log) und direkt pushen (`git push origin main`) — auch mitten in einem längeren Lauf, nicht erst am Ende.
+  Halbfertige oder kaputte Zwischenstände nicht pushen, kein Force-Push, sonst nichts am Repo-Zustand ändern, außer es wird verlangt.
 - **Rangfolge der Lösungswege (Nutzer am 2026-12-16):** 1. Lösung des Moduls oder Tutors (Musterlösung, Tafelaufschrieb,
   Anmerkungen des Korrektors; ein abgehakter Weg der Abgabe gilt als bestätigt, wenn er lückenlos ist) · 2. der Weg, den man selbst
   als korrekt aufschreiben würde · 3. erst dann die Abgabe — sie kann Fehler enthalten. Das Lernspiel folgt dieser Rangfolge; weicht es
