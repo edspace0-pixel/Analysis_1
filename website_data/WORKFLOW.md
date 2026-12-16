@@ -290,7 +290,8 @@ Seiten: `renderTestat` · `renderVu` (`#/vu/<n>`) · `renderSkript` (`#/stoff/<i
   Anmerkungen des Korrektors; ein abgehakter Weg der Abgabe gilt als bestätigt, wenn er lückenlos ist) · 2. der Weg, den man selbst
   als korrekt aufschreiben würde · 3. erst dann die Abgabe — sie kann Fehler enthalten. Das Lernspiel folgt dieser Rangfolge; weicht es
   dadurch von der ausführlichen Lösung (`hu47.js`) ab, steht ein Satz in `abw`. Die ausführlichen Lösungen selbst sind (noch) nicht
-  auf die Modul-Wege umgestellt.
+  auf die Modul-Wege umgestellt — der Nutzer hat am 2026-12-16 entschieden: erst **nach Testat 2 (18.12.2026)** angleichen, vorher
+  nichts an den ausführlichen Lösungen umbauen (siehe Abschnitt 8, Schritt 6).
 - **Lernspiel-Fragen:** Nie eine Antwort als falsch führen, die nur ein anderer gültiger Weg ist oder wörtlich in Musterlösung/Tafel
   steht (Ausnahme: echte Lücke, dann mit Gegenbeispiel begründen). Die Seite mischt die Antworten — nie auf Reihenfolge verweisen.
 
@@ -369,5 +370,9 @@ Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.cla
 3. Datum von Testat 1 klären (Seite: 20.11.2026, Aufschrieb: 02.12.2026) und die Punktzahl von Aufgabe 3 nachtragen.
 4. Neue Skript-Seiten (`skript_stand.py`) in `STOFF` einarbeiten; C6 (Cauchy-Folgen) und Teil D mit dem Skript abgleichen.
 5. Klausurbereich füllen, sobald Material da ist.
-6. Lernspiel: nach Testat 2 Fragen für Hausübung 8–11 (Testat 3) schreiben, sobald Lösungen und Korrekturen da sind. Auf Wunsch die
-   ausführlichen Lösungen (`hu47.js`) dort, wo `abw` gesetzt ist, auf den Weg der Musterlösung/Tafel umstellen.
+6. **Nach Testat 2 (ab 19.12.2026, vom Nutzer so entschieden):** die ausführlichen Lösungen (`hu47.js`) in den 20 Teilen mit `abw`
+   auf den Weg des Lernspiels (Musterlösung/Tafel/Korrektur) umstellen, die Einheiten neu prüfen und stempeln, danach die
+   `abw`-Sätze entfernen, die dann nicht mehr zutreffen (`lern/lern_<id>.js`, `build.py`). Die Teile:
+   `grep -n "abw:" website_data/lern/lern_h*.js`.
+7. Lernspiel: Fragen für Hausübung 8–11 (Testat 3) schreiben, sobald Lösungen und Korrekturen da sind (Ablauf: `lern/ANLEITUNG.md`,
+   `lern/PRUEFEN.md`).
