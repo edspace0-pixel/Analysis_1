@@ -719,6 +719,104 @@ a.fbpg:hover{border-color:var(--fbc)}
 .now .ng{margin-left:auto; font-weight:800; color:var(--nc,var(--te))}
 .tafel a{padding:0 5px}
 @media (max-width:640px){ .fbq,.fbr{grid-template-columns:1fr; gap:0} .fbbar{grid-template-columns:110px minmax(0,1fr) 28px} }
+
+/* ===================== LERNSPIEL „Durchklicken“ (#/lernen) =====================
+   Aufschrieb = Blatt mit Zeilen (.lgl): links Nummer + Marke, Mitte die Zeile, rechts die Werkzeuge; linke Kante in der Farbe der
+   Werkzeug-Kategorie. Im rechten Rand (.lgsheet padding-right) laufen die Rückverweis-Pfeile (svg.lgrefs). */
+.lg{max-width:1060px}
+.lgtask{margin:0 0 4px}
+.lgtask>summary{cursor:pointer; font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--muted); padding:2px 0 6px}
+.lgbar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 8px; font-size:.9em}
+.lgdots{display:flex; gap:4px; align-items:center}
+.lgdots i{width:16px; height:7px; background:var(--line); display:block}
+.lgdots i.d{background:var(--te)} .lgdots i.e{background:var(--s4)} .lgdots i.c{outline:1.5px solid var(--ink); outline-offset:1px}
+.lgcnt{font-weight:700}
+.lgerr{color:var(--muted)} .lgerr.has{color:#dc2626; font-weight:700}
+.lgsw{display:inline-flex; align-items:center; gap:6px; color:var(--muted); cursor:pointer; margin-left:auto}
+.lgleg{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.8em; color:var(--muted); margin:0 0 8px}
+.lgleg i{display:inline-block; width:10px; height:10px; background:var(--c); margin-right:5px; vertical-align:-1px}
+.lgsheet{position:relative; background:var(--panel); border:1px solid var(--line); padding:0 54px 0 0; min-height:56px}
+svg.lgrefs{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:visible}
+.lgl{display:grid; grid-template-columns:48px minmax(0,1fr) auto; gap:2px 12px; align-items:start; padding:10px 16px 10px 0; border-left:4px solid var(--c, var(--line)); border-top:1px solid var(--line)}
+.lgsheet>.lgl:first-of-type{border-top:0}
+.lgl.lgz{background:var(--bg)}
+.lgn{text-align:center; font-size:.78em; font-weight:800; color:var(--muted); line-height:1.35; padding-top:4px}
+.lgn>b{display:block; font-size:1.2em; color:var(--ink)}
+.lgn .zl{font-size:.82em; letter-spacing:.6px; text-transform:uppercase}
+.lgn .b{margin:3px 0 0}
+.lgn .sy{display:block; margin-top:3px; color:var(--c); font-size:1.12em; white-space:nowrap}
+.lgt{min-width:0; overflow-x:auto; overflow-y:hidden; line-height:1.85; padding:1px 0 2px}
+.lgt .katex-display{margin:.5em 0; text-align:left} .lgt .katex-display>.katex{text-align:left}
+.lgw{display:flex; flex-direction:column; align-items:flex-end; gap:4px; padding-top:5px; max-width:210px}
+.lgw .wchip{white-space:nowrap}
+.lgw .wchip .sy{margin-right:5px; color:var(--c)}
+.lgm{grid-column:2 / 4; font-size:.86em; color:var(--muted); border-left:2px solid var(--s7); padding-left:9px; margin-top:2px}
+.lgqb{font-size:.74em; font-weight:800; width:21px; height:21px; border:1px solid var(--line); background:transparent; color:var(--muted); padding:0; display:grid; place-items:center}
+.lgqb:hover,.lgqb[aria-expanded="true"]{border-color:var(--accent); color:var(--ink)}
+.lgrb{grid-column:2 / 4; font-size:.9em; border:1px solid var(--line); background:var(--bg); padding:8px 12px; margin:6px 0 2px}
+.lgrb .rq{font-weight:700; margin-bottom:4px}
+.lgrb ul{list-style:none; margin:0; padding:0}
+.lgrb li{padding:5px 0 5px 22px; border-top:1px dashed var(--line); position:relative; line-height:1.65}
+.lgrb li::before{content:"\2717"; position:absolute; left:2px; color:#dc2626; font-weight:800}
+.lgrb li.ok::before{content:"\2713"; color:var(--te)}
+.lgrb li .why{display:block; color:var(--muted)}
+.lgl.new{animation:lgIn .5s ease-out}
+@keyframes lgIn{from{background:color-mix(in srgb, var(--te) 24%, var(--panel)); opacity:.25} to{background:transparent; opacity:1}}
+.lgl.hl{background:color-mix(in srgb, var(--accent) 9%, var(--panel))}
+.lgrefs path{fill:none; stroke:var(--muted); stroke-width:1.5; opacity:.7}
+.lgrefs polygon,.lgrefs circle{fill:var(--muted); opacity:.8}
+.lgrefs g.hl path{stroke:var(--accent); opacity:1; stroke-width:2.2}
+.lgrefs g.hl polygon,.lgrefs g.hl circle{fill:var(--accent); opacity:1}
+.lgcard{margin-top:12px; border:1px solid var(--line); border-left:4px solid var(--accent); background:var(--panel); padding:12px 16px 14px; scroll-margin:96px 0 24px}
+.lgqh{display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; font-size:.8em; color:var(--muted); margin-bottom:5px}
+.lgart{font-weight:800; letter-spacing:.7px; text-transform:uppercase; font-size:.86em; color:var(--ink); border:1.5px solid var(--ink); padding:0 7px}
+.lgf{font-weight:700; font-size:1.04em; margin:2px 0 10px}
+.lgopts{display:grid; gap:8px}
+.lgo{display:grid; grid-template-columns:26px minmax(0,1fr); gap:10px; align-items:start; text-align:left; width:100%; background:var(--bg); color:var(--ink);
+  border:1.5px solid var(--line); padding:9px 12px; line-height:1.75; font-size:inherit}
+.lgo:hover:not(:disabled){border-color:var(--accent); background:color-mix(in srgb, var(--accent) 7%, var(--panel))}
+.lgo:disabled{cursor:default}
+.lgo .lgk{font-weight:800; font-size:.78em; color:var(--muted); border:1.5px solid var(--line); width:24px; height:24px; display:grid; place-items:center; margin-top:3px}
+.lgo .lgot{min-width:0; overflow-x:auto; overflow-y:hidden; padding:1px 0}
+.lgo .katex-display{margin:.3em 0; text-align:left} .lgo .katex-display>.katex{text-align:left}
+.lgo.no{border-color:#dc2626; background:color-mix(in srgb, #dc2626 7%, var(--panel))}
+.lgo.no .lgk{border-color:#dc2626; color:#dc2626}
+.lgo.ok{border-color:var(--te); background:color-mix(in srgb, var(--te) 14%, var(--panel))}
+.lgo.ok .lgk{border-color:var(--te); color:var(--te)}
+.lgwhy{margin:0 0 2px; padding:7px 12px; border:1.5px solid #dc2626; border-top:0; background:var(--panel); font-size:.94em; line-height:1.65}
+.lgwhy>b:first-child{color:#dc2626}
+.lgstrict{margin-top:10px; padding:8px 12px; background:var(--g4-soft); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center}
+.lgend{margin-top:14px; border:1px solid var(--line); border-left:4px solid var(--te); background:color-mix(in srgb, var(--te) 6%, var(--panel)); padding:14px 18px 16px; scroll-margin:96px 0 24px}
+.lgend h3{margin:2px 0 4px; font-size:1.15em}
+.lgend p{margin:4px 0}
+.lgstars{font-size:1.6em; letter-spacing:5px; color:var(--s4); line-height:1.2}
+.lgend .row{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.lgend .btn,.lgtop .btn{text-decoration:none}
+.lgtop{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 14px}
+.lhub{display:grid; gap:8px; max-width:1060px}
+.lhub h2{margin:22px 0 2px; font-size:1.2em}
+.lhub h2 small{font-weight:500; color:var(--muted); font-size:.75em; margin-left:6px}
+.lrow{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:6px 14px; align-items:center; background:var(--panel); border:1px solid var(--line); padding:9px 14px}
+.lrow .tnum{font-size:12px; font-weight:800; color:#fff; background:var(--te); padding:2px 9px; white-space:nowrap}
+[data-theme="dark"] .lrow .tnum{color:#0f141b}
+.lrow .lt{font-weight:700} .lrow .lt small{font-weight:500; color:var(--muted); margin-left:6px}
+.lparts{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end}
+.lpart{text-decoration:none; border:1.5px solid var(--accent); color:var(--ink); padding:1px 10px; font-weight:700; font-size:.9em; white-space:nowrap}
+.lpart small{color:var(--muted); font-weight:500; margin-left:5px}
+.lpart:hover{background:color-mix(in srgb, var(--accent) 12%, var(--panel))}
+.teil .tlg{margin-left:auto; font-size:.8em; font-weight:700; text-decoration:none; border:1.5px solid var(--accent); padding:0 9px; white-space:nowrap; color:var(--ink)}
+.teil .tlg:hover{background:color-mix(in srgb, var(--accent) 12%, var(--panel))}
+.teil .tlg + .tp{margin-left:10px}
+a.btn{text-decoration:none; display:inline-block}
+@media (max-width:640px){
+  .lgsheet{padding-right:30px}
+  .lgl{grid-template-columns:36px minmax(0,1fr); gap:2px 8px}
+  .lgw{grid-column:2; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; max-width:none; padding-top:0}
+  .lgm,.lgrb{grid-column:2}
+  .lgl{padding-right:12px}
+  .lrow{grid-template-columns:auto minmax(0,1fr)} .lparts{grid-column:1 / 3; justify-content:flex-start}
+  .lgsw{margin-left:0}
+}
 </style>
 <link rel="stylesheet" href="website_data/katex/katex.min.css">
 <script src="website_data/katex/katex.min.js"></script>
@@ -730,6 +828,7 @@ a.fbpg:hover{border-color:var(--fbc)}
 <script src="website_data/hu47.js"></script>
 <script src="website_data/hu811.js"></script>
 <script src="website_data/feedback.js"></script>
+<script src="website_data/lern47.js"></script>
 </head>
 <body>
 <header>
@@ -2169,6 +2268,8 @@ function renderHome(){
   h += `<div class="nowrow">` +
     (nextT ? `<a class="now" href="#/testat/${nextT.n}"><span class="ni">⏭</span><span><b>Nächstes Testat: ${nextT.title} am ${nextT.datum}</b>
       <small>${nextT.sub} · ${testatTasks(nextT).length} Aufgaben · Merkzettel, Werkzeugkasten, Checkliste aus der Korrektur</small></span><span class="ng">→</span></a>` : "") +
+    (LERN_LIST.length ? `<a class="now" style="--nc:var(--accent)" href="#/lernen"><span class="ni">▶</span><span><b>Durchklicken — Lösungen auswendig lernen</b>
+      <small>${LERN_LIST.length} Teilaufgaben · Schritt für Schritt aus vier Antworten · mit Begründung bei jedem Fehlklick</small></span><span class="ng">→</span></a>` : "") +
     (FB_KEYS.length ? `<a class="now" style="--nc:var(--fbc)" href="#/fehler"><span class="ni">🖍️</span><span><b>Fehleranalyse — was dem Korrektor wichtig ist</b>
       <small>${FB_KEYS.map(k => (fbX(k).art === "testat" ? "Testat " : "HÜ ") + fbX(k).n).join(" · ")} ausgewertet · ${FB.regeln.length} Regeln</small></span><span class="ng">→</span></a>` : "") + `</div>`;
 
@@ -2583,7 +2684,7 @@ function renderTeil(a, p){
         ${(s.w && s.w.length) ? `<div class="swz">${s.w.map(k => wchip(k, true)).join("")}</div>` : ""}</div>
       <div class="sb rvw"><div class="rvi">${vert(s.b)}</div></div></li>`).join("");
   return `<details class="teil" id="${teilId(a,p)}" open>
-    <summary><span class="tk">${p.k || "Lösung"}</span><h4>${p.t}</h4>${p.p != null ? `<span class="tp">${p.p} P</span>` : ""}</summary>
+    <summary><span class="tk">${p.k || "Lösung"}</span><h4>${p.t}</h4>${lernData(a, p) ? `<a class="tlg" href="${lernHref(a, p)}" title="Diese Lösung Schritt für Schritt durchklicken (Lernspiel)">▶ Durchklicken</a>` : ""}${p.p != null ? `<span class="tp">${p.p} P</span>` : ""}</summary>
     <div class="teilb">
       ${p.idee ? `<div class="idee rv"><div class="il">Idee</div>${RV(p.idee)}</div>` : ""}
       ${(p.fig && FIGS[p.fig]) ? `<div class="rv">${RV(FIGS[p.fig]())}</div>` : ""}
@@ -2608,7 +2709,7 @@ function renderTask(a){
       ${a.thema ? `<button type="button" class="tthema" data-thema="${a.thema}" title="Nur Aufgaben zu diesem Thema zeigen"><i class="sw" style="background:var(--s${th.slot})"></i>${th.short || th.label}</button>` : ""}
       ${a.p != null ? `<span class="pts">${a.p} P</span>` : ""}${fbBadge(a)}${vbadge(a.id)}</summary>
     <div class="taskb">
-      ${solved ? `<div class="tctl"><button type="button" class="btn sm" data-act="recall">Abfrage-Modus</button><button type="button" class="btn sm" data-act="fold">Lösungen einklappen</button></div>` : ""}
+      ${solved ? `<div class="tctl">${a.teile.some(p => lernData(a, p)) ? `<a class="btn sm" href="${lernHref(a, a.teile.find(p => lernData(a, p)))}" title="Lösung Schritt für Schritt durchklicken (Lernspiel)">▶ Durchklicken</a>` : ""}<button type="button" class="btn sm" data-act="recall">Abfrage-Modus</button><button type="button" class="btn sm" data-act="fold">Lösungen einklappen</button></div>` : ""}
       <section class="tq"><div class="lbl">Aufgabe</div>${q}</section>
       ${a.box ? `<div class="mbox">${a.box}</div>` : ""}
       ${(a.fig && FIGS[a.fig]) ? `<div class="rv">${RV(FIGS[a.fig]())}</div>` : ""}
@@ -2660,9 +2761,10 @@ function renderTestat(n){
     ${t.missing.length ? `<div class="note" style="margin-bottom:10px"><b>Wächst mit:</b> Bisher ${t.blaetter.length === 1 ? "ist Hausübung" : "sind die Hausübungen"} ${t.blaetter.map(b => b.n).join(", ")} eingepflegt;
       Hausübung ${t.missing.join(", ")} ${t.missing.length === 1 ? "kommt" : "kommen"} dazu, sobald die Blätter da sind.</div>` : ""}
     <p class="lead">Jede Aufgabe ist zum Einprägen aufbereitet: <b>📋 Aufgabe</b> im Wortlaut des Blattes → <b>💡 Idee</b> in einem Satz →
-    <b>nummerierte Schritte</b> (links das Stichwort, rechts die Rechnung) → <b>🧠 Merksatz</b> → <b>⚠️ Fallen</b>.</p>` +
+    <b>nummerierte Schritte</b> (links das Stichwort, rechts die Rechnung) → <b>🧠 Merksatz</b> → <b>⚠️ Fallen</b>.${testatTasks(t).some(a => LERN[a.id]) ? ` Zum Auswendiglernen: <a href="#/lernen"><b>▶ Durchklicken</b></a> — jede Lösung Schritt für Schritt aus vier Antworten zusammenbauen.` : ""}</p>` +
     vizHtml(t, st) +
     `<div class="tbar">
+      ${testatTasks(t).some(a => LERN[a.id]) ? `<a class="btn" href="#/lernen" title="Lernspiel: jede Lösung Schritt für Schritt aus vier Antworten zusammenbauen">▶ Durchklicken</a>` : ""}
       <button class="btn" id="btnRecall" aria-pressed="false" title="Nur Aufgabe und Schritt-Stichwörter zeigen — Inhalte einzeln aufdecken">🧠 Abfrage-Modus</button>
       <button class="btn" id="btnFold">▸ Alle Aufgaben aufklappen</button>
       <button class="btn" id="openMz">📝 Merkzettel</button>
@@ -2934,6 +3036,265 @@ function renderNotizen(){
   app.innerHTML = h;
 }
 
+/* =========================================================================
+   LERNSPIEL „Durchklicken“ — Daten: website_data/lern47.js (window.LERN[id].teile[k], k wie bei den Aufgaben; ein Teil = "").
+   Je Teil: quelle ("ml" Musterlösung · "tafel" Tafelaufschrieb · "fb" vom Korrektor bestätigter Weg · "eigen"), qnote?, ziel (steht von
+   Anfang an im Aufschrieb), schritte[{ art, f (Frage), r (richtig), x [[falsch, warum], ×3], s (Zeile im Aufschrieb), w? (Werkzeuge),
+   ref? (frühere Zeilen: Nummer oder "Z" → Pfeil am Rand), tag? (IA/IV/IS), m? (Merksatz) }].
+   Ablauf: Antworten werden bei jedem Durchgang gemischt; richtig → Zeile erscheint, nächste Frage; falsch → Begründung, Fehler zählt.
+   Es wird NICHTS gespeichert (kein localStorage): Stand und Streng-Schalter leben nur, solange die Seite offen ist.
+   Seiten: #/lernen (Übersicht) · #/lernen/<Aufgabe>/<teil>  (teil = a, b, … oder l bei Aufgaben mit einem Teil).
+   ========================================================================= */
+const LERN = window.LERN || {};
+Object.entries(LERN).forEach(([k, x]) => { VUNITS["l:" + k] = vhash(JSON.stringify(x)); });        /* Prüfstand: eine Einheit je Aufgabe */
+const lernData = (a, p) => (LERN[a.id] && LERN[a.id].teile && LERN[a.id].teile[p.k || ""]) || null;
+const lernKey = p => p.k ? p.k.replace(/[^a-z]/gi, "").toLowerCase() : "l";
+const lernHref = (a, p) => `#/lernen/${a.id}/${lernKey(p)}`;
+const LERN_LIST = ALL_TASKS.flatMap(a => a.teile.filter(p => lernData(a, p)).map(p => ({ a, p, P: lernData(a, p) })));
+const LART = { weg:"Weg", zeile:"Zeile", grund:"Begründung", form:"Form" };
+const LQUELLE = { ml:"Musterlösung des Moduls", tafel:"Tafelaufschrieb aus der Übung", fb:"Weg der Abgabe, vom Korrektor bestätigt", eigen:"eigene Ausarbeitung (keine Musterlösung vorhanden)" };
+/* Zeichen für Werkzeuge, die immer wieder vorkommen — zum Wiedererkennen im Aufschrieb */
+const TOOL_SYM = { induktion:"↻", induktionN0:"↻", induktion2:"↻", betrag:"△", ukette:"≤", epswahl:"ε", konvdef:"∀ε", archimedes:"ℕ", bernoulli:"B",
+  grenzwertsaetze:"lim", quetsch:"≤≤", monokonv:"↗", widerspruch:"↯", fallunterscheidung:"∨", bestdiv:"∞", kompl:"ℂ", komplbetrag:"|z|", komplmult:"ℂ·",
+  teilfolge:"nₖ", hp:"HP", cauchy:"CF", bw:"BW", supinf:"sup", supchar:"sup", potmono:"xᵏ", umformen:"⇔", indexshift:"n+1", grenzmono:"lim≤",
+  intervallsch:"[ ]", limsup:"ls", ordnung:"<", ausklammern:"( )", kwurzel:"√", pq:"pq", substitution:"u", quantoren:"¬∀", amgm:"AM", mengengleich:"⊆⊇",
+  konvbeschr:"K", rekkonstr:"nₖ₊₁", maxsup:"max" };
+const lgSym = k => TOOL_SYM[k] ? `<span class="sy">${esc(TOOL_SYM[k])}</span>` : "";
+let LG = null;                  /* laufendes Spiel */
+let LG_STRICT = false;          /* Streng-Modus (ein Fehler = von vorn) */
+function lgShuffle(n){ const a = [...Array(n).keys()]; for(let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function lgLine(n, s, x){
+  const w = ((x && x.w) || []).filter(k => TOOLS[k]), c = w.length ? TYPCOL[TOOLS[w[0]].typ] : null;
+  return `<div class="lgl${n === "Z" ? " lgz" : ""}" data-n="${n}"${x && x.ref && x.ref.length ? ` data-ref="${x.ref.join(",")}"` : ""}${c ? ` style="--c:${c}"` : ""}>
+    <div class="lgn">${n === "Z" ? `<span class="zl">Ziel</span>` : `<b>${n}</b>`}${x && x.tag ? `<span class="b ${tagClass(x.tag)}">${x.tag}</span>` : ""}${w.length ? lgSym(w[0]) : ""}</div>
+    <div class="lgt">${s}</div>
+    <div class="lgw">${w.map(k => `<button type="button" class="wchip sm" data-w="${k}" style="--c:${TYPCOL[TOOLS[k].typ]}">${lgSym(k)}${TOOLS[k].n}</button>`).join("")}${x ? `<button type="button" class="lgqb" data-lg="rev" aria-expanded="false" title="Frage zu dieser Zeile: alle vier Antworten mit Begründung">?</button>` : ""}</div>
+    ${x && x.m ? `<div class="lgm">🧠 ${x.m}</div>` : ""}
+    ${x ? `<div class="lgrb" hidden></div>` : ""}
+  </div>`;
+}
+/* Rückverweis-Pfeile im rechten Rand: von der zitierten Zeile hinunter zur Zeile, die sie benutzt */
+function lgDrawRefs(){
+  const sheet = document.getElementById("lgSheet");
+  if(!sheet) return;
+  const svg = sheet.querySelector("svg.lgrefs"), R = sheet.getBoundingClientRect();
+  const lines = [...sheet.querySelectorAll(".lgl")], byN = {};
+  lines.forEach(l => { byN[l.dataset.n] = l; });
+  const arr = [], outN = {}, inN = {};
+  lines.forEach(l => (l.dataset.ref ? l.dataset.ref.split(",") : []).forEach(r => { if(byN[r]) arr.push({ from:r, to:l.dataset.n, s:byN[r], t:l }); }));
+  arr.forEach(x => {
+    const a = x.s.getBoundingClientRect(), b = x.t.getBoundingClientRect();
+    const ko = outN[x.from] = (outN[x.from] || 0) + 1, ki = inN[x.to] = (inN[x.to] || 0) + 1;
+    x.y1 = a.top - R.top + Math.min(a.height - 5, 25 + (ko - 1) * 7);
+    x.y2 = b.top - R.top + Math.min(b.height - 12, 13 + (ki - 1) * 6);
+  });
+  const gut = parseFloat(getComputedStyle(sheet).paddingRight) || 40, x0 = sheet.clientWidth - gut, step = gut > 40 ? 10 : 6;
+  const lanes = [];
+  arr.slice().sort((p, q) => (p.y2 - p.y1) - (q.y2 - q.y1)).forEach(x => {
+    let k = 0;
+    while(lanes[k] && lanes[k].some(o => !(x.y2 + 4 < o.y1 || x.y1 - 4 > o.y2))) k++;
+    (lanes[k] = lanes[k] || []).push(x); x.xl = Math.min(x0 + 10 + k * step, x0 + gut - 5);
+  });
+  svg.innerHTML = arr.map(x => `<g data-from="${x.from}" data-to="${x.to}">
+    <path d="M ${x0 - 7} ${x.y1} H ${x.xl - 5} Q ${x.xl} ${x.y1} ${x.xl} ${x.y1 + 5} V ${x.y2 - 5} Q ${x.xl} ${x.y2} ${x.xl - 5} ${x.y2} H ${x0 - 3}"/>
+    <circle cx="${x0 - 7}" cy="${x.y1}" r="2.6"/><polygon points="${x0 - 11},${x.y2} ${x0 - 2},${x.y2 - 4.5} ${x0 - 2},${x.y2 + 4.5}"/></g>`).join("");
+}
+function lgBar(){
+  const el = document.getElementById("lgProg");
+  if(!el || !LG) return;
+  const n = LG.P.schritte.length;
+  el.innerHTML = `<div class="lgdots" aria-hidden="true">${LG.P.schritte.map((s, i) => `<i class="${i < LG.i ? (LG.miss.includes(i) ? "e" : "d") : i === LG.i && !LG.done ? "c" : ""}"></i>`).join("")}</div>
+    <span class="lgcnt">${LG.done ? (LG.reveal ? "Aufschrieb gezeigt" : "fertig") : `Schritt ${LG.i + 1} von ${n}`}</span>
+    <span class="lgerr${LG.errs ? " has" : ""}">Fehlklicks: ${LG.errs}</span>`;
+}
+function lgAsk(){
+  const S = LG.P.schritte, s = S[LG.i], card = document.getElementById("lgCard");
+  LG.order = lgShuffle(4); LG.lock = false;
+  const opts = [s.r].concat(s.x.map(x => x[0]));
+  card.innerHTML = `<div class="lgcard"><div class="lgqh"><span class="lgart">${LART[s.art] || "Frage"}</span>${s.tag ? `<span class="b ${tagClass(s.tag)}">${s.tag}</span>` : ""}<span>Schritt ${LG.i + 1} von ${S.length} · Taste 1–4</span></div>
+    <div class="lgf">${s.f}</div>
+    <div class="lgopts">${LG.order.map((o, j) => `<div class="lgow"><button type="button" class="lgo" data-o="${o}"><span class="lgk">${j + 1}</span><span class="lgot">${opts[o]}</span></button></div>`).join("")}</div></div>`;
+  typeset(card);
+}
+/* Zeile setzen: Formeln bleiben einzeilig (kurzer Aufschrieb); nur wenn eine Kette nicht in die Breite passt, wird sie wie in den Lösungen umgebrochen */
+function lgSet(el, s){
+  typeset(el);
+  const t = el.querySelector(".lgt");
+  if(t.scrollWidth > t.clientWidth + 2 && vert(s) !== s){ t.innerHTML = vert(s); typeset(t); }
+}
+function lgWrite(i, quiet){
+  const sheet = document.getElementById("lgSheet");
+  sheet.insertAdjacentHTML("beforeend", lgLine(i + 1, LG.P.schritte[i].s, LG.P.schritte[i]));
+  const el = sheet.lastElementChild;
+  lgSet(el, LG.P.schritte[i].s);
+  if(!quiet) el.classList.add("new");
+}
+function lgFinish(){
+  LG.done = true;
+  document.getElementById("lgCard").innerHTML = "";
+  const e = LG.errs, stars = e === 0 ? 3 : e <= 2 ? 2 : 1, a = LG.a, p = LG.p, nx = LERN_LIST[(LG.idx + 1) % LERN_LIST.length];
+  const head = LG.reveal
+    ? `<h3>Aufschrieb vollständig — ohne Wertung</h3><p>Das „?“ an jeder Zeile zeigt die Frage mit allen vier Antworten und Begründungen.</p>`
+    : `<div class="lgstars" role="img" aria-label="${stars} von 3 Sternen">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+       <h3>${e === 0 ? "Fehlerfrei durch — so muss es im Testat stehen." : `Durch, mit ${e} ${e === 1 ? "Fehlklick" : "Fehlklicks"}.`}</h3>
+       <p>${LG.miss.length ? `Daneben bei Schritt ${LG.miss.map(i => i + 1).join(", ")}: dort das „?“ an der Zeile antippen und die Begründungen noch einmal lesen. Dann von vorn, bis es ohne Fehlklick klappt.`
+         : `Jetzt den Aufschrieb zuhalten, auf Papier schreiben und vergleichen.`}</p>`;
+  const end = document.getElementById("lgEnd");
+  end.innerHTML = `<div class="lgend">${head}<div class="row"><button type="button" class="btn" data-lg="restart">↺ Nochmal</button>
+    <a class="btn" href="${lernHref(nx.a, nx.p)}">Weiter: ${nx.a.short}${nx.p.k ? " " + nx.p.k : ""} →</a>
+    <button type="button" class="btn" data-lg="random">🎲 Zufällige Teilaufgabe</button>
+    <a class="btn" href="${a.base}/${teilId(a, p)}">Ausführliche Lösung</a></div></div>`;
+  if(!LG.reveal) end.firstElementChild.scrollIntoView({ block:"nearest" });
+}
+function lgReset(){
+  const sheet = document.getElementById("lgSheet");
+  if(!sheet || !LG) return;
+  sheet.querySelectorAll(".lgl").forEach(x => x.remove());
+  Object.assign(LG, { i:0, errs:0, miss:[], done:false, reveal:false, lock:false });
+  sheet.insertAdjacentHTML("beforeend", lgLine("Z", LG.P.ziel, null));
+  lgSet(sheet.lastElementChild, LG.P.ziel);
+  document.getElementById("lgEnd").innerHTML = "";
+  lgAsk(); lgBar(); lgDrawRefs();
+}
+function lgPick(o, btn){
+  const g = LG, i0 = g.i, s = g.P.schritte[i0];
+  if(o === 0){
+    g.lock = true; btn.classList.add("ok");
+    document.querySelectorAll("#lgCard .lgo").forEach(x => { x.disabled = true; });
+    setTimeout(() => {
+      if(LG !== g || g.i !== i0 || g.done) return;
+      lgWrite(i0); g.i++;
+      if(g.i >= g.P.schritte.length) lgFinish(); else { lgAsk(); const c = document.querySelector("#lgCard .lgcard"); if(c) c.scrollIntoView({ block:"nearest" }); }
+      lgBar(); lgDrawRefs();
+    }, 340);
+  } else {
+    btn.classList.add("no"); btn.disabled = true;
+    g.errs++; if(!g.miss.includes(i0)) g.miss.push(i0);
+    btn.parentNode.insertAdjacentHTML("beforeend", `<div class="lgwhy"><b>✗ Falsch.</b> ${s.x[o - 1][1]}</div>`);
+    typeset(btn.parentNode.lastElementChild);
+    if(LG_STRICT){
+      g.lock = true;
+      document.querySelectorAll("#lgCard .lgo").forEach(x => { x.disabled = true; });
+      document.querySelector("#lgCard .lgcard").insertAdjacentHTML("beforeend", `<div class="lgstrict"><span><b>Streng-Modus:</b> ein Fehlklick — zurück auf Anfang.</span><button type="button" class="btn sm" data-lg="restart">↺ Von vorn</button></div>`);
+    }
+    lgBar();
+  }
+}
+function lgRandom(){
+  if(!LERN_LIST.length) return;
+  let k; do { k = Math.floor(Math.random() * LERN_LIST.length); } while(LERN_LIST.length > 1 && LG && k === LG.idx);
+  const h = lernHref(LERN_LIST[k].a, LERN_LIST[k].p);
+  if(location.hash === h) lgReset(); else location.hash = h;
+}
+app.addEventListener("click", e => {
+  const o = e.target.closest(".lgo");
+  if(o){ if(LG && !LG.done && !LG.lock && !o.disabled) lgPick(+o.dataset.o, o); return; }
+  const b = e.target.closest("[data-lg]");
+  if(!b) return;
+  const act = b.dataset.lg;
+  if(act === "random") lgRandom();
+  else if(!LG) return;
+  else if(act === "rev") lgRev(b);
+  else if(act === "restart"){ lgReset(); document.getElementById("lgSheet").scrollIntoView({ block:"nearest" }); }
+  else if(act === "reveal"){
+    if(LG.done) return;
+    for(let i = LG.i; i < LG.P.schritte.length; i++) lgWrite(i, true);
+    LG.i = LG.P.schritte.length; LG.reveal = true;
+    lgFinish(); lgBar(); lgDrawRefs();
+  }
+});
+app.addEventListener("change", e => { if(e.target.id === "lgStrict") LG_STRICT = e.target.checked; });
+function lgRev(btn){                                                /* „?“ an einer Zeile: Frage mit allen vier Antworten und Begründungen (erst beim Öffnen gefüllt) */
+  const l = btn.closest(".lgl"), box = l.querySelector(".lgrb"), s = LG.P.schritte[+l.dataset.n - 1];
+  if(!box.childElementCount){
+    box.innerHTML = `<div class="rq">${s.f}</div><ul><li class="ok">${s.r}</li>${s.x.map(x => `<li>${x[0]}<span class="why">${x[1]}</span></li>`).join("")}</ul>`;
+    typeset(box);
+  }
+  box.hidden = !box.hidden;
+  btn.setAttribute("aria-expanded", String(!box.hidden));
+}
+app.addEventListener("mouseover", e => {                            /* Zeile unter der Maus: ihre Pfeile und die verbundenen Zeilen hervorheben */
+  const sheet = document.getElementById("lgSheet");
+  if(!sheet) return;
+  const l = e.target.closest ? e.target.closest(".lgl") : null, n = l && sheet.contains(l) ? l.dataset.n : null;
+  if(sheet.dataset.hl === String(n)) return;
+  sheet.dataset.hl = String(n);
+  sheet.querySelectorAll(".hl").forEach(x => x.classList.remove("hl"));
+  if(n == null) return;
+  sheet.querySelectorAll("svg.lgrefs g").forEach(g => {
+    if(g.dataset.from !== n && g.dataset.to !== n) return;
+    g.classList.add("hl");
+    const other = sheet.querySelector(`.lgl[data-n="${g.dataset.from === n ? g.dataset.to : g.dataset.from}"]`);
+    if(other) other.classList.add("hl");
+  });
+});
+document.addEventListener("keydown", e => {                         /* Tasten 1–4 wählen die Antwort */
+  if(!LG || LG.done || LG.lock || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "")) return;
+  const j = "1234".indexOf(e.key);
+  if(j < 0) return;
+  const btn = document.querySelectorAll("#lgCard .lgo")[j];
+  if(btn && !btn.disabled){ e.preventDefault(); btn.click(); }
+});
+const lgLegend = () => `<div class="lgleg">${TYPEN.map(t => `<span><i style="--c:${t.col}"></i>${STY[t.key] === "Regel" ? "Rechentrick" : STY[t.key] === "Technik" ? "Beweistechnik" : STY[t.key]}</span>`).join("")}
+  <span>↲ Pfeil am Rand: Die Zeile greift auf eine frühere zurück.</span></div>`;
+function renderLernHub(){
+  LG = null;
+  const n = LERN_LIST.reduce((k, x) => k + x.P.schritte.length, 0);
+  let h = crumbs([["#/","Übersicht"],[null,"Durchklicken"]]);
+  h += `<div class="titlebar te"><div class="ic">▶</div><h1>Durchklicken <span class="h1sub">— Lösungen Schritt für Schritt auswendig lernen</span></h1>
+      <span class="pill">${LERN_LIST.length} Teilaufgaben · ${n} Schritte</span></div>
+    <p class="lead">Im Testat kommen die Aufgaben so dran wie in der Hausübung. Hier baust du jede Lösung Zeile für Zeile selbst zusammen: Zu jedem Schritt stehen
+      <b>vier Antworten</b> zur Wahl, die sich oft nur in einem Detail unterscheiden. Die richtige wird in den Aufschrieb geschrieben; bei einer falschen steht da,
+      <b>warum</b> sie falsch ist. Gespeichert wird nichts — einfach so oft durchklicken, bis es ohne Fehlklick klappt. Im Streng-Modus heißt ein Fehlklick: von vorn.</p>`;
+  if(!LERN_LIST.length){ app.innerHTML = h + `<div class="note">Noch keine Fragen vorhanden.</div>`; typeset(app); return; }
+  h += `<div class="lgtop"><a class="btn" href="${lernHref(LERN_LIST[0].a, LERN_LIST[0].p)}">▶ Von vorn, der Reihe nach</a>
+      <button type="button" class="btn" data-lg="random">🎲 Zufällige Teilaufgabe</button></div>` + lgLegend() + `<div class="lhub">`;
+  for(const t of TESTATE){
+    const bl = (t.blaetter || []).filter(b => b.aufgaben.some(a => LERN[a.id]));
+    if(!bl.length) continue;
+    h += `<h2>${t.title} <small>${t.sub} · ${t.datum}</small></h2>`;
+    for(const b of bl) for(const a of b.aufgaben){
+      const ps = a.teile.filter(p => lernData(a, p));
+      if(!ps.length) continue;
+      h += `<div class="lrow"><span class="tnum">${a.lab}</span><span class="lt">${a.t}${a.u ? `<small>${esc(a.u)}</small>` : ""}</span>
+        <span class="lparts">${ps.map(p => `<a class="lpart" href="${lernHref(a, p)}" title="${esc(String(p.t || a.t).replace(/\\[()]/g, ""))}">▶ ${p.k || "Lösung"}<small>${lernData(a, p).schritte.length}</small></a>`).join("")}</span></div>`;
+    }
+  }
+  const vc = { g:0, v:0, u:0 };
+  Object.keys(LERN).forEach(k => { vc[vstatus("l:" + k)]++; });
+  h += `</div><p class="vfoot">Prüfstand der Fragen: ${vc.v} ✓ verifiziert · ${vc.g} ✓✓ generalgeprüft · ${vc.u} ? ungeprüft/geändert. Die kleine Zahl an jedem Feld ist die Zahl der Schritte.</p>`;
+  app.innerHTML = h;
+  typeset(app);
+}
+function renderLernen(id, key){
+  if(LG && LG.ro) LG.ro.disconnect();
+  const idx = LERN_LIST.findIndex(x => x.a.id === id && lernKey(x.p) === (key || "l"));
+  if(idx < 0){ renderLernHub(); return; }
+  const { a, p, P } = LERN_LIST[idx], t = TESTATE.find(x => x.n === a.testat);
+  LG = { idx, a, p, P, i:0, errs:0, miss:[], done:false, reveal:false, lock:false, order:[] };
+  const hint = x => x ? `<div class="hint"><b>Hinweis:</b> ${x}</div>` : "";
+  let h = crumbs([["#/","Übersicht"], t ? [`#/testat/${t.n}`, t.title] : [`#/hu/${a.hu}`, `Hausübung ${a.hu}`], ["#/lernen","Durchklicken"], [null, a.lab + (p.k ? " " + p.k : "")]]);
+  h += `<div class="lg">
+    <div class="titlebar te"><div class="ic">▶</div><h1>${a.lab}${p.k ? " " + p.k : ""} <span class="h1sub">— ${p.t || a.t}</span></h1>
+      <span class="pill">${p.p != null ? p.p + " P · " : ""}${P.schritte.length} Schritte</span></div>
+    <details class="lgtask" open><summary>Aufgabe im Wortlaut des Blattes</summary><section class="tq">${a.geg ? `<p class="geg">${a.geg}</p>` : ""}
+      <div class="qt">${p.k ? `<b>${p.k}</b> ` : ""}${p.auf}</div>${hint(p.hinweis)}${hint(a.hinweis)}</section></details>
+    <div class="lgbar"><span id="lgProg" style="display:contents"></span>
+      <label class="lgsw" title="Ein Fehlklick setzt die Teilaufgabe auf Anfang zurück"><input type="checkbox" id="lgStrict"${LG_STRICT ? " checked" : ""}> Streng: ein Fehlklick = von vorn</label>
+      <button type="button" class="btn sm" data-lg="restart">↺ Neu starten</button>
+      <button type="button" class="btn sm" data-lg="reveal" title="Alle Zeilen ohne Fragen anzeigen">Aufschrieb ganz zeigen</button></div>` + lgLegend() + `
+    <div class="lgsheet" id="lgSheet"><svg class="lgrefs" aria-hidden="true"></svg></div>
+    <div id="lgCard"></div>
+    <div id="lgEnd"></div>
+    <p class="vfoot">Weg: ${LQUELLE[P.quelle] || P.quelle}${P.qnote ? " — " + P.qnote : ""} · <a href="${a.base}/${teilId(a, p)}">ausführliche Lösung mit Erklärungen</a> ${vbadge("l:" + a.id)}</p>
+  </div>`;
+  app.innerHTML = h;
+  typeset(app.querySelector(".lg"));
+  lgReset();
+  if(window.ResizeObserver){ LG.ro = new ResizeObserver(() => lgDrawRefs()); LG.ro.observe(document.getElementById("lgSheet")); }
+}
+
 /* ---------- Router ---------- */
 let VIEW = null;
 function route(){
@@ -2943,6 +3304,9 @@ function route(){
   /* Seiten mit Sprungmarken: #/testat/1/a-h1a2 · #/testat/1/w-<werkzeug> · #/bereich/uebung/hu-4 · #/vu/3/a-v3a1 · #/stoff/B4/w-supchar */
   if(["testat","bereich","vu","stoff","hu"].includes(p[0])){ view = p[0] + "/" + (p[1]||""); anchor = p[2] || null; }
   if(p[0] === "fehler"){ view = "fehler"; anchor = p[1] || null; }                            /* #/fehler/r-<regel> */
+  if(p[0] === "lernen"){ view = hash; }                                                       /* #/lernen · #/lernen/h4a3/a — jede Teilaufgabe ist eine eigene Ansicht */
+  if(LG && LG.ro) LG.ro.disconnect();
+  LG = null;
   if(view===VIEW && anchor){ scrollToAnchor(anchor); return; }
   VIEW = view;
   app.classList.remove("recall");
@@ -2955,6 +3319,7 @@ function route(){
   else if(p[0]==="stoff") renderSkript(p[1]);
   else if(p[0]==="notizen") renderNotizen();
   else if(p[0]==="fehler") renderFehler();
+  else if(p[0]==="lernen") renderLernen(p[1], p[2]);
   else renderHome();
   if(anchor) setTimeout(() => scrollToAnchor(anchor), 30); else window.scrollTo(0,0);
 }
@@ -2964,6 +3329,7 @@ window.addEventListener("hashchange", route);
 const SEARCH_IX = [];
 BEREICHE.forEach(b => SEARCH_IX.push({ label:b.title, tag:"Bereich", href:`#/bereich/${b.key}` }));
 SEARCH_IX.push({ label:"Design-Notizen", tag:"offene Layout-Wünsche", href:"#/notizen" });
+if(LERN_LIST.length) SEARCH_IX.push({ label:"Durchklicken (Lernspiel)", tag:"Lösungen Schritt für Schritt auswendig lernen", href:"#/lernen" });
 if(FB_KEYS.length){
   SEARCH_IX.push({ label:"Fehleranalyse", tag:"Korrektur · was dem Korrektor wichtig ist", href:"#/fehler" });
   FB.regeln.forEach(r => SEARCH_IX.push({ label:r.t, tag:"Fehleranalyse · Regel", href:`#/fehler/r-${r.k}` }));
