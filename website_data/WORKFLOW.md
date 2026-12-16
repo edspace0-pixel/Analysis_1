@@ -25,6 +25,9 @@
 2. **Nur diese** prüfen (gezielt; Aufwand passend zur Änderung: Tippfehler = selbst gegenlesen, neue Lösung = unabhängig prüfen).
 3. `verifStamp("v", [ids])` → neue `VERIF`-Zeile in index.html einsetzen, `VERIF_META.v` auf das Datum setzen.
 4. **Generalprüfung** (nur wenn der Nutzer sie ansagt): alles prüfen, dann `verifStamp("g")`, `VERIF_META.g` setzen.
+5. **Commit und Push (Nutzer am 2026-12-16):** Ist ein in sich funktionierender Baustein fertig und geprüft, sofort committen und
+   `git push origin main` — ohne Rückfrage, auch mitten in einem längeren Lauf, nicht erst am Ende. Halbfertiges nicht pushen,
+   kein Force-Push (Einzelheiten: Abschnitt 5, „Git“).
 
 ### Skript (wächst im Semester)
 `py -I website_data/skript_stand.py` zeigt **nur Seitennummern und neue Überschriften**, die seit dem gespeicherten Stand
@@ -361,7 +364,8 @@ Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.cla
   239 Fragen), Ordner `lern/` mit Quelldateien, Anleitungen und Prüfwerkzeug; Knöpfe „▶ Durchklicken“ an Aufgaben, Teilaufgaben,
   Testat-2-Seite und Startseite; Kasten „Durchklicken zeigt einen anderen Weg“ an der ausführlichen Lösung (`abw`). Fragen von 8
   Autoren geschrieben und von 8 unabhängigen Prüfern gegengeprüft (erst blind gelöst). Abgabe Hausübung 8 verlinkt. Neue Regeln:
-  Committen erlaubt, Rangfolge der Lösungswege (Abschnitt 5).
+  Committen erlaubt, Rangfolge der Lösungswege (Abschnitt 5). Später am selben Tag erweitert: jeder fertige Baustein wird direkt
+  committet **und gepusht** (Abschnitt 0, Schritt 5); ausführliche Lösungen erst nach Testat 2 angleichen (Abschnitt 8).
 
 ## 8. Nächste Schritte (Vorschlag)
 1. Hausübung 9–11 einpflegen, sobald die Blätter da sind (`HU_8_11`, `hu811.js`, `UE_INFO`); neue Korrekturen (Hausübung 6 ff.,
