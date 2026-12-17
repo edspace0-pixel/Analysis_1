@@ -40,7 +40,17 @@
     if(!["ml","tafel","fb","eigen"].includes(P.quelle)) E.push("FEHLER: " + wk + ": quelle muss \"ml\", \"tafel\", \"fb\" oder \"eigen\" sein");
     if(P.qnote != null) text(P.qnote, wk + " qnote", { max:260 });
     if(P.abw != null) text(P.abw, wk + " abw", { max:300 });
-    Object.keys(P).filter(x => !["quelle","qnote","abw","ziel","schritte"].includes(x)).forEach(x => E.push("FEHLER: " + wk + ": unbekanntes Feld " + x));
+    Object.keys(P).filter(x => !["quelle","qnote","abw","vor","ziel","schritte"].includes(x)).forEach(x => E.push("FEHLER: " + wk + ": unbekanntes Feld " + x));
+    if(P.vor != null){
+      if(!Array.isArray(P.vor) || !P.vor.length || P.vor.length > 5) E.push("FEHLER: " + wk + ": vor muss eine Liste mit 1 bis 5 Eintraegen sein");
+      else P.vor.forEach((v, j) => {
+        text(v, wk + " vor[" + j + "]", { max:200 });
+        if(typeof v === "string" && !/\\\(|\\\[/.test(v)) E.push("FEHLER: " + wk + " vor[" + j + "]: muss eine Formel enthalten");
+        const words = typeof v === "string" ? v.replace(/\\\(([^]*?)\\\)|\\\[([^]*?)\\\]/g, " ").trim() : "";
+        if(words.split(/\s+/).filter(Boolean).length > 4) W.push("WARNUNG: " + wk + " vor[" + j + "]: Text ausserhalb der Formel — vor soll ohne Erklaerung auskommen");
+      });
+    }
+    const hasG = Array.isArray(P.vor) && P.vor.length > 0;
     text(P.ziel, wk + " ziel", { max:520 });
     const S = P.schritte;
     if(!Array.isArray(S) || !S.length){ E.push("FEHLER: " + wk + ": schritte fehlt"); continue; }
@@ -71,7 +81,7 @@
         if(mx > 60 && mx > mn * 2.6) W.push("WARNUNG: " + w + ": Optionen sehr unterschiedlich lang (" + len.join("/") + ") — die Laenge darf die Antwort nicht verraten");
       }
       if(s.w != null){ if(!Array.isArray(s.w)) E.push("FEHLER: " + w + ": w muss eine Liste sein"); else s.w.forEach(t => { if(!window.TOOLKEYS[t]) E.push("FEHLER: " + w + ": unbekanntes Werkzeug \"" + t + "\" (siehe werkzeuge.txt)"); }); }
-      if(s.ref != null){ if(!Array.isArray(s.ref)) E.push("FEHLER: " + w + ": ref muss eine Liste sein"); else s.ref.forEach(r => { if(!(r === "Z" || (Number.isInteger(r) && r >= 1 && r <= i))) E.push("FEHLER: " + w + ": ref " + JSON.stringify(r) + " ungueltig (erlaubt: \"Z\" oder Nummer einer FRUEHEREN Frage, hier 1 bis " + i + ")"); }); }
+      if(s.ref != null){ if(!Array.isArray(s.ref)) E.push("FEHLER: " + w + ": ref muss eine Liste sein"); else s.ref.forEach(r => { if(!(r === "Z" || (r === "G" && hasG) || (Number.isInteger(r) && r >= 1 && r <= i))) E.push("FEHLER: " + w + ": ref " + JSON.stringify(r) + " ungueltig (erlaubt: \"Z\", \"G\" nur mit vor, oder Nummer einer FRUEHEREN Frage, hier 1 bis " + i + ")"); }); }
       if(s.tag != null && !["IA","IV","IS"].includes(s.tag)) E.push("FEHLER: " + w + ": tag nur IA | IV | IS");
       const cited = (String(s.s).match(/\((\d+)\)/g) || []).map(c => +c.slice(1, -1)).filter(n => n > i);
       if(cited.length) W.push("WARNUNG: " + w + ": s zitiert (" + cited.join("), (") + "), das ist keine fruehere Zeile");

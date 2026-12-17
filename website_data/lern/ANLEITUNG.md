@@ -65,7 +65,15 @@ window.LERN["h4a3"] = {
 - `abw` (optional, ein Satz): nur wenn der Weg des Spiels sich von der ausführlichen Lösung der Seite (`hu47.js`) merklich
   unterscheidet — was dort anders ist (anderes Beispiel, andere Abschätzung, anderer Aufbau). Die Seite zeigt den Satz im Spiel
   und an der ausführlichen Lösung. Siehe `PRUEFEN.md`, Abschnitt 5.
-- `ziel`: steht von Anfang an im Aufschrieb: Voraussetzung und Behauptung bzw. „Gegeben / Gesucht“, knapp, in den Bezeichnungen des Blatts.
+- `vor` (optional, neu am 2026-12-17): Liste (1–5) der Ergebnisse **früherer Teilaufgaben derselben Aufgabe**, die man in diesem
+  Teil benutzen kann — vor allem die, die der Aufschrieb wirklich benutzt. Dazu darf ein Ergebnis kommen, das der Text der
+  Teilaufgabe ausdrücklich zu benutzen sagt (z. B. „Ungleichung aus Hausübung 2, Aufgabe 3“), in seinen eigenen Bezeichnungen.
+  **Ohne Erklärung**, nur die Formel; die Quelle steht über dem Relationszeichen:
+  `R\`\(x_n\overset{(a)}{>}0\ \ (n\in\mathbb N)\)\``, `R\`\(x_{n+1}\overset{(d)}{\le}x_n\)\``,
+  `R\`\(\prod_{i=1}^k z_i\overset{\text{HÜ 2.3}}{\le}\Big(\frac1k\sum_{i=1}^k z_i\Big)^k\ \ (z_i\ge0)\)\``.
+  Die Seite zeigt `vor` im Feld „Gegeben“ unter dem Vorspann des Blatts (`geg` der Aufgabe, den nicht wiederholen).
+- `ziel`: Voraussetzung und Behauptung bzw. „Gegeben / Gesucht“, knapp, in den Bezeichnungen des Blatts. Steht neben der
+  Teilaufgabe; nichts wiederholen, was schon in `vor` steht (kein „Erlaubt: Teil (a) …“ mehr).
 - `schritte`: die Fragen in der Reihenfolge des Aufschriebs. Je Frage:
   - `art`: `"weg"` (welcher Ansatz / welcher Schritt kommt jetzt) · `"zeile"` (wie lautet die Zeile genau) ·
     `"grund"` (welche Begründung, welcher Satz, welche Voraussetzung) · `"form"` (Form des Aufschriebs, auf die der Korrektor achtet)
@@ -74,8 +82,8 @@ window.LERN["h4a3"] = {
   - `x`: genau drei falsche Antworten, jede als `[Antwort, Begründung warum falsch]`.
   - `s`: die Zeile, die nach der richtigen Wahl im Aufschrieb erscheint — so, wie man sie im Testat hinschreibt.
   - `w` (optional): 0–2 Werkzeug-Schlüssel, die in dieser Zeile wirklich benutzt werden. Das erste bestimmt die Farbe der Zeile.
-  - `ref` (optional): Zeilen, auf die diese Zeile zurückgreift: Nummern **früherer** Fragen (1 = erste Frage) oder `"Z"` für die
-    Ziel-/Voraussetzungszeile. Daraus zeichnet die Seite Pfeile am Rand. Nur echte Rückgriffe, höchstens zwei je Zeile.
+  - `ref` (optional): Zeilen, auf die diese Zeile zurückgreift: Nummern **früherer** Fragen (1 = erste Frage), `"Z"` für das
+    Ziel-Feld oder `"G"` für das Feld „Gegeben“ (nur wenn `vor` gesetzt ist: Rückgriff auf ein Ergebnis aus `vor`). Daraus zeichnet die Seite Pfeile am Rand. Nur echte Rückgriffe, höchstens zwei je Zeile.
     Im Text darf man die Zeile als „(2)“ zitieren, z. B. „nach (2)“. Die Nummer einer Zeile ist ihre Position.
   - `tag` (optional): `"IA"`, `"IV"`, `"IS"` bei Induktionen.
   - `m` (optional, sparsam): ein Merksatz, der nach der richtigen Wahl erscheint (was man sich an dieser Stelle einprägen soll).
@@ -103,6 +111,10 @@ window.LERN["h4a3"] = {
    Wie lautet der Schlusssatz? Formfragen (`art:"form"`) überall dort, wo der Korrektor Punkte abgezogen hat oder abziehen würde
    (Aussage \(A(n)\) benennen, IV „für ein beliebiges, festes \(n\)“, jede Variable einführen, „Zu zeigen“, Antwortsatz).
 7. Bezeichnungen wie auf dem Blatt. Eigene Formulierungen; keine Nummern aus dem Skript (außer sie stehen in der Aufgabe selbst).
+8. **Keine Hilfsnamen aus dem Nichts** (Wunsch des Nutzers, 2026-12-17). Wird ein Satz oder eine Ungleichung angewandt, dann in
+   dessen eigenen Bezeichnungen einsetzen („AM-GM mit \(k=2\), \(z_1:=x_n\), \(z_2:=\frac a{x_n}\)“), statt vorher neue Namen wie
+   \(u,v\) einzuführen, die nirgends herkommen. Neue Namen nur, wo sie den Aufschrieb wirklich kürzer machen oder so in
+   Musterlösung/Tafel stehen.
 
 ## Schreibregeln (sonst bricht die Seite)
 - Texte stehen in `R\`…\`` (String.raw): **kein Backtick** im Text, **nie `$` direkt vor `{`**.

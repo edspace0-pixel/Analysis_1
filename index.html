@@ -721,28 +721,43 @@ a.fbpg:hover{border-color:var(--fbc)}
 @media (max-width:640px){ .fbq,.fbr{grid-template-columns:1fr; gap:0} .fbbar{grid-template-columns:110px minmax(0,1fr) 28px} }
 
 /* ===================== LERNSPIEL „Durchklicken“ (#/lernen) =====================
-   Aufschrieb = Blatt mit Zeilen (.lgl): links Nummer + Marke, Mitte die Zeile, rechts die Werkzeuge; linke Kante in der Farbe der
-   Werkzeug-Kategorie. Im rechten Rand (.lgsheet padding-right) laufen die Rückverweis-Pfeile (svg.lgrefs). */
-.lg{max-width:1060px}
-.lgtask{margin:0 0 4px}
-.lgtask>summary{cursor:pointer; font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--muted); padding:2px 0 6px}
-.lgbar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 8px; font-size:.9em}
+   Aufbau (mittig, schmal, ruhig): Kopf · Einstellungen · Gegeben (Vorspann des Blatts + Ergebnisse früherer Teile, data-n="G") ·
+   Teilaufgabe | Ziel (data-n="Z"; nebeneinander, wenn es ohne Gedränge passt — entscheidet lgFit) · Aufschrieb (Zeilen .lgl) ·
+   Frage mit vier Antworten im 2×2-Raster (untereinander, wenn es nicht passt) · Fußzeile.
+   Aufschrieb-Zeile: links Nummer + Marke, Mitte die Zeile, rechts die Werkzeuge; linke Kante in der Farbe der Werkzeug-Kategorie.
+   Im rechten Rand von #lgSheet (padding-right) laufen die Rückverweis-Pfeile (svg.lgrefs). */
+.lg{max-width:960px; margin:0 auto; font-size:1.06em}
+.lg .crumbs{margin-bottom:12px}
+.lghead{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:0 0 12px}
+.lghead h1{font-size:1.32em; margin:0; white-space:nowrap}
+.lghead .sub{color:var(--muted)}
+.lghead .pts{margin-left:auto; font-size:.8em; color:var(--muted); white-space:nowrap}
+.lgbar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:8px 12px; border:1px solid var(--line); background:var(--panel); font-size:.84em; margin:0 0 20px}
 .lgdots{display:flex; gap:4px; align-items:center}
 .lgdots i{width:16px; height:7px; background:var(--line); display:block}
 .lgdots i.d{background:var(--te)} .lgdots i.e{background:var(--s4)} .lgdots i.c{outline:1.5px solid var(--ink); outline-offset:1px}
 .lgcnt{font-weight:700}
 .lgerr{color:var(--muted)} .lgerr.has{color:#dc2626; font-weight:700}
 .lgsw{display:inline-flex; align-items:center; gap:6px; color:var(--muted); cursor:pointer; margin-left:auto}
-.lgleg{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.8em; color:var(--muted); margin:0 0 8px}
-.lgleg i{display:inline-block; width:10px; height:10px; background:var(--c); margin-right:5px; vertical-align:-1px}
-.lgsheet{position:relative; background:var(--panel); border:1px solid var(--line); padding:0 54px 0 0; min-height:56px}
-svg.lgrefs{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:visible}
-.lgl{display:grid; grid-template-columns:48px minmax(0,1fr) auto; gap:2px 12px; align-items:start; padding:10px 16px 10px 0; border-left:4px solid var(--c, var(--line)); border-top:1px solid var(--line)}
-.lgsheet>.lgl:first-of-type{border-top:0}
-.lgl.lgz{background:var(--bg)}
+.lgsheet{position:relative; display:grid; gap:14px; padding:0 54px 0 0}
+svg.lgrefs{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:1}
+.lgbox{background:var(--panel); border:1px solid var(--line); padding:10px 16px 13px; min-width:0}
+.lglab{display:block; font:800 10.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin:0 0 5px}
+.lgtx{min-width:0; overflow-x:auto; overflow-y:hidden; line-height:1.75}
+.lgtx .katex-display{margin:.45em 0}
+.lggeg .lgvor{display:flex; flex-wrap:wrap; gap:6px 30px; line-height:1.8}
+.lggeg .lgtx + .lgvor{margin-top:8px; padding-top:8px; border-top:1px dashed var(--line)}
+.lgvor>span{min-width:0; max-width:100%; overflow-x:auto; overflow-y:hidden}
+.lgpair{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px}
+.lgpair.one{grid-template-columns:minmax(0,1fr)}
+.lgziel{border-left:3px solid var(--te)}
+.lgbox .hint{margin-top:8px}
+.lglines{background:var(--panel); border:1px solid var(--line)}
+.lglines:empty{display:none}
+.lgl{display:grid; grid-template-columns:48px minmax(0,1fr) auto; gap:2px 12px; align-items:start; padding:12px 16px 12px 0; border-left:4px solid var(--c, var(--line)); border-top:1px solid var(--line)}
+.lglines>.lgl:first-child{border-top:0}
 .lgn{text-align:center; font-size:.78em; font-weight:800; color:var(--muted); line-height:1.35; padding-top:4px}
 .lgn>b{display:block; font-size:1.2em; color:var(--ink)}
-.lgn .zl{font-size:.82em; letter-spacing:.6px; text-transform:uppercase}
 .lgn .b{margin:3px 0 0}
 .lgn .sy{display:block; margin-top:3px; color:var(--c); font-size:1.12em; white-space:nowrap}
 .lgt{min-width:0; overflow-x:auto; overflow-y:hidden; line-height:1.85; padding:1px 0 2px}
@@ -762,37 +777,45 @@ svg.lgrefs{position:absolute; left:0; top:0; width:100%; height:100%; pointer-ev
 .lgrb li .why{display:block; color:var(--muted)}
 .lgl.new{animation:lgIn .5s ease-out}
 @keyframes lgIn{from{background:color-mix(in srgb, var(--te) 24%, var(--panel)); opacity:.25} to{background:transparent; opacity:1}}
-.lgl.hl{background:color-mix(in srgb, var(--accent) 9%, var(--panel))}
+.lgl.hl,.lgbox.hl{background:color-mix(in srgb, var(--accent) 9%, var(--panel))}
 .lgrefs path{fill:none; stroke:var(--muted); stroke-width:1.5; opacity:.7}
 .lgrefs polygon,.lgrefs circle{fill:var(--muted); opacity:.8}
 .lgrefs g.hl path{stroke:var(--accent); opacity:1; stroke-width:2.2}
 .lgrefs g.hl polygon,.lgrefs g.hl circle{fill:var(--accent); opacity:1}
-.lgcard{margin-top:12px; border:1px solid var(--line); border-left:4px solid var(--accent); background:var(--panel); padding:12px 16px 14px; scroll-margin:96px 0 24px}
-.lgqh{display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; font-size:.8em; color:var(--muted); margin-bottom:5px}
-.lgart{font-weight:800; letter-spacing:.7px; text-transform:uppercase; font-size:.86em; color:var(--ink); border:1.5px solid var(--ink); padding:0 7px}
-.lgf{font-weight:700; font-size:1.04em; margin:2px 0 10px}
-.lgopts{display:grid; gap:8px}
-.lgo{display:grid; grid-template-columns:26px minmax(0,1fr); gap:10px; align-items:start; text-align:left; width:100%; background:var(--bg); color:var(--ink);
-  border:1.5px solid var(--line); padding:9px 12px; line-height:1.75; font-size:inherit}
-.lgo:hover:not(:disabled){border-color:var(--accent); background:color-mix(in srgb, var(--accent) 7%, var(--panel))}
+.lgcard{margin:22px 54px 0 0; scroll-margin:96px 0 24px}
+.lgqh{display:flex; align-items:center; gap:8px; margin:0 0 6px}
+.lgart{font:800 10.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); padding:0 6px}
+.lgf{font-weight:700; font-size:1.1em; line-height:1.55; margin:0 0 14px}
+.lgopts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.lgopts.one{grid-template-columns:minmax(0,1fr)}
+.lgo{display:flex; flex-direction:column; align-items:stretch; gap:6px; text-align:left; width:100%; min-width:0; min-height:96px; background:var(--panel); color:var(--ink);
+  border:1.5px solid var(--line); padding:10px 16px 14px; line-height:1.7; font-size:inherit}
+.lgopts.one .lgo{min-height:0}
+.lgo:hover:not(:disabled){border-color:var(--accent); background:color-mix(in srgb, var(--accent) 6%, var(--panel))}
 .lgo:disabled{cursor:default}
-.lgo .lgk{font-weight:800; font-size:.78em; color:var(--muted); border:1.5px solid var(--line); width:24px; height:24px; display:grid; place-items:center; margin-top:3px}
-.lgo .lgot{min-width:0; overflow-x:auto; overflow-y:hidden; padding:1px 0}
+.lgo .lgk{font:700 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--muted)}
+.lgo .lgot{display:block; min-width:0; overflow-x:auto; overflow-y:hidden; padding:1px 0}
 .lgo .katex-display{margin:.3em 0; text-align:left} .lgo .katex-display>.katex{text-align:left}
-.lgo.no{border-color:#dc2626; background:color-mix(in srgb, #dc2626 7%, var(--panel))}
-.lgo.no .lgk{border-color:#dc2626; color:#dc2626}
+.lgo.no{border-color:#dc2626; background:color-mix(in srgb, #dc2626 6%, var(--panel))}
+.lgo.no .lgk{color:#dc2626}
 .lgo.ok{border-color:var(--te); background:color-mix(in srgb, var(--te) 14%, var(--panel))}
-.lgo.ok .lgk{border-color:var(--te); color:var(--te)}
-.lgwhy{margin:0 0 2px; padding:7px 12px; border:1.5px solid #dc2626; border-top:0; background:var(--panel); font-size:.94em; line-height:1.65}
+.lgo.ok .lgk{color:var(--te)}
+.lgwhy{display:block; min-width:0; overflow-x:auto; overflow-y:hidden; margin-top:2px; padding-top:8px; border-top:1px dashed #dc2626; font-size:.92em; line-height:1.6}
 .lgwhy>b:first-child{color:#dc2626}
-.lgstrict{margin-top:10px; padding:8px 12px; background:var(--g4-soft); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center}
-.lgend{margin-top:14px; border:1px solid var(--line); border-left:4px solid var(--te); background:color-mix(in srgb, var(--te) 6%, var(--panel)); padding:14px 18px 16px; scroll-margin:96px 0 24px}
+.lgstrict{margin-top:12px; padding:8px 12px; background:var(--g4-soft); display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center}
+.lgend{margin:22px 54px 0 0; border:1px solid var(--line); border-left:4px solid var(--te); background:color-mix(in srgb, var(--te) 6%, var(--panel)); padding:14px 18px 16px; scroll-margin:96px 0 24px}
 .lgend h3{margin:2px 0 4px; font-size:1.15em}
 .lgend p{margin:4px 0}
 .lgstars{font-size:1.6em; letter-spacing:5px; color:var(--s4); line-height:1.2}
 .lgend .row{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
 .lgend .btn,.lgtop .btn{text-decoration:none}
+.lgfoot{margin:30px 54px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:.78em; color:var(--muted); display:grid; gap:6px}
+.lgfoot p{margin:0}
+.lgleg{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.8em; color:var(--muted); margin:0 0 8px}
+.lgfoot .lgleg{font-size:1em; margin:0}
+.lgleg i{display:inline-block; width:10px; height:10px; background:var(--c); margin-right:5px; vertical-align:-1px}
 .lgtop{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 14px}
+.lhw{max-width:1060px; margin:0 auto}
 .lhub{display:grid; gap:8px; max-width:1060px}
 .lhub h2{margin:22px 0 2px; font-size:1.2em}
 .lhub h2 small{font-weight:500; color:var(--muted); font-size:.75em; margin-left:6px}
@@ -811,11 +834,15 @@ svg.lgrefs{position:absolute; left:0; top:0; width:100%; height:100%; pointer-ev
 .labw b{color:var(--ink)}
 a.btn{text-decoration:none; display:inline-block}
 @media (max-width:640px){
+  .lg{font-size:1em}
   .lgsheet{padding-right:30px}
+  .lgcard,.lgend,.lgfoot{margin-right:0}
+  .lgbox{padding:9px 12px 11px}
   .lgl{grid-template-columns:36px minmax(0,1fr); gap:2px 8px}
   .lgw{grid-column:2; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; max-width:none; padding-top:0}
   .lgm,.lgrb{grid-column:2}
   .lgl{padding-right:12px}
+  .lgo{padding:9px 12px 12px}
   .lrow{grid-template-columns:auto minmax(0,1fr)} .lparts{grid-column:1 / 3; justify-content:flex-start}
   .lgsw{margin-left:0}
 }
@@ -3043,9 +3070,9 @@ function renderNotizen(){
 /* =========================================================================
    LERNSPIEL „Durchklicken“ — Daten: website_data/lern47.js (window.LERN[id].teile[k], k wie bei den Aufgaben; ein Teil = "").
    Je Teil: quelle ("ml" Musterlösung · "tafel" Tafelaufschrieb · "fb" vom Korrektor bestätigter Weg · "eigen"), qnote?, abw? (ein Satz, wenn
-   der Weg von der ausführlichen Lösung abweicht — erscheint im Spiel und an der Lösung), ziel (steht von
-   Anfang an im Aufschrieb), schritte[{ art, f (Frage), r (richtig), x [[falsch, warum], ×3], s (Zeile im Aufschrieb), w? (Werkzeuge),
-   ref? (frühere Zeilen: Nummer oder "Z" → Pfeil am Rand), tag? (IA/IV/IS), m? (Merksatz) }].
+   der Weg von der ausführlichen Lösung abweicht — erscheint im Spiel und an der Lösung), vor? (Ergebnisse früherer Teile, nur Formeln,
+   Quelle über dem Relationszeichen — Feld „Gegeben“, ref "G"), ziel (Feld „Ziel“ neben der Teilaufgabe, ref "Z"), schritte[{ art, f (Frage), r (richtig), x [[falsch, warum], ×3], s (Zeile im Aufschrieb), w? (Werkzeuge),
+   ref? (frühere Zeilen: Nummer, "Z" oder "G" → Pfeil am Rand), tag? (IA/IV/IS), m? (Merksatz) }].
    Ablauf: Antworten werden bei jedem Durchgang gemischt; richtig → Zeile erscheint, nächste Frage; falsch → Begründung, Fehler zählt.
    Es wird NICHTS gespeichert (kein localStorage): Stand und Streng-Schalter leben nur, solange die Seite offen ist.
    Seiten: #/lernen (Übersicht) · #/lernen/<Aufgabe>/<teil>  (teil = a, b, … oder l bei Aufgaben mit einem Teil).
@@ -3073,8 +3100,8 @@ let LG_STRICT = false;          /* Streng-Modus (ein Fehler = von vorn) */
 function lgShuffle(n){ const a = [...Array(n).keys()]; for(let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function lgLine(n, s, x){
   const w = ((x && x.w) || []).filter(k => TOOLS[k]), c = w.length ? TYPCOL[TOOLS[w[0]].typ] : null;
-  return `<div class="lgl${n === "Z" ? " lgz" : ""}" data-n="${n}"${x && x.ref && x.ref.length ? ` data-ref="${x.ref.join(",")}"` : ""}${c ? ` style="--c:${c}"` : ""}>
-    <div class="lgn">${n === "Z" ? `<span class="zl">Ziel</span>` : `<b>${n}</b>`}${x && x.tag ? `<span class="b ${tagClass(x.tag)}">${x.tag}</span>` : ""}${w.length ? lgSym(w[0]) : ""}</div>
+  return `<div class="lgl" data-n="${n}"${x && x.ref && x.ref.length ? ` data-ref="${x.ref.join(",")}"` : ""}${c ? ` style="--c:${c}"` : ""}>
+    <div class="lgn"><b>${n}</b>${x && x.tag ? `<span class="b ${tagClass(x.tag)}">${x.tag}</span>` : ""}${w.length ? lgSym(w[0]) : ""}</div>
     <div class="lgt">${s}</div>
     <div class="lgw">${w.map(k => `<button type="button" class="wchip sm" data-w="${k}" style="--c:${TYPCOL[TOOLS[k].typ]}">${lgSym(k)}${TOOLS[k].n}</button>`).join("")}${x ? `<button type="button" class="lgqb" data-lg="rev" aria-expanded="false" title="Frage zu dieser Zeile: alle vier Antworten mit Begründung">?</button>` : ""}</div>
     ${x && x.m ? `<div class="lgm">🧠 ${x.m}</div>` : ""}
@@ -3087,7 +3114,7 @@ function lgDrawRefs(){
   if(!sheet) return;
   const svg = sheet.querySelector("svg.lgrefs"), R = sheet.getBoundingClientRect();
   const lines = [...sheet.querySelectorAll(".lgl")], byN = {};
-  lines.forEach(l => { byN[l.dataset.n] = l; });
+  sheet.querySelectorAll("[data-n]").forEach(l => { byN[l.dataset.n] = l; });
   const arr = [], outN = {}, inN = {};
   lines.forEach(l => (l.dataset.ref ? l.dataset.ref.split(",") : []).forEach(r => { if(byN[r]) arr.push({ from:r, to:l.dataset.n, s:byN[r], t:l }); }));
   arr.forEach(x => {
@@ -3119,11 +3146,26 @@ function lgAsk(){
   const S = LG.P.schritte, s = S[LG.i], card = document.getElementById("lgCard");
   LG.order = lgShuffle(4); LG.lock = false;
   const opts = [s.r].concat(s.x.map(x => x[0]));
-  card.innerHTML = `<div class="lgcard"><div class="lgqh"><span class="lgart">${LART[s.art] || "Frage"}</span>${s.tag ? `<span class="b ${tagClass(s.tag)}">${s.tag}</span>` : ""}<span>Schritt ${LG.i + 1} von ${S.length} · Taste 1–4</span></div>
+  card.innerHTML = `<div class="lgcard"><div class="lgqh"><span class="lgart">${LART[s.art] || "Frage"}</span>${s.tag ? `<span class="b ${tagClass(s.tag)}">${s.tag}</span>` : ""}</div>
     <div class="lgf">${s.f}</div>
-    <div class="lgopts">${LG.order.map((o, j) => `<div class="lgow"><button type="button" class="lgo" data-o="${o}"><span class="lgk">${j + 1}</span><span class="lgot">${opts[o]}</span></button></div>`).join("")}</div></div>`;
+    <div class="lgopts">${LG.order.map((o, j) => `<button type="button" class="lgo" data-o="${o}" title="Taste ${j + 1}"><span class="lgk">${j + 1}</span><span class="lgot">${opts[o]}</span></button>`).join("")}</div></div>`;
   typeset(card);
+  lgFit();
 }
+/* Nebeneinander nur, wenn es ohne Gedränge passt: Teilaufgabe | Ziel und die vier Antworten (2×2). Sonst untereinander. */
+function lgFit(){
+  const fit = (g, minW, maxH) => {
+    if(!g) return;
+    g.classList.remove("one");
+    const items = [...g.children];
+    if(g.clientWidth < minW || g.querySelector(".lgot, .lgtx") && [...g.querySelectorAll(".lgot, .lgtx")].some(e => e.scrollWidth > e.clientWidth + 2)
+       || (maxH && items.some(e => e.offsetHeight > maxH))) g.classList.add("one");
+  };
+  fit(document.getElementById("lgPair"), 600, 0);
+  fit(document.querySelector("#lgCard .lgopts"), 620, 340);
+}
+let lgRaf = 0;
+window.addEventListener("resize", () => { if(!LG) return; cancelAnimationFrame(lgRaf); lgRaf = requestAnimationFrame(() => { if(LG){ lgFit(); lgDrawRefs(); } }); });
 /* Zeile setzen: Formeln bleiben einzeilig (kurzer Aufschrieb); nur wenn eine Kette nicht in die Breite passt, wird sie wie in den Lösungen umgebrochen */
 function lgSet(el, s){
   typeset(el);
@@ -3131,9 +3173,9 @@ function lgSet(el, s){
   if(t.scrollWidth > t.clientWidth + 2 && vert(s) !== s){ t.innerHTML = vert(s); typeset(t); }
 }
 function lgWrite(i, quiet){
-  const sheet = document.getElementById("lgSheet");
-  sheet.insertAdjacentHTML("beforeend", lgLine(i + 1, LG.P.schritte[i].s, LG.P.schritte[i]));
-  const el = sheet.lastElementChild;
+  const box = document.getElementById("lgLines");
+  box.insertAdjacentHTML("beforeend", lgLine(i + 1, LG.P.schritte[i].s, LG.P.schritte[i]));
+  const el = box.lastElementChild;
   lgSet(el, LG.P.schritte[i].s);
   if(!quiet) el.classList.add("new");
 }
@@ -3155,12 +3197,10 @@ function lgFinish(){
   if(!LG.reveal) end.firstElementChild.scrollIntoView({ block:"nearest" });
 }
 function lgReset(){
-  const sheet = document.getElementById("lgSheet");
-  if(!sheet || !LG) return;
-  sheet.querySelectorAll(".lgl").forEach(x => x.remove());
+  const box = document.getElementById("lgLines");
+  if(!box || !LG) return;
+  box.innerHTML = "";
   Object.assign(LG, { i:0, errs:0, miss:[], done:false, reveal:false, lock:false });
-  sheet.insertAdjacentHTML("beforeend", lgLine("Z", LG.P.ziel, null));
-  lgSet(sheet.lastElementChild, LG.P.ziel);
   document.getElementById("lgEnd").innerHTML = "";
   lgAsk(); lgBar(); lgDrawRefs();
 }
@@ -3178,8 +3218,8 @@ function lgPick(o, btn){
   } else {
     btn.classList.add("no"); btn.disabled = true;
     g.errs++; if(!g.miss.includes(i0)) g.miss.push(i0);
-    btn.parentNode.insertAdjacentHTML("beforeend", `<div class="lgwhy"><b>✗ Falsch.</b> ${s.x[o - 1][1]}</div>`);
-    typeset(btn.parentNode.lastElementChild);
+    btn.insertAdjacentHTML("beforeend", `<span class="lgwhy"><b>✗ Falsch.</b> ${s.x[o - 1][1]}</span>`);
+    typeset(btn.lastElementChild);
     if(LG_STRICT){
       g.lock = true;
       document.querySelectorAll("#lgCard .lgo").forEach(x => { x.disabled = true; });
@@ -3224,7 +3264,7 @@ function lgRev(btn){                                                /* „?“ a
 app.addEventListener("mouseover", e => {                            /* Zeile unter der Maus: ihre Pfeile und die verbundenen Zeilen hervorheben */
   const sheet = document.getElementById("lgSheet");
   if(!sheet) return;
-  const l = e.target.closest ? e.target.closest(".lgl") : null, n = l && sheet.contains(l) ? l.dataset.n : null;
+  const l = e.target.closest ? e.target.closest(".lgl, .lgbox[data-n]") : null, n = l && sheet.contains(l) ? l.dataset.n : null;
   if(sheet.dataset.hl === String(n)) return;
   sheet.dataset.hl = String(n);
   sheet.querySelectorAll(".hl").forEach(x => x.classList.remove("hl"));
@@ -3232,7 +3272,7 @@ app.addEventListener("mouseover", e => {                            /* Zeile unt
   sheet.querySelectorAll("svg.lgrefs g").forEach(g => {
     if(g.dataset.from !== n && g.dataset.to !== n) return;
     g.classList.add("hl");
-    const other = sheet.querySelector(`.lgl[data-n="${g.dataset.from === n ? g.dataset.to : g.dataset.from}"]`);
+    const other = sheet.querySelector(`[data-n="${g.dataset.from === n ? g.dataset.to : g.dataset.from}"]`);
     if(other) other.classList.add("hl");
   });
 });
@@ -3245,17 +3285,17 @@ document.addEventListener("keydown", e => {                         /* Tasten 1�
   if(btn && !btn.disabled){ e.preventDefault(); btn.click(); }
 });
 const lgLegend = () => `<div class="lgleg">${TYPEN.map(t => `<span><i style="--c:${t.col}"></i>${STY[t.key] === "Regel" ? "Rechentrick" : STY[t.key] === "Technik" ? "Beweistechnik" : STY[t.key]}</span>`).join("")}
-  <span>↲ Pfeil am Rand: Die Zeile greift auf eine frühere zurück.</span></div>`;
+  <span>↲ Pfeil am Rand: Die Zeile greift auf eine frühere Zeile, das Ziel oder das Gegebene zurück.</span></div>`;
 function renderLernHub(){
   LG = null;
   const n = LERN_LIST.reduce((k, x) => k + x.P.schritte.length, 0);
-  let h = crumbs([["#/","Übersicht"],[null,"Durchklicken"]]);
+  let h = `<div class="lhw">` + crumbs([["#/","Übersicht"],[null,"Durchklicken"]]);
   h += `<div class="titlebar te"><div class="ic">▶</div><h1>Durchklicken <span class="h1sub">— Lösungen Schritt für Schritt auswendig lernen</span></h1>
       <span class="pill">${LERN_LIST.length} Teilaufgaben · ${n} Schritte</span></div>
     <p class="lead">Im Testat kommen die Aufgaben so dran wie in der Hausübung. Hier baust du jede Lösung Zeile für Zeile selbst zusammen: Zu jedem Schritt stehen
       <b>vier Antworten</b> zur Wahl, die sich oft nur in einem Detail unterscheiden. Die richtige wird in den Aufschrieb geschrieben; bei einer falschen steht da,
       <b>warum</b> sie falsch ist. Gespeichert wird nichts — einfach so oft durchklicken, bis es ohne Fehlklick klappt. Im Streng-Modus heißt ein Fehlklick: von vorn.</p>`;
-  if(!LERN_LIST.length){ app.innerHTML = h + `<div class="note">Noch keine Fragen vorhanden.</div>`; typeset(app); return; }
+  if(!LERN_LIST.length){ app.innerHTML = h + `<div class="note">Noch keine Fragen vorhanden.</div></div>`; typeset(app); return; }
   h += `<div class="lgtop"><a class="btn" href="${lernHref(LERN_LIST[0].a, LERN_LIST[0].p)}">▶ Von vorn, der Reihe nach</a>
       <button type="button" class="btn" data-lg="random">🎲 Zufällige Teilaufgabe</button></div>` + lgLegend() + `<div class="lhub">`;
   for(const t of TESTATE){
@@ -3271,7 +3311,7 @@ function renderLernHub(){
   }
   const vc = { g:0, v:0, u:0 };
   Object.keys(LERN).forEach(k => { vc[vstatus("l:" + k)]++; });
-  h += `</div><p class="vfoot">Prüfstand der Fragen: ${vc.v} ✓ verifiziert · ${vc.g} ✓✓ generalgeprüft · ${vc.u} ? ungeprüft/geändert. Die kleine Zahl an jedem Feld ist die Zahl der Schritte.</p>`;
+  h += `</div><p class="vfoot">Prüfstand der Fragen: ${vc.v} ✓ verifiziert · ${vc.g} ✓✓ generalgeprüft · ${vc.u} ? ungeprüft/geändert. Die kleine Zahl an jedem Feld ist die Zahl der Schritte.</p></div>`;
   app.innerHTML = h;
   typeset(app);
 }
@@ -3282,26 +3322,29 @@ function renderLernen(id, key){
   const { a, p, P } = LERN_LIST[idx], t = TESTATE.find(x => x.n === a.testat);
   LG = { idx, a, p, P, i:0, errs:0, miss:[], done:false, reveal:false, lock:false, order:[] };
   const hint = x => x ? `<div class="hint"><b>Hinweis:</b> ${x}</div>` : "";
-  let h = crumbs([["#/","Übersicht"], t ? [`#/testat/${t.n}`, t.title] : [`#/hu/${a.hu}`, `Hausübung ${a.hu}`], ["#/lernen","Durchklicken"], [null, a.lab + (p.k ? " " + p.k : "")]]);
-  h += `<div class="lg">
-    <div class="titlebar te"><div class="ic">▶</div><h1>${a.lab}${p.k ? " " + p.k : ""} <span class="h1sub">— ${p.t || a.t}</span></h1>
-      <span class="pill">${p.p != null ? p.p + " P · " : ""}${P.schritte.length} Schritte</span></div>
-    <details class="lgtask" open><summary>Aufgabe im Wortlaut des Blattes</summary><section class="tq">${a.geg ? `<p class="geg">${a.geg}</p>` : ""}
-      <div class="qt">${p.k ? `<b>${p.k}</b> ` : ""}${p.auf}</div>${hint(p.hinweis)}${hint(a.hinweis)}</section></details>
+  const vor = Array.isArray(P.vor) ? P.vor : [];
+  let h = `<div class="lg">` + crumbs([["#/","Übersicht"], t ? [`#/testat/${t.n}`, t.title] : [`#/hu/${a.hu}`, `Hausübung ${a.hu}`], ["#/lernen","Durchklicken"], [null, a.lab + (p.k ? " " + p.k : "")]]);
+  h += `<div class="lghead"><h1>${a.lab}${p.k ? " " + p.k : ""}</h1><span class="sub">${p.t || a.t}</span>
+      <span class="pts">${p.p != null ? p.p + " P · " : ""}${P.schritte.length} Schritte ${vbadge("l:" + a.id)}</span></div>
     <div class="lgbar"><span id="lgProg" style="display:contents"></span>
-      <label class="lgsw" title="Ein Fehlklick setzt die Teilaufgabe auf Anfang zurück"><input type="checkbox" id="lgStrict"${LG_STRICT ? " checked" : ""}> Streng: ein Fehlklick = von vorn</label>
-      <button type="button" class="btn sm" data-lg="restart">↺ Neu starten</button>
-      <button type="button" class="btn sm" data-lg="reveal" title="Alle Zeilen ohne Fragen anzeigen">Aufschrieb ganz zeigen</button></div>` + lgLegend() + `
-    ${P.abw ? `<div class="labw"><b>Anderer Weg als in der ausführlichen Lösung</b> (hier: ${LQUELLE_KURZ[P.quelle] || "anderer Weg"}): ${P.abw} Beide Wege sind richtig.</div>` : ""}
-    <div class="lgsheet" id="lgSheet"><svg class="lgrefs" aria-hidden="true"></svg></div>
+      <label class="lgsw" title="Ein Fehlklick setzt die Teilaufgabe auf Anfang zurück"><input type="checkbox" id="lgStrict"${LG_STRICT ? " checked" : ""}> Streng</label>
+      <button type="button" class="btn sm" data-lg="restart" title="Von vorn">↺ Neu</button>
+      <button type="button" class="btn sm" data-lg="reveal" title="Alle Zeilen ohne Fragen anzeigen">Aufschrieb zeigen</button></div>
+    <div class="lgsheet" id="lgSheet"><svg class="lgrefs" aria-hidden="true"></svg>
+      ${a.geg || vor.length ? `<section class="lgbox lggeg" data-n="G"><span class="lglab">Gegeben</span>${a.geg ? `<div class="lgtx">${a.geg}</div>` : ""}${vor.length ? `<div class="lgvor">${vor.map(v => `<span>${v}</span>`).join("")}</div>` : ""}</section>` : ""}
+      <div class="lgpair" id="lgPair"><section class="lgbox lgauf"><span class="lglab">${p.k ? "Teilaufgabe " + p.k : "Aufgabe"}</span><div class="lgtx">${p.auf}</div>${hint(p.hinweis)}${hint(a.hinweis)}</section><section class="lgbox lgziel" data-n="Z"><span class="lglab">Ziel</span><div class="lgtx">${P.ziel}</div></section></div>
+      <div class="lglines" id="lgLines"></div></div>
     <div id="lgCard"></div>
     <div id="lgEnd"></div>
-    <p class="vfoot">Weg: ${LQUELLE[P.quelle] || P.quelle}${P.qnote ? " — " + P.qnote : ""} · <a href="${a.base}/${teilId(a, p)}">ausführliche Lösung mit Erklärungen</a> ${vbadge("l:" + a.id)}</p>
+    <div class="lgfoot">${lgLegend()}
+      ${P.abw ? `<p><b>Anderer Weg als in der ausführlichen Lösung</b> (hier: ${LQUELLE_KURZ[P.quelle] || "anderer Weg"}): ${P.abw} Beide Wege sind richtig.</p>` : ""}
+      <p>Weg: ${LQUELLE[P.quelle] || P.quelle}${P.qnote ? " — " + P.qnote : ""} · <a href="${a.base}/${teilId(a, p)}">ausführliche Lösung mit Erklärungen</a> · Tasten 1–4 wählen eine Antwort.</p></div>
   </div>`;
   app.innerHTML = h;
   typeset(app.querySelector(".lg"));
   lgReset();
   if(window.ResizeObserver){ LG.ro = new ResizeObserver(() => lgDrawRefs()); LG.ro.observe(document.getElementById("lgSheet")); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if(LG && LG.idx === idx){ lgFit(); lgDrawRefs(); } });
 }
 
 /* ---------- Router ---------- */
