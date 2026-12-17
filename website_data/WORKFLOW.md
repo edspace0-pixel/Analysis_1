@@ -179,16 +179,26 @@ Falsch → Begründung, **warum** falsch; der Fehlklick zählt. Am Ende steht de
   Pfeile im rechten Rand von der zitierten zur zitierenden Zeile (`ref` → `lgDrawRefs`, SVG über dem Blatt, Spuren je nach Überlappung).
 - **Kurze, präzise Lösungen:** `s` ist die Zeile, wie man sie im Testat schreibt; Erklärungen gehören in den Merksatz `m` oder in die
   Begründungen.
+- **Layout (Nutzer am 2026-12-17): super minimalistisch, mittig, klar getrennte Felder.** Reihenfolge von oben: Kopfzeile ·
+  Einstellungsleiste (Fortschritt, Fehlklicks, Streng, Neu, Aufschrieb zeigen) · Feld „Gegeben“ (Vorspann des Blatts `geg` und `vor`:
+  Ergebnisse früherer Teile **ohne Erklärung**, Quelle über dem Relationszeichen, z. B. \(x_n\overset{(a)}{>}0\)) · Teilaufgabe im
+  Wortlaut des Blatts **neben** dem Ziel · Aufschrieb · Frage mit vier Antworten im **2×2-Raster** (höhere, schmalere Felder) ·
+  Fußzeile (Legende, Weg/Quelle, `abw`). Nebeneinander nur, wenn es ohne Gedränge passt (`lgFit`: Mindestbreite, kein Überlauf,
+  Antwortfeld nicht übermäßig hoch) — sonst untereinander (Handy). Nichts Zusätzliches zwischen Teilaufgabe und Antwortfeldern.
+- **Keine Hilfsnamen aus dem Nichts (2026-12-17):** Sätze in ihren eigenen Bezeichnungen einsetzen (4.1 (b): AM-GM mit \(k=2\),
+  \(z_1:=x_n\), \(z_2:=\frac a{x_n}\) statt \(u,v\)). Regel 8 in `lern/ANLEITUNG.md`.
 
 Daten `window.LERN[id].teile[k]` (`k` wie bei den Aufgaben, einziger Teil = `""`): `quelle` (`ml` Musterlösung · `tafel` · `fb` vom
 Korrektor bestätigter Weg der Abgabe · `eigen`), `qnote?`, `abw?` (ein Satz, wenn der Weg von der ausführlichen Lösung abweicht —
-erscheint im Spiel und als Kasten an der Lösung, Klasse `labw`), `ziel`, `schritte[{ art: weg|zeile|grund|form, f, r, x:[[falsch, warum]×3],
-s, w?, ref?, tag?, m? }]`. Vollständige Regeln: `lern/ANLEITUNG.md`.
+erscheint in der Fußzeile des Spiels und als Kasten an der Lösung, Klasse `labw`), `vor?` (Ergebnisse früherer Teile, Feld „Gegeben“),
+`ziel` (Feld „Ziel“), `schritte[{ art: weg|zeile|grund|form, f, r, x:[[falsch, warum]×3], s, w?, ref? (Nummer, "Z" Ziel, "G" Gegeben),
+tag?, m? }]`. Vollständige Regeln: `lern/ANLEITUNG.md`.
 Code (index.html, Block „LERNSPIEL“): `LERN_LIST` (alle Teile mit Fragen), `lernHref`, Zustand `LG` / `LG_STRICT`, `lgAsk` (Frage,
 Tasten 1–4), `lgPick` (richtig/falsch, Streng-Modus: ein Fehlklick = von vorn), `lgWrite`/`lgLine`/`lgSet` (Zeile; lange Ketten
 werden nur umgebrochen, wenn sie nicht in die Breite passen), `lgDrawRefs`, `lgRev` („?“ an einer Zeile: Frage mit allen vier
-Antworten und Begründungen), `lgFinish` (Sterne: 0 Fehlklicks ★★★, bis 2 ★★☆), „Aufschrieb ganz zeigen“ (ohne Wertung).
-Handy: breite Formeln scrollen in ihrer Zeile.
+Antworten und Begründungen), `lgFinish` (Sterne: 0 Fehlklicks ★★★, bis 2 ★★☆), „Aufschrieb zeigen“ (ohne Wertung), `lgFit`
+(nebeneinander oder untereinander; läuft nach jeder Frage und bei Größenänderung). Die Begründung einer falschen Antwort erscheint
+im Antwortfeld selbst. Handy: breite Formeln scrollen in ihrer Zeile.
 
 ### Datenschema (`THEMEN`, `T1_BLAETTER`)
 ```js
