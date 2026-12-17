@@ -44,22 +44,23 @@ window.HU_SOL["h4a1"] = {
       merk:R`Positiv bleibt positiv: \(x_0\ge\sqrt a>0\), und aus \(x_n>0\) folgt \(\frac12\big(x_n+\frac a{x_n}\big)>0\).` },
 
     "(b)":{ t:"Untere Schranke per AM-GM", pz:["ordnung","amgm","potmono"],
-      idee:R`Für \(n\ge1\) ist \(x_n\) das arithmetische Mittel von \(x_{n-1}\) und \(\frac a{x_{n-1}}\). Das Produkt dieser beiden Zahlen ist \(a\),
-        ihr geometrisches Mittel also genau \(\sqrt a\). AM-GM liefert die Behauptung direkt, ohne Induktion.`,
+      idee:R`\(x_{n+1}=\frac12\big(x_n+\frac a{x_n}\big)\) ist das arithmetische Mittel der zwei Zahlen \(x_n\) und \(\frac a{x_n}\). Ihr Produkt ist \(a\),
+        ihr geometrisches Mittel also genau \(\sqrt a\). AM-GM mit \(k=2\) liefert die Behauptung direkt, ohne Induktion.`,
       schritte:[
-        { h:"Vorgänger einsetzen",
-          b:R`Sei \(n\in\mathbb N^*\). Dann ist \(n-1\in\mathbb N\), und nach Definition gilt
-            \[x_n=\frac12\Big(x_{n-1}+\frac a{x_{n-1}}\Big)\]` },
+        { h:"In AM-GM einsetzen",
+          b:R`Sei \(n\in\mathbb N\). Wende AM-GM (Hausübung 2, Aufgabe 3: \(\prod_{i=1}^k z_i\le\big(\frac1k\sum_{i=1}^k z_i\big)^k\) für \(z_i\ge0\)) mit \(k=2\) an auf
+            \(z_1:=x_n\) und \(z_2:=\frac a{x_n}\). Dann ist \(z_1z_2=a\), und nach Definition gilt
+            \[\frac{z_1+z_2}2=\frac12\Big(x_n+\frac a{x_n}\Big)=x_{n+1}\]` },
         { h:"Voraussetzung prüfen", w:["ordnung"],
-          b:R`AM-GM verlangt zwei Zahlen \(\ge0\). Nach (a) ist \(x_{n-1}>0\), also auch \(\frac a{x_{n-1}}>0\). ✓` },
+          b:R`AM-GM verlangt \(z_1,z_2\ge0\). Nach (a) ist \(x_n>0\), also auch \(\frac a{x_n}>0\). ✓` },
         { h:"AM-GM anwenden", w:["amgm","potmono"],
-          b:R`Setze \(u:=x_{n-1}\) und \(v:=\frac a{x_{n-1}}\). Dann ist \(uv=a\), also
-            \[a=uv\le\Big(\frac{u+v}2\Big)^2=x_n^2\]
-            nach Hausübung 2, Aufgabe 3 (angewandt auf die zwei Zahlen \(u,v\ge0\)). Jetzt die Wurzel ziehen: Wäre \(x_n < \sqrt a\), so gäbe die Monotonie der Potenz wegen \(x_n>0\) (Teil (a)) \(x_n^2 < (\sqrt a)^2=a\) — Widerspruch zu \(a\le x_n^2\). Also
-            \[x_n\ge\sqrt a\]` }
+          b:R`Mit \(k=2\) lautet die Ungleichung
+            \[a=z_1z_2\le\Big(\frac{z_1+z_2}2\Big)^2=x_{n+1}^2\]
+            Jetzt die Wurzel ziehen: Wäre \(x_{n+1} < \sqrt a\), so gäbe die Monotonie der Potenz wegen \(x_{n+1}>0\) (Teil (a)) \(x_{n+1}^2 < (\sqrt a)^2=a\) — Widerspruch zu \(a\le x_{n+1}^2\). Also
+            \[x_{n+1}\ge\sqrt a\]` }
       ],
-      fazit:R`Also gilt \(x_n\ge\sqrt a\) für alle \(n\in\mathbb N^*\). Zusammen mit der Voraussetzung \(x_0\ge\sqrt a\) sogar für alle \(n\in\mathbb N\). \(\square\)`,
-      merk:R`\(x_n\) = arithmetisches Mittel von \(x_{n-1}\) und \(\frac a{x_{n-1}}\) \(\ge\) geometrisches Mittel \(=\sqrt a\). Aufschreiben in der Form von HÜ 2: \(a=x_{n-1}\cdot\frac a{x_{n-1}}\le x_n^2\), dann Wurzel ziehen (\(x_n>0\), Monotonie der Potenz).` },
+      fazit:R`Da \(n\in\mathbb N\) beliebig war, gilt \(x_{n+1}\ge\sqrt a\) für alle \(n\in\mathbb N\), d. h. \(x_n\ge\sqrt a\) für alle \(n\in\mathbb N^*\). Zusammen mit der Voraussetzung \(x_0\ge\sqrt a\) sogar für alle \(n\in\mathbb N\). \(\square\)`,
+      merk:R`\(x_{n+1}\) = arithmetisches Mittel von \(z_1=x_n\) und \(z_2=\frac a{x_n}\) \(\ge\) geometrisches Mittel \(=\sqrt a\). Aufschreiben in der Form von HÜ 2 mit \(k=2\): \(a=z_1z_2\le\big(\frac{z_1+z_2}2\big)^2=x_{n+1}^2\), dann Wurzel ziehen (\(x_{n+1}>0\), Monotonie der Potenz).` },
 
     "(c)":{ t:R`\(y_n\) bleibt unter \(\sqrt a\)`, pz:["fallunterscheidung","umformen"],
       idee:R`\(y_n=\frac a{x_{n-1}}\) hat einen Nenner, der mindestens \(\sqrt a\) ist. Großer Nenner, kleiner Bruch:

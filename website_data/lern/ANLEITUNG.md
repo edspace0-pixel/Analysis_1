@@ -73,7 +73,8 @@ window.LERN["h4a3"] = {
   `R\`\(\prod_{i=1}^k z_i\overset{\text{HÜ 2.3}}{\le}\Big(\frac1k\sum_{i=1}^k z_i\Big)^k\ \ (z_i\ge0)\)\``.
   Die Seite zeigt `vor` im Feld „Gegeben“ unter dem Vorspann des Blatts (`geg` der Aufgabe, den nicht wiederholen).
 - `ziel`: Voraussetzung und Behauptung bzw. „Gegeben / Gesucht“, knapp, in den Bezeichnungen des Blatts. Steht neben der
-  Teilaufgabe; nichts wiederholen, was schon in `vor` steht (kein „Erlaubt: Teil (a) …“ mehr).
+  Teilaufgabe; nichts wiederholen, was schon in `vor` oder im Vorspann des Blatts steht (kein „Erlaubt: Teil (a) …“ mehr, keine
+  zweite Abschrift der Teilaufgabe).
 - `schritte`: die Fragen in der Reihenfolge des Aufschriebs. Je Frage:
   - `art`: `"weg"` (welcher Ansatz / welcher Schritt kommt jetzt) · `"zeile"` (wie lautet die Zeile genau) ·
     `"grund"` (welche Begründung, welcher Satz, welche Voraussetzung) · `"form"` (Form des Aufschriebs, auf die der Korrektor achtet)
@@ -83,7 +84,7 @@ window.LERN["h4a3"] = {
   - `s`: die Zeile, die nach der richtigen Wahl im Aufschrieb erscheint — so, wie man sie im Testat hinschreibt.
   - `w` (optional): 0–2 Werkzeug-Schlüssel, die in dieser Zeile wirklich benutzt werden. Das erste bestimmt die Farbe der Zeile.
   - `ref` (optional): Zeilen, auf die diese Zeile zurückgreift: Nummern **früherer** Fragen (1 = erste Frage), `"Z"` für das
-    Ziel-Feld oder `"G"` für das Feld „Gegeben“ (nur wenn `vor` gesetzt ist: Rückgriff auf ein Ergebnis aus `vor`). Daraus zeichnet die Seite Pfeile am Rand. Nur echte Rückgriffe, höchstens zwei je Zeile.
+    Ziel-Feld oder `"G"` für das Feld „Gegeben“ (Vorspann des Blatts `geg` und `vor`; nur wenn es dieses Feld gibt). Daraus zeichnet die Seite Pfeile am Rand. Nur echte Rückgriffe, höchstens zwei je Zeile.
     Im Text darf man die Zeile als „(2)“ zitieren, z. B. „nach (2)“. Die Nummer einer Zeile ist ihre Position.
   - `tag` (optional): `"IA"`, `"IV"`, `"IS"` bei Induktionen.
   - `m` (optional, sparsam): ein Merksatz, der nach der richtigen Wahl erscheint (was man sich an dieser Stelle einprägen soll).

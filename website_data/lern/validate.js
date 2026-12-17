@@ -25,7 +25,7 @@
     for(const [tex, disp] of mathSegs(t)){
       if(/<[A-Za-z\/!]/.test(tex)) E.push("FEHLER: " + where + ": nach < fehlt ein Leerzeichen in der Formel: " + tex.slice(0, 50));
       if(/[„“”]/.test(tex)) E.push("FEHLER: " + where + ": deutsche Anfuehrungszeichen in der Formel");
-      if(/\d\.\d/.test(tex)) W.push("WARNUNG: " + where + ": Dezimalpunkt in Formel (Komma als 0{,}5 schreiben): " + tex.slice(0, 40));
+      if(/\d\.\d/.test(tex.replace(/\\text\{[^{}]*\}/g, ""))) W.push("WARNUNG: " + where + ": Dezimalpunkt in Formel (Komma als 0{,}5 schreiben): " + tex.slice(0, 40));
       try{ katex.renderToString(tex, { throwOnError:true, displayMode:disp, strict:"ignore" }); }
       catch(e){ E.push("FEHLER: " + where + ": KaTeX: " + String(e.message).slice(0, 140) + "  [" + tex.slice(0, 60) + "]"); }
     }
@@ -50,7 +50,7 @@
         if(words.split(/\s+/).filter(Boolean).length > 4) W.push("WARNUNG: " + wk + " vor[" + j + "]: Text ausserhalb der Formel — vor soll ohne Erklaerung auskommen");
       });
     }
-    const hasG = Array.isArray(P.vor) && P.vor.length > 0;
+    const hasG = (Array.isArray(P.vor) && P.vor.length > 0) || !!(window.GEG && window.GEG[id]);       /* Feld „Gegeben“ = Vorspann des Blatts (geg) und/oder vor */
     text(P.ziel, wk + " ziel", { max:520 });
     const S = P.schritte;
     if(!Array.isArray(S) || !S.length){ E.push("FEHLER: " + wk + ": schritte fehlt"); continue; }
@@ -81,7 +81,7 @@
         if(mx > 60 && mx > mn * 2.6) W.push("WARNUNG: " + w + ": Optionen sehr unterschiedlich lang (" + len.join("/") + ") — die Laenge darf die Antwort nicht verraten");
       }
       if(s.w != null){ if(!Array.isArray(s.w)) E.push("FEHLER: " + w + ": w muss eine Liste sein"); else s.w.forEach(t => { if(!window.TOOLKEYS[t]) E.push("FEHLER: " + w + ": unbekanntes Werkzeug \"" + t + "\" (siehe werkzeuge.txt)"); }); }
-      if(s.ref != null){ if(!Array.isArray(s.ref)) E.push("FEHLER: " + w + ": ref muss eine Liste sein"); else s.ref.forEach(r => { if(!(r === "Z" || (r === "G" && hasG) || (Number.isInteger(r) && r >= 1 && r <= i))) E.push("FEHLER: " + w + ": ref " + JSON.stringify(r) + " ungueltig (erlaubt: \"Z\", \"G\" nur mit vor, oder Nummer einer FRUEHEREN Frage, hier 1 bis " + i + ")"); }); }
+      if(s.ref != null){ if(!Array.isArray(s.ref)) E.push("FEHLER: " + w + ": ref muss eine Liste sein"); else s.ref.forEach(r => { if(!(r === "Z" || (r === "G" && hasG) || (Number.isInteger(r) && r >= 1 && r <= i))) E.push("FEHLER: " + w + ": ref " + JSON.stringify(r) + " ungueltig (erlaubt: \"Z\", \"G\" nur mit Feld Gegeben (geg der Aufgabe oder vor), oder Nummer einer FRUEHEREN Frage, hier 1 bis " + i + ")"); }); }
       if(s.tag != null && !["IA","IV","IS"].includes(s.tag)) E.push("FEHLER: " + w + ": tag nur IA | IV | IS");
       const cited = (String(s.s).match(/\((\d+)\)/g) || []).map(c => +c.slice(1, -1)).filter(n => n > i);
       if(cited.length) W.push("WARNUNG: " + w + ": s zitiert (" + cited.join("), (") + "), das ist keine fruehere Zeile");

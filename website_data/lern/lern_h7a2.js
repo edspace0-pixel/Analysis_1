@@ -118,7 +118,7 @@ window.LERN["h7a2"] = {
       ] },
     "(c)":{ quelle:"ml",
       qnote:R`Weg der Musterlösung (\(A(k)\) benannt, Schritt über ganze Zahlen, \(K\in\mathbb R\) beliebig). Der Induktionsanfang steht wie an der Tafel bei \(k=0\), weil im Modul \(0\in\mathbb N\) gilt.`,
-      ziel:R`<b>Vor.:</b> \((a_n)_{n\in\mathbb N}\) reelle Folge mit \(\lim_{n\to\infty}a_n=\infty\), und \((a_{n_k})_{k\in\mathbb N}\) ist eine Teilfolge von \((a_n)_{n\in\mathbb N}\): Die Indexfolge \((n_k)_{k\in\mathbb N}\) in \(\mathbb N\) wächst streng monoton. <b>Beh.:</b> \(\lim_{k\to\infty}a_{n_k}=\infty\). <b>Hinweis:</b> Zuerst \(n_k\ge k\) für alle \(k\in\mathbb N\) zeigen.`,
+      ziel:R`<b>Vor.:</b> \((a_n)_{n\in\mathbb N}\) reelle Folge mit \(\lim_{n\to\infty}a_n=\infty\), und \((a_{n_k})_{k\in\mathbb N}\) ist eine Teilfolge von \((a_n)_{n\in\mathbb N}\): Die Indexfolge \((n_k)_{k\in\mathbb N}\) in \(\mathbb N\) wächst streng monoton. <b>Beh.:</b> \(\lim_{k\to\infty}a_{n_k}=\infty\).`,
       schritte:[
         { art:"weg", f:R`Wie wird (c) angelegt, und welche Aussage wird zuerst bewiesen?`,
           r:R`Zuerst der Hinweis, durch vollständige Induktion nach \(k\) mit \(A(k)\colon\ n_k\ge k\). Danach die Definition von \(\lim=\infty\) für \((a_{n_k})\).`,

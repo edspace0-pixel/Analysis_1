@@ -130,7 +130,7 @@ Stil und Technik wie die Analysis-2- und LAG-2-Seiten (KaTeX lokal, Hash-Routing
 - **Testat 2** (`#/testat/2`, 18.12.2026) = Hausübung 4–7 (**bestätigt**, kein `vorlaeufig` mehr): 15 Aufgaben ausgearbeitet
   (`hu47.js`), am 2026-12-15 gegen Blatt, Musterlösung (Blatt 4 Aufgabe 2, Blatt 6, Blatt 7) und Tafelaufschrieb (Blatt 6, 7) geprüft.
   Oben die „Checkliste aus deinen Korrekturen“ (11 Regeln).
-- **Lernspiel „Durchklicken“** (`#/lernen`, `#/lernen/<Aufgabe>/<teil>`): alle 36 Teilaufgaben von Hausübung 4–7, 239 Fragen
+- **Lernspiel „Durchklicken“** (`#/lernen`, `#/lernen/<Aufgabe>/<teil>`): alle 36 Teilaufgaben von Hausübung 4–7, 240 Fragen
   (`lern47.js`, gebaut aus `lern/lern_<id>.js`). Einstieg: Startseite, Seite von Testat 2, Knopf „▶ Durchklicken“ an jeder Aufgabe und
   Teilaufgabe. Für Testat 1 und Hausübung 8 gibt es noch keine Fragen.
 - **Testat 3** (`#/testat/3`, 29.01.2027) = Hausübung 8–11 (`TESTATE[2].hue`); bisher nur Hausübung 8 (4 Aufgaben, `hu811.js`).
@@ -376,6 +376,14 @@ Lokaler Server: `py -m http.server 8141` im Ordner `00_Analysis_1` (Config `.cla
   Autoren geschrieben und von 8 unabhängigen Prüfern gegengeprüft (erst blind gelöst). Abgabe Hausübung 8 verlinkt. Neue Regeln:
   Committen erlaubt, Rangfolge der Lösungswege (Abschnitt 5). Später am selben Tag erweitert: jeder fertige Baustein wird direkt
   committet **und gepusht** (Abschnitt 0, Schritt 5); ausführliche Lösungen erst nach Testat 2 angleichen (Abschnitt 8).
+- **2026-12-17 — Phase 13 (Durchklicken übersichtlicher, Wunsch des Nutzers):** Seite mittig und minimalistisch: Einstellungen oben,
+  Feld „Gegeben“ (Vorspann des Blatts + `vor`: Ergebnisse früherer Teile als reine Formeln, Quelle über dem Relationszeichen, in
+  12 Teilen), Teilaufgabe neben Ziel, Antworten im 2×2-Raster (untereinander, wenn es nicht passt), Begründung im Antwortfeld,
+  Pfeile auch von Ziel- und Gegeben-Feld (ref "G"). Ziel-Felder ohne Doppelungen (kein „Erlaubt: …“, kein zweites Mal der Vorspann
+  oder die Teilaufgabe). 4.1 (b) im Spiel und in der ausführlichen Lösung auf AM-GM mit \(k=2\), \(z_1:=x_n\), \(z_2:=\frac a{x_n}\)
+  umgestellt (statt \(u,v\) und Indexverschiebung), 6.3 (a) zeigt den Bernoulli-Schritt wie die Musterlösung (\(k\cdot\frac1k\)) ohne
+  Hilfsnamen \(h\). Je Blatt ein Autor und ein unabhängiger Prüfer (geänderte Fragen blind gelöst: alle Schlüssel bestätigt,
+  5 kleine Befunde behoben). Jetzt 240 Fragen; Einheiten `h4a1`, `l:h4a1`, `l:h4a3`, `l:h6a3`, `l:h7a1`, `l:h7a2` neu gestempelt.
 
 ## 8. Nächste Schritte (Vorschlag)
 1. Hausübung 9–11 einpflegen, sobald die Blätter da sind (`HU_8_11`, `hu811.js`, `UE_INFO`); neue Korrekturen (Hausübung 6 ff.,

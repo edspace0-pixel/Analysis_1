@@ -5,7 +5,7 @@ window.LERN["h7a1"] = {
     "(a)":{ quelle:"tafel",
       qnote:R`Weg des Tafelaufschriebs: Beispiel und Teilfolgen wie dort. Ergänzt ist die Zeile „Zu zeigen (i)–(iii)“; die zweite Indexfolge heißt \(m_k\), weil \(n_k\) an der Tafel doppelt belegt ist.`,
       abw:R`Die ausführliche Lösung nimmt die gespiegelte Folge (\(0\) an den geraden, \(n\) an den ungeraden Stellen) und zeigt alles mit \(\varepsilon\)-Umgebungen und Archimedes; im Spiel steht das Beispiel der Tafel, und es wird mit Teilfolgen argumentiert.`,
-      ziel:R`<b>Aussage:</b> Es gibt eine reelle divergente Folge \((a_n)_{n\in\mathbb N}\) mit genau einem Häufungspunkt. <b>Aufgabe:</b> beweisen oder widerlegen.`,
+      ziel:R`<b>Zu entscheiden:</b> wahr oder falsch? Wahr: Beispiel angeben und alle geforderten Eigenschaften nachweisen. Falsch: das Gegenteil beweisen.`,
       schritte:[
         { art:"weg", f:R`Wie beginnt die Lösung — Urteil und Beispiel der Tafel?`,
           r:R`Die Aussage ist wahr. Beispiel: \(a_n:=n\) für gerades \(n\) und \(a_n:=0\) für ungerades \(n\).`,
@@ -95,7 +95,7 @@ window.LERN["h7a1"] = {
     "(b)":{ quelle:"tafel",
       qnote:R`Weg des Tafelaufschriebs über \(\liminf\) und \(\limsup\). Die Tafel folgert \(\lim a_n=h\) direkt; ergänzt ist die Begründung: Einschließung und Quetschlemma.`,
       abw:R`Die ausführliche Lösung führt als Hauptweg einen Widerspruchsbeweis mit Bolzano–Weierstraß (Glieder mit Abstand \(\ge\varepsilon\) liefern einen zweiten Häufungspunkt); im Spiel steht der Tafelweg über \(\liminf\) und \(\limsup\), den sie nur als Kurzfassung nennt.`,
-      ziel:R`<b>Aussage:</b> Es gibt eine reelle beschränkte und divergente Folge \((a_n)_{n\in\mathbb N}\) mit genau einem Häufungspunkt. <b>Aufgabe:</b> beweisen oder widerlegen.`,
+      ziel:R`<b>Zu entscheiden:</b> wahr oder falsch? Wahr: Beispiel angeben und alle geforderten Eigenschaften nachweisen. Falsch: das Gegenteil beweisen.`,
       schritte:[
         { art:"weg", f:R`Wie beginnt die Lösung — Urteil, und was ist dafür zu zeigen?`,
           r:R`Die Aussage ist falsch. Zu zeigen: Jede beschränkte reelle Folge mit genau einem Häufungspunkt ist konvergent.`,
