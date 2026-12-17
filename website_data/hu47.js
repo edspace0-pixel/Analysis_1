@@ -252,7 +252,7 @@ window.HU_SOL["h4a2"] = {
             Nach Schritt 2 gilt aber \(-1 < x < 1\) für alle \(x\in M\), also \(1\notin M\) und \(-1\notin M\).` }
       ],
       fazit:R`Also \(\inf M=-1\) und \(\sup M=1\); \(M\) besitzt weder Minimum noch Maximum.`,
-      merk:R`\(-1 < x < 1\) für alle \(x\in M\) · \(n=1\), \(m>\frac1{1-s}\) schlägt jedes \(s < 1\) · \(m=1\), \(n>\frac1{t+1}\) unterbietet jedes \(t>-1\) · Ränder nie erreicht \(\Rightarrow\) kein max, kein min.` },
+      merk:R`\(-1 < x < 1\) für alle \(x\in M\); \(n=1\), \(m>\frac1{1-s}\) schlägt jedes \(s < 1\); \(m=1\), \(n>\frac1{t+1}\) unterbietet jedes \(t>-1\); Ränder nie erreicht \(\Rightarrow\) kein max, kein min.` },
     "(b)":{ t:"Spiegeln: sup wird zu inf", pz:["supinf","ordnung","fallunterscheidung"],
       idee:R`Multiplikation mit \(-1\) dreht \(\le\) um. Dadurch entsprechen die oberen Schranken von \(X\) genau den unteren Schranken von \(-X\) —
         und aus der <b>kleinsten</b> oberen wird die <b>größte</b> untere Schranke.`,
@@ -321,7 +321,7 @@ window.HU_SOL["h4a3"] = {
       schritte:[
         { h:"Fälle aufteilen", w:["fallunterscheidung"],
           b:R`\(k\in\mathbb N\) heißt \(k=0\) oder \(k\ge1\). \(a\le b\) heißt \(a < b\) oder \(a=b\).<br>
-            Das ergibt drei Fälle: \(k=0\) · \(k\ge1\) mit \(a < b\) · \(k\ge1\) mit \(a=b\).` },
+            Das ergibt drei Fälle: \(k=0\); \(k\ge1\) mit \(a < b\); \(k\ge1\) mit \(a=b\).` },
         { h:R`Fall \(k=0\)`,
           b:R`Nach Definition ist \(x^0=1\) für jedes \(x\in\mathbb R\) (auch für \(x=0\)). Also \(a^0=1=b^0\), und \(0\le1\le1\) stimmt ✓` },
         { h:R`Fall \(k\ge1\), \(a < b\)`, w:["potmono"],
@@ -1029,7 +1029,7 @@ window.HU_SOL["h7a4"] = {
   tools:["induktion","ukette","bernoulli","archimedes","cauchy","grenzmono","indexshift","grenzwertsaetze"],
   kern:R`Die Rekursion \(a_{n+1}=1+\frac1{1+a_n}\) zieht je zwei Folgenglieder auf höchstens ein Viertel ihres Abstands zusammen.
     Deshalb rücken die Glieder beliebig eng zusammen (Cauchy), in \(\mathbb R\) folgt daraus die Konvergenz — und der Grenzwert muss die Rekursion als Gleichung erfüllen.`,
-  ergebnis:R`\(1\le a_n\le\frac32\) · \(|a_{n+1}-a_{m+1}|\le\frac14\,|a_n-a_m|\) · \(\displaystyle\lim_{n\to\infty}a_n=\sqrt2\)`,
+  ergebnis:R`\(1\le a_n\le\frac32\); \(|a_{n+1}-a_{m+1}|\le\frac14\,|a_n-a_m|\); \(\displaystyle\lim_{n\to\infty}a_n=\sqrt2\)`,
   fallen:[
     R`Die Reihenfolge einhalten: Der Grenzübergang in der Rekursion (\(a^2=2\)) ist erst erlaubt, <b>nachdem</b> die Konvergenz gezeigt ist — vorher weiß man nicht, ob es \(a\) überhaupt gibt.`,
     R`Nur \(|a_{n+1}-a_n|\to0\) zu zeigen reicht nicht für Cauchy: verlangt ist \(|a_n-a_m| < \varepsilon\) für <b>alle</b> \(n,m\ge N\), auch für weit auseinanderliegende Indizes.`,

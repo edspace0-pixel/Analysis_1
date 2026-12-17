@@ -69,7 +69,7 @@ window.LERN["h5a1"] = {
                R`In der Gaußschen Zahlenebene läuft \(\operatorname{Re}z\) waagrecht und \(\operatorname{Im}z\) senkrecht. Mit vertauschten Achsen läge \(-1\) auf der senkrechten und \(3i\) auf der waagrechten Achse.`],
               [R`Achsen \(\operatorname{Re}z\) (waagrecht), \(\operatorname{Im}z\) (senkrecht) mit Einheit; \(-1\) und \(3i\) beschriftet; schraffiert das Dreieck mit den Ecken \(-1\), \(0\) und \(3i\).`,
                R`\(A\) ist unbeschränkt, kein Dreieck: Auch \(5\) gehört dazu, denn \(\operatorname{Im}(5+i)=1 < 19=4+3\cdot5\). Die Schraffur muss bis an den Bildrand laufen.`] ],
-          s:R`<b>Skizze:</b> Achsen \(\operatorname{Re}z\), \(\operatorname{Im}z\) mit Einheit · \(-1\) und \(3i\) beschriftet · Gerade gestrichelt · die <b>ganze</b> Seite darunter schraffiert, auch unter der reellen Achse, bis zum Bildrand. \(A\) ist eine offene Halbebene.`, w:["gaussebene"], ref:[5,6],
+          s:R`<b>Skizze:</b> Achsen \(\operatorname{Re}z\), \(\operatorname{Im}z\) mit Einheit; \(-1\) und \(3i\) beschriftet; Gerade gestrichelt; die <b>ganze</b> Seite darunter schraffiert, auch unter der reellen Achse, bis zum Bildrand. \(A\) ist eine offene Halbebene.`, w:["gaussebene"], ref:[5,6],
           m:R`In der Abgabe war nur das Stück über der reellen Achse getönt. Die Halbebene ist unbeschränkt — bis an den Bildrand schraffieren.` }
       ] },
     "(b)":{ quelle:"fb",
@@ -130,7 +130,7 @@ window.LERN["h5a1"] = {
                R`Der Radius \(3\) wird vom Mittelpunkt \(1+2i\) aus abgetragen, nicht von der imaginären Achse: \(1\pm3\) gibt \(4+2i\) und \(-2+2i\). \(|3+2i-(1+2i)|=2\ne3\).`],
               [R`\(K_1\): \(1+i,\ -1+i,\ 2i,\ 0\). \(\ K_2\): \(4+2i,\ -2+2i,\ 1+5i,\ 1+i\).`,
                R`Unter \(M_2=1+2i\) liegt \(1+(2-3)\,i=1-i\). Der Punkt \(1+i\) hat von \(M_2\) nur den Abstand \(1\) — er liegt auf \(K_1\), und die beiden Kreise haben keinen gemeinsamen Punkt.`] ],
-          s:R`Hilfspunkte: \(K_1\) durch \(1+i,\ -1+i,\ 2i,\ 0\) · \(K_2\) durch \(4+2i,\ -2+2i,\ 1+5i,\ 1-i\).`, w:["gaussebene"],
+          s:R`Hilfspunkte: \(K_1\) durch \(1+i,\ -1+i,\ 2i,\ 0\); \(K_2\) durch \(4+2i,\ -2+2i,\ 1+5i,\ 1-i\).`, w:["gaussebene"],
           m:R`\(K_1\) berührt die reelle Achse genau in \(0\); \(K_2\) reicht mit \(1-i\) unter die reelle Achse.` },
         { art:"form", f:R`Die Skizze wird allein bewertet. Was muss in der fertigen Zeichnung zu sehen sein?`,
           r:R`Achsen \(\operatorname{Re}z\), \(\operatorname{Im}z\) mit Einheit; \(M_1\), \(M_2\) und die Radien \(1\), \(3\) eingetragen; beide Kreise durchgezogen; schraffiert die Fläche zwischen ihnen.`,
@@ -140,7 +140,7 @@ window.LERN["h5a1"] = {
                R`Beide Bedingungen haben \(\le\), also gehören beide Kreislinien zu \(B\) und werden durchgezogen. Dass das Innere von \(K_1\) fehlt, ändert nichts an seinem Rand: \(|0-i|=1\ge1\).`],
               [R`Achsen \(\operatorname{Re}z\), \(\operatorname{Im}z\) mit Einheit; \(M_1\), \(M_2\) und die Radien \(1\), \(3\) eingetragen; beide Kreise durchgezogen; schraffiert die Fläche zwischen ihnen über der reellen Achse.`,
                R`\(B\) reicht unter die reelle Achse: \(z=1-i\) erfüllt \(|1-i-i|=\sqrt5\ge1\) und \(|1-i-(1+2i)|=3\le3\). Die Fläche zwischen den Kreisen wird ganz schraffiert.`] ],
-          s:R`<b>Skizze:</b> Achsen \(\operatorname{Re}z\), \(\operatorname{Im}z\) mit Einheit · \(M_1\), \(M_2\), \(r_1=1\), \(r_2=3\) eingetragen · beide Kreise <b>durchgezogen</b> · die ganze Fläche zwischen den Kreisen schraffiert; das Loch um \(i\) bleibt frei.`, w:["gaussebene"], ref:[4,6] }
+          s:R`<b>Skizze:</b> Achsen \(\operatorname{Re}z\), \(\operatorname{Im}z\) mit Einheit; \(M_1\), \(M_2\), \(r_1=1\), \(r_2=3\) eingetragen; beide Kreise <b>durchgezogen</b>; die ganze Fläche zwischen den Kreisen schraffiert; das Loch um \(i\) bleibt frei.`, w:["gaussebene"], ref:[4,6] }
       ] }
   }
 };

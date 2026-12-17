@@ -19,6 +19,7 @@
     const plain = t.replace(/\\\(([^]*?)\\\)|\\\[([^]*?)\\\]/g, " ");
     if(/\\[a-zA-Z]+/.test(plain)) E.push("FEHLER: " + where + ": LaTeX-Befehl ausserhalb einer Formel: " + plain.match(/\\[a-zA-Z]+/)[0]);
     if(/\$/.test(plain)) W.push("WARNUNG: " + where + ": Dollarzeichen im Text");
+    if(/\\\)\s*·|·\s*\\\(/.test(t)) W.push("WARNUNG: " + where + ": \"·\" als Trennzeichen neben einer Formel liest sich wie ein Malpunkt — mit \";\" trennen");
     const tags = plain.match(/<\/?[a-zA-Z][^>]*>/g) || [];
     tags.forEach(g => { if(!/^<\/?(b|i|br|u|sub|sup)>$/.test(g)) E.push("FEHLER: " + where + ": HTML-Tag nicht erlaubt: " + g); });
     ["b","i","u"].forEach(g => { if((plain.match(new RegExp("<" + g + ">", "g")) || []).length !== (plain.match(new RegExp("</" + g + ">", "g")) || []).length) E.push("FEHLER: " + where + ": <" + g + "> nicht geschlossen"); });

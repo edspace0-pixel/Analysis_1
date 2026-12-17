@@ -78,10 +78,10 @@ window.LERN["h4a3"] = {
       ziel:R`<b>Vor.:</b> \(a,b\in\mathbb R\) mit \(0\le a\le b\). <b>Beh.:</b> \(0\le a^k\le b^k\) für alle \(k\in\mathbb N\).`,
       schritte:[
         { art:"weg", f:R`Wie wird (b) angelegt — welche Fälle, und wo greift Teil (a)?`,
-          r:R`Drei Fälle: \(k=0\) · \(k\ge1\) und \(a < b\) · \(k\ge1\) und \(a=b\). Teil (a) trägt den Fall \(k\ge1\), \(a < b\).`,
-          x:[ [R`Drei Fälle: \(a < b\) · \(a=b>0\) · \(a=b=0\). Teil (a) trägt den Fall \(a < b\) für alle \(k\in\mathbb N\).`,
+          r:R`Drei Fälle: \(k=0\); \(k\ge1\) und \(a < b\); \(k\ge1\) und \(a=b\). Teil (a) trägt den Fall \(k\ge1\), \(a < b\).`,
+          x:[ [R`Drei Fälle: \(a < b\); \(a=b>0\); \(a=b=0\). Teil (a) trägt den Fall \(a < b\) für alle \(k\in\mathbb N\).`,
                R`Teil (a) gilt nur für \(k\in\mathbb N^*\). Für \(k=0\) wäre \(a^0 < b^0\) sogar falsch, denn das hieße \(1 < 1\). Der Exponent \(0\) braucht einen eigenen Fall.`],
-              [R`Drei Fälle: \(k=0\) · \(k\ge1\) und \(a=0\) · \(k\ge1\) und \(a>0\). Teil (a) trägt den Fall \(k\ge1\), \(a>0\).`,
+              [R`Drei Fälle: \(k=0\); \(k\ge1\) und \(a=0\); \(k\ge1\) und \(a>0\). Teil (a) trägt den Fall \(k\ge1\), \(a>0\).`,
                R`Teil (a) verlangt \(a < b\). Im Fall \(a>0\) kann aber \(a=b\) sein (z. B. \(a=b=2\)), und dann ist \(a^k < b^k\) falsch. Die Trennlinie muss \(a < b\) gegen \(a=b\) sein.`],
               [R`Induktion nach \(k\) ab \(k=1\) mit \(A(k)\colon\ 0\le a^k\le b^k\). Der Schritt läuft wie in Teil (a), nur mit \(\le\) statt \( < \).`,
                R`Die Behauptung gilt für alle \(k\in\mathbb N\), also auch für \(k=0\). Eine Induktion ab \(k=1\) lässt diesen Exponenten aus; sie müsste bei \(k=0\) beginnen.`] ],

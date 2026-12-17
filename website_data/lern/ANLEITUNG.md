@@ -122,6 +122,8 @@ window.LERN["h4a3"] = {
 - Formeln im Text mit `\(…\)`, abgesetzt mit `\[…\]`. Außerhalb von Formeln kein LaTeX-Befehl. Erlaubtes HTML: `<b>`, `<i>`, `<br>`.
 - In Formeln **nach `<` immer ein Leerzeichen**: `a < b`, `\overset{\text{IV}}{< }`. (Sonst hält der Browser es für ein HTML-Tag.)
 - Keine deutschen Anführungszeichen in Formeln. Dezimalkomma als `0{,}5`.
+- **Kein „·“ als Trennzeichen neben Formeln** (liest sich wie ein Malpunkt: „\(k=0\) · \(k\ge1\)“ sieht aus wie \(k=0\cdot k\ge1\)).
+  Aufzählungen mit „;“ trennen. `check.py` warnt.
 - Abgesetzte Formeln `\[…\]` bricht die Seite an `=`, `\le`, `<`, `>` automatisch um. Wo nicht umgebrochen werden darf
   (Relation in einer Mengenklammer, unter einem Quantor, in einer Bedingung), den Teil in `{…}` setzen.
 - Konventionen des Moduls: \(\mathbb N\) enthält die \(0\), \(\mathbb N^*=\mathbb N\setminus\{0\}\). Bernoulli gilt für \(a>-1\)
